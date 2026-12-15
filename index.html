@@ -1224,5 +1224,46 @@ window.addEventListener("appinstalled",function(){dp=null;toast("ติดตั
 if(!menu||sa)return;var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="📲 ติดตั้งแอป KGK ลงหน้าจอ";menu.appendChild(b);
 b.onclick=function(){if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}toast("กดเมนู ⋮ ของ Chrome แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มลงหน้าจอหลัก”")}
 })();</script>
+<script>(function(){
+var HK="kgk-pagehash",lastChk=0,banner=null;
+function LSg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function LSs(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function hash(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h)+"-"+t.length}
+function say(t){if(window.toast)toast(t)}
+if(/[?&]u=\d+/.test(location.search)&&history.replaceState){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+function fetchHash(){return fetch(location.pathname,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(hash)}
+function doUpdate(btn,label){
+ if(navigator.onLine===false){say("ต้องต่อเน็ตก่อนจึงจะอัปเดตได้");return}
+ if(btn){btn.disabled=true;btn.textContent="⏳ กำลังอัปเดต…"}
+ var jobs=[];
+ if("serviceWorker"in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));
+ if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}));
+ Promise.all(jobs.map(function(p){return p.catch(function(){})}))
+ .then(function(){return fetchHash().catch(function(){return null})})
+ .then(function(h){if(h)LSs(HK,h);say("อัปเดตแล้ว กำลังเปิดใหม่…");setTimeout(function(){location.replace(location.pathname+"?u="+Date.now()+location.hash)},400)})
+ .catch(function(){if(btn){btn.disabled=false;btn.textContent=label}say("อัปเดตไม่สำเร็จ ลองใหม่อีกครั้ง")})
+}
+var menu=document.getElementById("moreBox");
+if(menu){var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.id="updBtn";b.style.gridColumn="1/-1";b.style.fontWeight="700";
+ var L="🔄 อัปเดตแอปเป็นเวอร์ชันล่าสุด";b.textContent=L;menu.appendChild(b);b.onclick=function(){doUpdate(b,L)}}
+function showBanner(){
+ if(banner||sessionStorage.getItem("kgk-updskip"))return;
+ banner=document.createElement("div");banner.setAttribute("role","alert");
+ banner.style.cssText="position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:99998;max-width:500px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:14px;padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.3)";
+ banner.innerHTML='<div style="font-weight:700;margin-bottom:8px">🆕 มีเวอร์ชันใหม่พร้อมอัปเดต</div><div style="display:flex;gap:8px"></div>';
+ var row=banner.lastChild,go=document.createElement("button"),later=document.createElement("button");
+ go.type=later.type="button";go.className="btn";later.className="btn ghost";go.textContent="อัปเดตเลย";later.textContent="ไว้ทีหลัง";
+ go.onclick=function(){doUpdate(go,"อัปเดตเลย")};
+ later.onclick=function(){try{sessionStorage.setItem("kgk-updskip","1")}catch(e){}banner.remove();banner=null};
+ row.appendChild(go);row.appendChild(later);document.body.appendChild(banner)
+}
+function check(){
+ if(navigator.onLine===false)return;
+ lastChk=Date.now();
+ fetchHash().then(function(h){var old=LSg(HK);if(!old){LSs(HK,h);return}if(old!==h)showBanner()}).catch(function(){})
+}
+window.addEventListener("load",function(){setTimeout(check,3000)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-lastChk>600000)check()});
+})();</script>
 </body>
 </html>
