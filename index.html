@@ -678,7 +678,7 @@ function cShow(){var ex=cE.replace(/([+×÷−])/g," $1 ").trim();$("cExp").text
 function cKey(k){var last=cE.slice(-1),isOp=function(c){return"+×÷−".indexOf(c)>=0&&c!==""};if(k==="C"){cE="";cEq=false;cShow();$("cRes").textContent="0";return}if(k==="B"){cE=cE.slice(0,-1);cEq=false;cShow();return}if(k==="="){if(!cE)return;var t=cE.replace(/[+×÷−.]+$/,"");try{var v=cEval(t);$("cExp").textContent=cE.replace(/([+×÷−])/g," $1 ").trim()+" =";$("cRes").textContent=cFmt(v);cE=isFinite(v)?String(parseFloat(v.toPrecision(12))):"";cEq=true}catch(e){$("cRes").textContent=e===1?"หารด้วยศูนย์ไม่ได้":"ผิดพลาด";cEq=true}return}if(cEq){if(/\d|\./.test(k)){cE=""}cEq=false}if(k==="±"){var m=/(\d+\.?\d*|\.\d+)$/.exec(cE);if(m){var i=m.index,before=cE.slice(0,i);if(before.slice(-1)==="−"&&(before.length===1||isOp(before.slice(-2,-1)))){cE=before.slice(0,-1)+m[0]}else cE=before+"−"+m[0]}cShow();return}if(/\d/.test(k)){cE+=k}else if(k==="."){var seg=cE.split(/[+×÷−]/).pop();if(seg.indexOf(".")<0)cE+=seg===""?"0.":"."}else if(k==="%"){if(/[\d]|%/.test(last))cE+="%"}else if(isOp(k)){if(!cE){if(k==="−")cE="−"}else if(isOp(last)){if(k==="−"&&(last==="×"||last==="÷"))cE+=k;else if(isOp(cE.slice(-2,-1))&&cE.length>1)cE=cE.slice(0,-2)+k;else if(cE.length>1)cE=cE.slice(0,-1)+k;else if(k==="−")cE=k}else if(last!=="."){cE+=k}}cShow()}
 $("cKeys").onclick=function(e){var b=e.target.closest("[data-k]");if(b)cKey(b.getAttribute("data-k"))};
 $("cCopy").onclick=function(){var t=$("cRes").textContent.replace(/,/g,"");if(t&&t!=="…"&&t!=="ผิดพลาด")copyTxt(t,"คัดลอกผลลัพธ์แล้ว")};
-function clk(){var n=new Date(),z=function(x){return("0"+x).slice(-2)};$("clkT").textContent=z(n.getHours())+":"+z(n.getMinutes())+":"+z(n.getSeconds());$("clkD").textContent=dstr(iso(n))}
+function clk(){var n=new Date(),z=function(x){return("0"+x).slice(-2)};$("clkT").textContent=z(n.getHours())+":"+z(n.getMinutes())+":"+z(n.getSeconds());$("clkD").textContent="วัน"+["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"][n.getDay()]+" "+dstr(iso(n)).replace(/^\S+\.\s*/,"")}
 setInterval(clk,1000);clk();
 function hav(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(q))}
 function hhmm(t){var d=new Date(t),z=function(x){return("0"+x).slice(-2)};return z(d.getHours())+":"+z(d.getMinutes())}
@@ -1156,5 +1156,34 @@ addEventListener("input",keep,true);addEventListener("pagehide",keep);document.a
 .rdPin{width:26px;height:26px;border-radius:50%;background:#fff;color:#14232b;border:3px solid #0b6e8a;font:700 12px/20px sans-serif;text-align:center}
 .rdPin.end{background:#0b6e8a;color:#fff}
 </style>
+<style>
+.ttl>.row1>button{padding:5px 2px!important;font-size:18px!important;line-height:1.25!important;border-radius:11px!important;min-height:50px}
+.ttl>.row1>button small{font-size:10.5px}
+.ttl{column-gap:6px!important}
+#logRem{margin:0 0 12px;padding:10px 14px;border:2px solid #e8590c;border-radius:14px;background:var(--card);font-weight:700;font-size:14px}
+#logRem[hidden]{display:none}
+#logRem div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+</style>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},head=document.querySelector(".head"),menu=$("moreBox");if(!head||!menu)return;
+var box=document.createElement("div");box.id="logRem";box.hidden=true;box.setAttribute("role","alert");
+box.innerHTML='📒 วันนี้คุณบันทึกลงสมุดแล้วหรือยัง?<div><button type="button" class="lnk on" id="lrAdd">+ บันทึกเลย</button><button type="button" class="lnk" id="lrLater">ไว้ทีหลัง</button></div>';
+head.insertAdjacentElement("afterend",box);
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function notify(){var td=iso(new Date());if(get("kgk-remind-sent")===td||!("Notification"in window)||Notification.permission!=="granted"||!navigator.serviceWorker||(window.dndOn&&dndOn()))return;
+navigator.serviceWorker.ready.then(function(r){return r.showNotification("วันนี้คุณบันทึกลงสมุดแล้วหรือยัง?",{body:"แตะเพื่อเปิดสมุดวิ่งงาน",icon:"icon-kgk-192.png",tag:"kgk-log",vibrate:[200,100,200]})}).then(function(){put("kgk-remind-sent",td)}).catch(function(){})}
+function check(){var n=new Date(),td=iso(n),need=n.getHours()>=17&&!runs.some(function(r){return r.d===td});box.hidden=!need||get("kgk-remind-later")===td;if(need)notify()}
+$("lrAdd").onclick=function(){cur=iso(new Date());render();box.hidden=true;$("toggle").click();$("toggle").scrollIntoView()};
+$("lrLater").onclick=function(){put("kgk-remind-later",iso(new Date()));box.hidden=true};
+var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="🔔 ตั้งเตือนบันทึกสมุด 17:00";menu.appendChild(b);
+b.onclick=function(){
+if("Notification"in window&&Notification.permission==="default")Notification.requestPermission().then(check);
+var d=iso(new Date()).replace(/-/g,""),title="วันนี้คุณบันทึกลงสมุดแล้วหรือยัง?",url=location.href.split("#")[0];
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//KGK//run//TH","BEGIN:VEVENT","UID:kgk-log-1700","DTSTAMP:"+d+"T000000Z","DTSTART:"+d+"T170000","DURATION:PT10M","RRULE:FREQ=DAILY","SUMMARY:"+title,"DESCRIPTION:"+url,"BEGIN:VALARM","TRIGGER:PT0S","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="kgk-remind.ics";document.body.appendChild(a);a.click();a.remove()}
+else window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&details="+encodeURIComponent(url)+"&dates="+d+"T170000/"+d+"T171000&ctz=Asia/Bangkok&recur="+encodeURIComponent("RRULE:FREQ=DAILY"),"_blank","noopener")};
+check();setInterval(check,20000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+})();</script>
 </body>
 </html>
