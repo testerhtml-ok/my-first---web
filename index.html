@@ -108,7 +108,7 @@ form select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);bo
 #docDlg,#newDlg{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:420px;width:92%;padding:16px}#docDlg::backdrop,#newDlg::backdrop{background:#0008}#docDlg label,#newDlg label{display:block;margin:10px 0 2px;font-weight:600;font-size:14px}#docDlg input{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#docDlg .r,#newDlg .r{display:flex;gap:8px;margin-top:14px}#docDlg .r,#newDlg .r button{flex:1}
 :root[data-theme="sun"]{--bg:#fff;--card:#fff;--ink:#000;--mute:#2b2b2b;--line:#222;--acc:#00506a;--accink:#fff;--bad:#a30000}:root[data-theme="sun"] body{font-weight:500}
 </style>
-<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c6e8a">
 <link rel="icon" href="icon-kgk-round-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-kgk-192.png">
@@ -1216,6 +1216,13 @@ var h=document.querySelector(".head");
 if(!sa&&h&&get("kgk-ios-hint")!=="1"){var d=document.createElement("div");d.className="iosBox";d.innerHTML='📲 <b>ใช้บน iPhone/iPad ให้ครบ:</b> แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น) ใน Safari แล้วเลือก <b>เพิ่มลงหน้าจอโฮม</b> จะเปิดเป็นแอปเต็มจอ ข้อมูลไม่ถูกล้างอัตโนมัติ และตั้งการแจ้งเตือนได้<br><button type="button" class="lnk">เข้าใจแล้ว ซ่อน</button>';h.insertAdjacentElement("afterend",d);d.querySelector("button").onclick=function(){put("kgk-ios-hint","1");d.remove()}}
 var t=document.getElementById("arToggle");if(t&&t.parentNode)t.parentNode.insertAdjacentHTML("beforebegin",'<div class="iosBox" style="margin-top:10px">📍 <b>บน iPhone:</b> iOS จะหยุดอ่าน GPS เมื่อล็อกจอหรือสลับไปแอปอื่น ระหว่างวิ่งให้เปิดแอปนี้ค้างไว้และไม่ล็อกจอ (ตั้งค่า → จอภาพและความสว่าง → ล็อกอัตโนมัติ → ไม่เคย) ถ้าหยุดกลางทาง ระบบจะข้ามช่วงที่ไม่มีสัญญาณให้</div>');
 var rb=null;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#moreBox button");if(b&&/ตั้งเตือน/.test(b.textContent)){if(!sa)toast("บน iPhone ต้องเพิ่มลงหน้าจอโฮมก่อน จึงจะขออนุญาตแจ้งเตือนในแอปได้ ส่วนปฏิทินใช้ได้เลย");setTimeout(function(){toast("เปิดไฟล์ kgk-remind ที่ดาวน์โหลด แล้วกดเพิ่มลงปฏิทิน")},2500)}},true);
+})();</script>
+<script>(function(){
+if(window.KGK_IOS)return;var dp=null,sa=window.matchMedia&&matchMedia("(display-mode: standalone)").matches,menu=document.getElementById("moreBox");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+window.addEventListener("appinstalled",function(){dp=null;toast("ติดตั้งแอปแล้ว เปิดจากไอคอน KGK บนหน้าจอได้เลย")});
+if(!menu||sa)return;var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="📲 ติดตั้งแอป KGK ลงหน้าจอ";menu.appendChild(b);
+b.onclick=function(){if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}toast("กดเมนู ⋮ ของ Chrome แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มลงหน้าจอหลัก”")}
 })();</script>
 </body>
 </html>
