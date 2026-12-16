@@ -1258,5 +1258,61 @@ b.onclick=function(){if(navigator.onLine===false){toast("ไม่มีอิ�
 <style>#updTop{margin-left:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;font-weight:700}</style>
 <script>(function(){var v=document.getElementById("appVer"),m=document.getElementById("moreBox");if(!v)return;var b=document.createElement("button");b.type="button";b.id="updTop";b.textContent="🔄 อัปเดตแอป";v.appendChild(b);
 b.onclick=function(){var t=[].slice.call(m?m.querySelectorAll("button"):[]).filter(function(x){return/อัปเดตแอป/.test(x.textContent)})[0];if(t)t.click()}})();</script>
+<style>
+.mvBike .bkW{transform:none!important}.mvBike .bkS{transition:transform .5s linear}
+.mvHud{background:#fffffff0;color:#14232b;border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px #0003;margin:8px!important}
+.mvBtns{display:flex;flex-direction:column;gap:6px;margin:8px}
+.mvBtns button{width:40px;height:40px;border-radius:10px;border:0;background:#fffffff0;color:#14232b;box-shadow:0 2px 8px #0003;font-size:20px;line-height:1;padding:0}
+.mvBtns button.on{background:#0b6e8c;color:#fff}
+.mvRp{background:#fffffff0;color:#14232b;border-radius:12px;padding:8px;margin:0 0 22px 8px!important;box-shadow:0 2px 8px #0003;width:min(300px,calc(100% - 70px))}
+.mvRp select{width:100%;font-size:16px;padding:4px;border-radius:8px}
+.rpRow{display:flex;gap:6px;margin-top:6px;align-items:center}.rpRow input{flex:1;min-width:0}
+.rpRow button{padding:6px 10px;border-radius:8px;border:1px solid #0b6e8c;background:#fff;color:#0b6e8c;font:inherit;font-size:14px;font-weight:700}
+#mvMap.mvFull{position:fixed!important;inset:0;height:auto!important;z-index:9998;border-radius:0;margin:0;border:0}
+.mvFull .leaflet-top{top:env(safe-area-inset-top,0px)}.mvFull .leaflet-bottom{bottom:env(safe-area-inset-bottom,0px)}
+</style>
+<script>(function(){
+if(typeof mv==="undefined")return;
+var TK="kgk-tracks",$=function(i){return document.getElementById(i)},z2=function(x){return("0"+x).slice(-2)};
+function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function tracks(){try{return JSON.parse(lsg(TK)||"[]")||[]}catch(e){return[]}}
+var aa=$("arAct");
+if(aa)aa.addEventListener("click",function(e){if(!(e.target&&e.target.id==="arSaveRun"&&ar&&ar.pts&&ar.pts.length>1&&ar.start))return;try{var p=ar.pts,st=Math.max(1,Math.ceil(p.length/700)),q=[],i;for(i=0;i<p.length;i+=st)q.push([+p[i][0].toFixed(5),+p[i][1].toFixed(5)]);var lp=p[p.length-1];q.push([+lp[0].toFixed(5),+lp[1].toFixed(5)]);var pn=arItems().map(function(x){return[+x.o.lat.toFixed(5),+x.o.lng.toFixed(5),x.o.name||""]}),a=tracks();a.unshift({t:ar.start.t,km:+(ar.dist/1000).toFixed(2),pts:q,pins:pn});lss(TK,JSON.stringify(a.slice(0,20)))}catch(x){}},true);
+var om=window.mvPos;
+window.mvPos=function(p){om(p);try{var c=p.coords;if(mv.meM&&!mv.meM._x){mv.meM._x=1;mv.meM.setIcon(L.divIcon({className:"mvBike",iconSize:[44,44],iconAnchor:[22,22],html:'<div class="bkW"><svg class="bkS" viewBox="-24 -24 48 48" width="44" height="44">'+BIKE+'</svg></div>'}))}
+if(c.speed>1&&c.heading!=null&&!isNaN(c.heading)){var d=((c.heading-(mv.hh||90))%360+540)%360-180;mv.hh=(mv.hh||90)+d}
+var el=mv.meM&&mv.meM.getElement(),s=el&&el.querySelector(".bkS");if(s)s.style.transform="rotate("+((mv.hh||90)-90)+"deg)";
+if(mv.fol&&mv.map&&mv.me)mv.map.panTo(mv.me)}catch(e){}};
+setInterval(function(){if(mv.map&&mv.trail&&window.L&&!mv.xx){mv.xx=1;enh()}},600);
+function enh(){var m=mv.map,box=m.getContainer();
+mv.trail.setStyle({color:"#e8590c",weight:5,opacity:.85});if(ar&&ar.pts&&ar.pts.length)mv.trail.setLatLngs(ar.pts);
+var pins=L.layerGroup().addTo(m),sig="";
+function drawPins(){var it=[];try{it=arItems()}catch(e){}var g=it.length+"|"+(ar&&ar.end?1:0);if(g===sig)return;sig=g;pins.clearLayers();it.forEach(function(x,i){L.marker([x.o.lat,x.o.lng],{icon:L.divIcon({className:"",iconSize:[26,26],html:'<div class="rdPin'+(x.k==="e"?" end":"")+'">'+(i+1)+'</div>'})}).addTo(pins)})}
+var hud=L.control({position:"topleft"});hud.onAdd=function(){var d=L.DomUtil.create("div","mvHud");d.style.display="none";return d};hud.addTo(m);var hd=hud.getContainer();
+function tickHud(){var on=ar&&(ar.on||ar.start);hd.style.display=on?"":"none";if(!on)return;var el=ar.on?(ar.paused?ar.pauseT:Date.now())-ar.t0:(ar.end?ar.end.t-ar.t0:0);hd.innerHTML='🛣 <b>'+(ar.dist/1000).toFixed(2)+'</b> กม. · ⚡ <b>'+(ar.on&&ar.spd?Math.round(ar.spd):0)+'</b> กม./ชม. · ⏱ <b>'+fmtHMS(el)+'</b>'+(ar.paused?" ⏸":"");drawPins()}
+setInterval(tickHud,1000);tickHud();
+var bc=L.control({position:"topright"});bc.onAdd=function(){var d=L.DomUtil.create("div","mvBtns");d.innerHTML='<button type="button" id="mvFs" title="เต็มจอ" aria-label="เต็มจอ">⛶</button><button type="button" id="mvFol" title="ให้แผนที่ตามฉัน" aria-label="ตามตำแหน่งฉัน">🎯</button><button type="button" id="mvRp" title="เล่นย้อนหลัง" aria-label="เล่นย้อนหลัง">⏪</button>';L.DomEvent.disableClickPropagation(d);return d};bc.addTo(m);
+$("mvFol").onclick=function(){mv.fol=!mv.fol;this.classList.toggle("on",mv.fol);toast(mv.fol?"แผนที่จะตามตำแหน่งคุณ":"ปิดการตามตำแหน่งแล้ว");if(mv.fol&&mv.me)m.setView(mv.me,Math.max(m.getZoom(),16))};
+m.on("dragstart",function(){if(mv.fol){mv.fol=false;$("mvFol").classList.remove("on")}});
+function fs(on){box.classList.toggle("mvFull",on);document.body.style.overflow=on?"hidden":"";$("mvFs").textContent=on?"✕":"⛶";setTimeout(function(){m.invalidateSize()},60)}
+$("mvFs").onclick=function(){fs(!box.classList.contains("mvFull"))};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("mvFull"))fs(false)});
+var rc=L.control({position:"bottomleft"});rc.onAdd=function(){var d=L.DomUtil.create("div","mvRp");d.style.display="none";d.innerHTML='<select id="rpSel" aria-label="เลือกเส้นทาง"></select><div class="rpRow"><button type="button" id="rpPlay">▶ เล่น</button><button type="button" id="rpSpd">1x</button><input type="range" id="rpBar" min="0" max="1000" value="0" aria-label="ตำแหน่งเล่น"></div>';L.DomEvent.disableClickPropagation(d);return d};rc.addTo(m);
+var rp=rc.getContainer(),src=[],lay=L.layerGroup().addTo(m),line=null,cum=[],tot=1,pos=0,raf=0,last=0,spd=1,playing=false,full=null,rm=null,hdA=0;
+$("mvRp").onclick=function(){var o=rp.style.display==="none";rp.style.display=o?"":"none";this.classList.toggle("on",o);mv.trail.setStyle({opacity:o?0:.85});if(o)fill();else{playing=false;cancelAnimationFrame(raf);lay.clearLayers()}};
+function sources(){var s=[];if(ar&&ar.pts&&ar.pts.length>1){var pn=[];try{pn=arItems().map(function(x){return[x.o.lat,x.o.lng,""]})}catch(e){}s.push({n:"เส้นทางตอนนี้ / ที่ยังไม่บันทึก",pts:ar.pts,pins:pn})}tracks().forEach(function(t){var d=new Date(t.t);s.push({n:z2(d.getDate())+"/"+z2(d.getMonth()+1)+" "+z2(d.getHours())+":"+z2(d.getMinutes())+" · "+t.km+" กม.",pts:t.pts,pins:t.pins})});return s}
+function fill(){src=sources();$("rpSel").innerHTML=src.length?src.map(function(s,i){return'<option value="'+i+'">'+s.n+'</option>'}).join(""):'<option value="-1">ยังไม่มีเส้นทางให้เล่น (บันทึกเส้นทางก่อน)</option>';reset()}
+function reset(){cancelAnimationFrame(raf);playing=false;$("rpPlay").textContent="▶ เล่น";lay.clearLayers();rm=null;line=null;var s=src[+$("rpSel").value];if(!s||!s.pts||s.pts.length<2)return;line=s.pts;cum=[0];for(var i=1;i<line.length;i++)cum.push(cum[i-1]+m.distance(line[i-1],line[i]));tot=cum[cum.length-1]||1;pos=0;
+L.polyline(line,{color:"#8aa0aa",weight:5,opacity:.7,dashArray:"2 8"}).addTo(lay);full=L.polyline([],{color:"#0b6e8c",weight:6}).addTo(lay);
+(s.pins||[]).forEach(function(p,i){L.marker([p[0],p[1]],{icon:L.divIcon({className:"",iconSize:[26,26],html:'<div class="rdPin'+(i===s.pins.length-1?" end":"")+'">'+(i+1)+'</div>'})}).addTo(lay)});
+rm=L.marker(line[0],{zIndexOffset:2000,icon:L.divIcon({className:"mvBike",iconSize:[44,44],iconAnchor:[22,22],html:'<div class="bkW"><svg class="bkS" viewBox="-24 -24 48 48" width="44" height="44">'+BIKE+'</svg></div>'})}).addTo(lay);
+m.fitBounds(L.latLngBounds(line),{paddingTopLeft:[40,60],paddingBottomRight:[70,120],maxZoom:17});show()}
+function at(d){var j=1;while(j<cum.length-1&&cum[j]<d)j++;var a=line[j-1],b=line[j],f=Math.max(0,Math.min(1,(d-cum[j-1])/((cum[j]-cum[j-1])||1)));return{ll:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],a:a,b:b,j:j}}
+function show(){if(!line)return;var p=at(pos*tot);rm.setLatLng(p.ll);var k=Math.cos(p.a[0]*Math.PI/180),ang=Math.atan2(-(p.b[0]-p.a[0]),(p.b[1]-p.a[1])*k)*180/Math.PI,dd=((ang-hdA)%360+540)%360-180;hdA+=dd*.3;var el=rm.getElement(),sv=el&&el.querySelector(".bkS");if(sv)sv.style.transform="rotate("+hdA+"deg)";full.setLatLngs(line.slice(0,p.j).concat([p.ll]));$("rpBar").value=Math.round(pos*1000);if(playing&&!m.getBounds().pad(-.2).contains(p.ll))m.panTo(p.ll)}
+function frame(ts){if(!playing)return;var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;pos=Math.min(1,pos+dt/(Math.max(10,Math.min(45,tot/1000*5))/spd));show();if(pos>=1){playing=false;$("rpPlay").textContent="↻ เล่นอีกครั้ง";return}raf=requestAnimationFrame(frame)}
+$("rpPlay").onclick=function(){if(!line)return;if(playing){playing=false;this.textContent="▶ เล่นต่อ";return}if(pos>=1)pos=0;playing=true;last=0;this.textContent="⏸ หยุด";raf=requestAnimationFrame(frame)};
+$("rpSpd").onclick=function(){spd=spd>=4?1:spd*2;this.textContent=spd+"x"};
+$("rpBar").oninput=function(){pos=+this.value/1000;show()};$("rpSel").onchange=reset}
+})();</script>
 </body>
 </html>
