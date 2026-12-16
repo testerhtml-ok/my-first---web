@@ -1291,7 +1291,7 @@ function drawPins(){var it=[];try{it=arItems()}catch(e){}var g=it.length+"|"+(ar
 var hud=L.control({position:"topleft"});hud.onAdd=function(){var d=L.DomUtil.create("div","mvHud");d.style.display="none";return d};hud.addTo(m);var hd=hud.getContainer();
 function tickHud(){var on=ar&&(ar.on||ar.start);hd.style.display=on?"":"none";if(!on)return;var el=ar.on?(ar.paused?ar.pauseT:Date.now())-ar.t0:(ar.end?ar.end.t-ar.t0:0);hd.innerHTML='🛣 <b>'+(ar.dist/1000).toFixed(2)+'</b> กม. · ⚡ <b>'+(ar.on&&ar.spd?Math.round(ar.spd):0)+'</b> กม./ชม. · ⏱ <b>'+fmtHMS(el)+'</b>'+(ar.paused?" ⏸":"");drawPins()}
 setInterval(tickHud,1000);tickHud();
-var bc=L.control({position:"topright"});bc.onAdd=function(){var d=L.DomUtil.create("div","mvBtns");d.innerHTML='<button type="button" id="mvFs" title="เต็มจอ" aria-label="เต็มจอ">⛶</button><button type="button" id="mvFol" title="ให้แผนที่ตามฉัน" aria-label="ตามตำแหน่งฉัน">🎯</button><button type="button" id="mvRp" title="เล่นย้อนหลัง" aria-label="เล่นย้อนหลัง">⏪</button>';L.DomEvent.disableClickPropagation(d);return d};bc.addTo(m);
+var bc=L.control({position:"topright"});bc.onAdd=function(){var d=L.DomUtil.create("div","mvBtns");d.innerHTML='<button type="button" id="mvFs" title="เต็มจอ" aria-label="เต็มจอ">⛶</button><button type="button" id="mvFol" title="ให้แผนที่ตามฉัน" aria-label="ตามตำแหน่งฉัน">🎯</button><button type="button" id="mvRp" title="เล่นย้อนหลัง" aria-label="เล่นย้อนหลัง">⏪</button><button type="button" id="mvRec" title="สำรองเส้นทางเป็นวิดีโอ" aria-label="สำรองเส้นทางเป็นวิดีโอ">🎬</button>';L.DomEvent.disableClickPropagation(d);return d};bc.addTo(m);
 $("mvFol").onclick=function(){mv.fol=!mv.fol;this.classList.toggle("on",mv.fol);toast(mv.fol?"แผนที่จะตามตำแหน่งคุณ":"ปิดการตามตำแหน่งแล้ว");if(mv.fol&&mv.me)m.setView(mv.me,Math.max(m.getZoom(),16))};
 m.on("dragstart",function(){if(mv.fol){mv.fol=false;$("mvFol").classList.remove("on")}});
 function fs(on){box.classList.toggle("mvFull",on);document.body.style.overflow=on?"hidden":"";$("mvFs").textContent=on?"✕":"⛶";setTimeout(function(){m.invalidateSize()},60)}
@@ -1312,7 +1312,56 @@ function show(){if(!line)return;var p=at(pos*tot);rm.setLatLng(p.ll);var k=Math.
 function frame(ts){if(!playing)return;var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;pos=Math.min(1,pos+dt/(Math.max(10,Math.min(45,tot/1000*5))/spd));show();if(pos>=1){playing=false;$("rpPlay").textContent="↻ เล่นอีกครั้ง";return}raf=requestAnimationFrame(frame)}
 $("rpPlay").onclick=function(){if(!line)return;if(playing){playing=false;this.textContent="▶ เล่นต่อ";return}if(pos>=1)pos=0;playing=true;last=0;this.textContent="⏸ หยุด";raf=requestAnimationFrame(frame)};
 $("rpSpd").onclick=function(){spd=spd>=4?1:spd*2;this.textContent=spd+"x"};
-$("rpBar").oninput=function(){pos=+this.value/1000;show()};$("rpSel").onchange=reset}
+$("rpBar").oninput=function(){pos=+this.value/1000;show()};$("rpSel").onchange=reset;
+var recBusy=false;
+$("mvRec").onclick=function(){if(recBusy)return;
+ var all=sources(),r=(rp.style.display!=="none"&&src[+$("rpSel").value])||all[0];
+ if(!r||!r.pts||r.pts.length<2){toast("ยังไม่มีเส้นทาง บันทึกเส้นทางก่อน");return}
+ var cv=document.createElement("canvas");
+ if(!window.MediaRecorder||!cv.captureStream){toast("เบราว์เซอร์นี้อัดวิดีโอไม่ได้ ลองใช้ Chrome หรือ Safari รุ่นใหม่");return}
+ var W=480,H=640,K=1.5;cv.width=W*K;cv.height=H*K;var c=cv.getContext("2d");c.scale(K,K);
+ function pr(p,z){var n=256*Math.pow(2,z),la=p[0]*Math.PI/180;return[(p[1]+180)/360*n,(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n]}
+ var z,xy,x0,x1,y0,y1;
+ for(z=17;z>2;z--){xy=r.pts.map(function(p){return pr(p,z)});x0=y0=Infinity;x1=y1=-Infinity;xy.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});if(x1-x0<=W-80&&y1-y0<=H-200)break}
+ var ox=(x0+x1)/2-W/2,oy=(y0+y1)/2-H/2,dist=[0],i;
+ for(i=1;i<r.pts.length;i++)dist.push(dist[i-1]+m.distance(r.pts[i-1],r.pts[i]));
+ var total=dist[dist.length-1]||1,dur=Math.max(8,Math.min(30,total/1000*3))*1000;
+ var ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px";
+ cv.style.cssText="max-width:100%;max-height:70vh;border-radius:12px;background:#e5e3df";
+ var msg=document.createElement("div");msg.style.cssText="color:#fff;text-align:center";msg.textContent="กำลังโหลดแผนที่…";
+ var bar=document.createElement("div");bar.className="mb2";
+ function btn(t,f){var b=document.createElement("button");b.type="button";b.className="lnk on";b.textContent=t;b.onclick=f;bar.appendChild(b);return b}
+ var rec=null,raf2=0,dead=false,url="";
+ function close(){dead=true;recBusy=false;cancelAnimationFrame(raf2);if(rec&&rec.state!=="inactive")rec.stop();if(url)URL.revokeObjectURL(url);document.removeEventListener("visibilitychange",hid);ov.remove()}
+ function hid(){if(document.hidden&&rec&&rec.state==="recording"){close();toast("ยกเลิกวิดีโอ เพราะออกจากหน้าจอระหว่างอัด")}}
+ var xb=btn("ยกเลิก",close);ov.appendChild(cv);ov.appendChild(msg);ov.appendChild(bar);document.body.appendChild(ov);recBusy=true;
+ var bg=document.createElement("canvas");bg.width=cv.width;bg.height=cv.height;var g=bg.getContext("2d");g.scale(K,K);g.fillStyle="#e5e3df";g.fillRect(0,0,W,H);
+ var jobs=[],got=0,n=Math.pow(2,z),tx,ty;
+ for(tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++)for(ty=Math.floor(oy/256);ty<=Math.floor((oy+H)/256);ty++)(function(tx,ty){if(ty<0||ty>=n)return;jobs.push(new Promise(function(ok){var im=new Image(),t=setTimeout(ok,8000);im.crossOrigin="anonymous";im.onload=function(){clearTimeout(t);got++;g.drawImage(im,tx*256-ox,ty*256-oy,256,256);ok()};im.onerror=function(){clearTimeout(t);ok()};im.src="https://tile.openstreetmap.org/"+z+"/"+(((tx%n)+n)%n)+"/"+ty+".png?v=rec"}))})(tx,ty);
+ function path(pts){c.beginPath();pts.forEach(function(q,i){c[i?"lineTo":"moveTo"](q[0]-ox,q[1]-oy)});c.stroke()}
+ function dot(q,col,t){c.beginPath();c.arc(q[0]-ox,q[1]-oy,12,0,7);c.fillStyle=col;c.fill();c.lineWidth=3;c.strokeStyle="#fff";c.stroke();c.fillStyle="#fff";c.font="700 13px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(t,q[0]-ox,q[1]-oy+1)}
+ function draw(f){var d=f*total,j=1;while(j<dist.length-1&&dist[j]<d)j++;var a=xy[j-1],b=xy[j],k=Math.max(0,Math.min(1,(d-dist[j-1])/((dist[j]-dist[j-1])||1))),q=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+  c.drawImage(bg,0,0,W,H);c.lineCap=c.lineJoin="round";c.strokeStyle="#8aa0aa";c.lineWidth=4;path(xy);c.strokeStyle="#e8590c";c.lineWidth=6;path(xy.slice(0,j).concat([q]));
+  (r.pins||[]).forEach(function(p,i){dot(pr(p,z),"#0b6e8c",i+1)});
+  c.font="24px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🏍️",q[0]-ox,q[1]-oy);
+  c.fillStyle="#004f6af0";c.fillRect(0,0,W,58);c.fillStyle="#fff";c.textAlign="left";c.font="700 17px sans-serif";c.fillText(r.n,14,20,W-28);c.font="15px sans-serif";c.fillText("วิ่งแล้ว "+(d/1000).toFixed(2)+" / "+(total/1000).toFixed(2)+" กม.",14,42);
+  c.fillStyle="#fffc";c.fillRect(W-150,H-20,150,20);c.fillStyle="#14232b";c.font="11px sans-serif";c.textAlign="right";c.fillText("© OpenStreetMap",W-8,H-10)}
+ Promise.all(jobs).then(function(){if(dead)return;
+  if(!got){close();toast("โหลดแผนที่ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่");return}
+  var type=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0]||"",chunks=[];
+  try{draw(0);rec=new MediaRecorder(cv.captureStream(30),type?{mimeType:type,videoBitsPerSecond:4e6}:{})}catch(e){close();toast("เครื่องนี้อัดวิดีโอไม่ได้");return}
+  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+  rec.onstop=function(){if(dead)return;
+   var mt=(rec.mimeType||type||"video/webm").split(";")[0],ext=mt.indexOf("mp4")>-1?"mp4":"webm",d=new Date(),name="route-"+d.getFullYear()+z2(d.getMonth()+1)+z2(d.getDate())+"-"+z2(d.getHours())+z2(d.getMinutes())+"."+ext,blob=new Blob(chunks,{type:mt});
+   if(!blob.size){close();toast("อัดวิดีโอไม่สำเร็จ ลองใหม่อีกครั้ง");return}
+   url=URL.createObjectURL(blob);var v=document.createElement("video");v.src=url;v.controls=v.autoplay=v.muted=v.playsInline=true;v.style.cssText=cv.style.cssText;ov.replaceChild(v,cv);
+   msg.textContent="วิดีโอพร้อมแล้ว (ใช้ดูเส้นทาง นำเข้ากลับเป็นข้อมูลไม่ได้)";xb.textContent="ปิด";
+   btn("💾 บันทึกวิดีโอ",function(){var l=document.createElement("a");l.href=url;l.download=name;document.body.appendChild(l);l.click();l.remove()});
+   var file=window.File&&new File([blob],name,{type:mt});
+   if(file&&navigator.canShare&&navigator.canShare({files:[file]}))btn("📤 แชร์",function(){navigator.share({files:[file]}).catch(function(){})})};
+  msg.textContent="กำลังอัดวิดีโอ อย่าออกจากหน้านี้…";document.addEventListener("visibilitychange",hid);rec.start(500);
+  var t0=0;(function step(ts){if(dead)return;if(ts&&!t0)t0=ts;var el=t0?ts-t0:0;draw(Math.min(1,el/dur));if(el<dur+1500)raf2=requestAnimationFrame(step);else rec.stop()})()})};
+}
 })();</script>
 </body>
 </html>
