@@ -177,7 +177,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <button class="btn ghost" id="editmode">แก้ไข</button>
 <button class="btn ghost" id="delmode">- ลบ</button>
 <button class="btn ghost" id="summary">สรุปประจำวัน</button>
-<button class="btn ghost" id="bkQuick" type="button">📷 สำรองข้อมูลเป็นรูป</button>
+<button class="btn ghost" id="bkQuick" type="button" title="สำรองข้อมูลเป็นรูป" aria-label="สำรองข้อมูลเป็นรูป">📷 สำรอง</button>
 </div>
 
 <div class="sum" id="sumBox"></div>
@@ -1251,10 +1251,12 @@ b.onclick=function(){if(navigator.onLine===false){toast("ไม่มีอิ�
 .ticket span{font-size:12px!important}
 </style>
 <style>
-#mainBtns{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-#mainBtns .btn{grid-column:span 2;min-width:0;margin:0}
-#mainBtns #summary,#mainBtns #bkQuick{grid-column:span 3}
+#mainBtns{display:grid!important;grid-template-columns:.95fr .95fr .8fr 1.5fr 1.2fr;gap:6px}
+#mainBtns .btn{grid-column:auto;min-width:0;margin:0;padding:10px 2px!important;font-size:13px!important;white-space:nowrap;text-align:center;border-radius:12px}
 </style>
 <script>(function(){var q=document.getElementById("bkQuick"),b=document.getElementById("bkExp");if(!q)return;q.onclick=function(){if(b)b.click()}})();</script>
+<style>#updTop{margin-left:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;font-weight:700}</style>
+<script>(function(){var v=document.getElementById("appVer"),m=document.getElementById("moreBox");if(!v)return;var b=document.createElement("button");b.type="button";b.id="updTop";b.textContent="🔄 อัปเดตแอป";v.appendChild(b);
+b.onclick=function(){var t=[].slice.call(m?m.querySelectorAll("button"):[]).filter(function(x){return/อัปเดตแอป/.test(x.textContent)})[0];if(t)t.click()}})();</script>
 </body>
 </html>
