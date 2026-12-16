@@ -1237,7 +1237,7 @@ navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)ba
 function chk(){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,30*60*1000);
 if(!menu)return;
-var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="🔄 อัปเดตแอป (โหลดไฟล์ใหม่)";menu.appendChild(b);
+var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="🔄 อัปเดตแอป (โหลดไฟล์ใหม่)";b.style.display="none";menu.appendChild(b);
 var v=document.createElement("div");v.className="mh";v.style.margin="4px 0 0";menu.appendChild(v);
 caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf("kgk-run")===0})[0];v.textContent=k?"เวอร์ชันที่ใช้อยู่: "+k.replace("kgk-run-",""):""}).catch(function(){});
 b.onclick=function(){if(navigator.onLine===false){toast("ไม่มีอินเทอร์เน็ต อัปเดตไม่ได้");return}navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){});ask()}
