@@ -143,7 +143,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <main>
 <div class="clk"><span class="clkBrand">Messenger</span><b id="clkT">--:--:--</b><span id="clkD"></span></div>
 <div class="head">
-<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 1.2 · อัปเดต 16 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
+<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 1.3 · อัปเดต 16 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
 <div class="wxTop" id="wxTop"><span class="wxs">กำลังโหลดสภาพอากาศ…</span></div>
 </div>
 
@@ -662,7 +662,12 @@ function mvWatch(){if(document.hidden){if(mv.w!=null){navigator.geolocation.clea
 document.addEventListener("visibilitychange",mvWatch);setInterval(mvWatch,3000);
 function mvInit(){mvLoad().then(function(){if(mv.map){mv.map.invalidateSize();return}mv.map=L.map("mvMap",{zoomControl:false}).setView([13.7276,100.5148],12);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(mv.map);mv.trail=L.polyline([],{color:"#0f6e8c",weight:4,opacity:.7}).addTo(mv.map);mv.map.on("click",function(e){mvSetDst(e.latlng.lat,e.latlng.lng,"จุดปลายทาง")});mvLocate()},function(){$("mvInfo").textContent="โหลดแผนที่ไม่ได้ ตรวจสอบอินเทอร์เน็ต (บนลิงก์ claude.ai แผนที่จะใช้ไม่ได้)"})}
 function mvPos(p){var c=p.coords;mv.me=[c.latitude,c.longitude];if(!mv.map)return;if(!mv.meM)mv.meM=L.marker(mv.me,{icon:L.divIcon({className:"mvBike",html:'<div style="font-size:34px;line-height:40px;text-align:center">🛵</div>',iconSize:[40,40],iconAnchor:[20,20]}),zIndexOffset:1000}).addTo(mv.map);else mv.meM.setLatLng(mv.me);var bk=mv.meM.getElement();if(bk&&c.speed>1&&c.heading!=null&&!isNaN(c.heading))bk.firstChild.style.transform=c.heading<180?"scaleX(-1)":"";if(c.speed>1&&!mv.map.getBounds().pad(-.15).contains(mv.me))mv.map.panTo(mv.me);if(ar&&ar.on)mv.trail.addLatLng(mv.me);if(mv.dst&&Date.now()-mv.lastR>30000)mvRoute()}
-function mvLocate(fly){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){mvPos(p);if(mv.map&&(fly||!mv.dst))mv.map.setView(mv.me,15)},function(){$("mvInfo").textContent="ยังไม่ได้รับอนุญาตให้อ่านตำแหน่ง"},{enableHighAccuracy:true,timeout:15000})}
+function mvLocate(fly){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){mvPos(p);if(mv.map&&(fly||!mv.dst))mv.map.setView(mv.me,15)},function(e){var c=e&&e.code;$("mvInfo").textContent=c===1?"ยังไม่ได้รับอนุญาตให้อ่านตำแหน่ง":"หาตำแหน่งไม่ได้ กรุณาเปิด GPS";if(fly)gpsAsk(c)},{enableHighAccuracy:true,timeout:15000})}
+function gpsAsk(c){if($("gpsDlg"))return;var d=document.createElement("dialog");d.id="gpsDlg";d.style.cssText="border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:92%;max-width:420px;padding:16px";
+ var h=document.createElement("b");h.textContent=c===1?"📍 ยังไม่ได้อนุญาตตำแหน่ง":"📍 กรุณาเปิด GPS";d.appendChild(h);
+ var t=document.createElement("p");t.style.whiteSpace="pre-line";t.textContent=c===1?"1. กดค้างที่ไอคอน KGK แล้วเลือก “การตั้งค่าเว็บไซต์”\n2. เปิดสิทธิ์ “ตำแหน่ง”\n3. กลับมากด “ลองใหม่”":"1. ปัดแถบด้านบนของจอลงมา\n2. แตะ “ตำแหน่ง” (Location) ให้เปิด\n3. กลับมากด “ลองใหม่”";d.appendChild(t);
+ [["ลองใหม่",function(){mvLocate(true)}],["ปิด"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.className="lnk on";b.textContent=x[0];b.style.marginRight="8px";b.onclick=function(){d.close();d.remove();if(x[1])x[1]()};d.appendChild(b)});
+ d.addEventListener("cancel",function(){d.remove()});document.body.appendChild(d);d.showModal()}
 function mvSetDst(la,ln,nm){mv.dst=[la,ln];if(mv.dstM)mv.dstM.setLatLng(mv.dst);else mv.dstM=L.circleMarker(mv.dst,{radius:9,color:"#fff",weight:3,fillColor:"#1b1b1b",fillOpacity:1}).addTo(mv.map);mv.dstM.unbindTooltip().bindTooltip(nm.length>40?nm.slice(0,40)+"…":nm,{permanent:true,direction:"left",className:"mvTag",offset:[-10,0]});mvRoute(true)}
 function mvRoute(fit){if(!mv.dst)return;if(!mv.me){$("mvInfo").textContent="กำลังหาตำแหน่งคุณ…";mvLocate();return}mv.lastR=Date.now();fetch("https://router.project-osrm.org/route/v1/driving/"+mv.me[1]+","+mv.me[0]+";"+mv.dst[1]+","+mv.dst[0]+"?overview=full&geometries=geojson").then(function(r){return r.json()}).then(function(j){var r=j.routes&&j.routes[0];if(!r)throw 0;var ll=r.geometry.coordinates.map(function(c){return[c[1],c[0]]});if(mv.rt)mv.rt.setLatLngs(ll);else mv.rt=L.polyline(ll,{color:"#1b5e3f",weight:7,opacity:.9}).addTo(mv.map);mv.rt.bringToBack();if(fit)mv.map.fitBounds(mv.rt.getBounds(),{padding:[30,30]});var min=Math.round(r.duration/60*1.3);$("mvInfo").innerHTML='ระยะทาง <b>'+(r.distance/1000).toFixed(1)+'</b> กม. · ประมาณ <b>'+(min>=60?Math.floor(min/60)+" ชม. "+min%60:min)+'</b> นาที <a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+mv.dst[0]+","+mv.dst[1]+'&travelmode=driving">นำทาง Google Maps</a>'},function(){$("mvInfo").textContent="คำนวณเส้นทางไม่ได้ ลองใหม่อีกครั้ง"})}
 $("mvGo").onclick=function(){var q=$("mvQ").value.trim();if(!q)return;$("mvInfo").textContent="กำลังค้นหา…";mvLoad().then(function(){return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=th&accept-language=th&q="+encodeURIComponent(q))}).then(function(r){return r.json()}).then(function(a){if(!a||!a[0]){$("mvInfo").textContent="ไม่พบสถานที่นี้ ลองพิมพ์ให้ละเอียดขึ้น";return}mvSetDst(+a[0].lat,+a[0].lon,q)},function(){$("mvInfo").textContent="ค้นหาไม่สำเร็จ"})};
@@ -924,7 +929,8 @@ $("mlR").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;ml.
 /* สแกนห้างตามเมื่อสแกนขนส่งใหม่ (หน่วงไว้ไม่ให้ชนกันที่เซิร์ฟเวอร์) */
 var _cs=window.csScan;if(typeof _cs==="function")window.csScan=function(la,ln){_cs(la,ln);if(ml.at||ml.t)setTimeout(function(){mlScan(la,ln)},2500)};
 /* ===== แจ้งเตือนสรุปอัปเดต ===== */
-var CL=[["1.2",["⚡ เมนูด่วน: ตำแหน่งของฉัน สรุปประจำวัน สำรองข้อมูล ปั๊มน้ำมัน และแผนที่","🎬 สำรองเส้นทางที่วิ่งเป็นวิดีโอได้จากปุ่มบนแผนที่"]],
+var CL=[["1.3",["📍 ถ้าหาตำแหน่งไม่ได้ จะมีหน้าต่างเตือนให้เปิด GPS พร้อมปุ่มลองใหม่","⚡ เมนูด่วน: ตำแหน่งของฉัน สรุปประจำวัน สำรองข้อมูล ปั๊มน้ำมัน และแผนที่","🎬 สำรองเส้นทางที่วิ่งเป็นวิดีโอได้จากปุ่มบนแผนที่"]],
+["1.2",["⚡ เมนูด่วน: ตำแหน่งของฉัน สรุปประจำวัน สำรองข้อมูล ปั๊มน้ำมัน และแผนที่","🎬 สำรองเส้นทางที่วิ่งเป็นวิดีโอได้จากปุ่มบนแผนที่"]],
 ["1.1",["🎬 ปุ่มใหม่บนแผนที่ (ใต้ปุ่ม ⏪): สำรองเส้นทางที่วิ่งเป็นวิดีโอ","บันทึกวิดีโอลงเครื่องได้ และแชร์ได้ในเครื่องที่รองรับ","ต้องต่ออินเทอร์เน็ตและมีเส้นทางที่บันทึกไว้ วิดีโอใช้กู้ข้อมูลไม่ได้"]],
 ["4.6",["⚠️ ตรวจเลขไมล์ผิดปกติ (สิ้นสุดน้อยกว่าเริ่มต้น ไมล์ไม่ต่อกัน ระยะผิดปกติ)","⛽ แสดงต้นทุนน้ำมันต่อ กม. เทียบค่าเฉลี่ยของคุณ","📱 ทางลัดบนไอคอนแอป: เพิ่มงานใหม่ / โหมดวิ่งอัตโนมัติ (กดค้างที่ไอคอน)","📍 เด้งถามว่าถึงจุดหมายแล้วใช่ไหม เมื่อเข้าใกล้ 300 ม. หรือรถจอดนาน แล้วบันทึกเวลาให้","🗑️ ลบรูปถ่ายเก่าได้ (หน้าข้อมูลบริษัท > จัดการรูปถ่าย) ตั้งให้ลบเองได้"]],["4.5",["ไมล์เริ่มต้นของงานใหม่ใส่ต่อจากไมล์สิ้นสุดของงานล่าสุดให้อัตโนมัติ (แก้เองได้)"]],["4.4",["🎤 พูดเพิ่มสถานที่: กดไมค์แล้วพูดชื่อสถานที่ เพิ่มเป็นช่องใหม่ให้เอง พูด “แล้วก็” คั่นเพื่อเพิ่มหลายที่ในครั้งเดียว (ต้องมีอินเทอร์เน็ต)"]],["4.3",["เอาปุ่มความปลอดภัยออกตามที่ขอ"]],["4.2",["🛡️ ปุ่มความปลอดภัย: โทร 191 ส่งตำแหน่งให้คนที่ไว้ใจทาง SMS/LINE และตั้งเช็กอิน 15/30/60 นาที"]],["4.1",["🏬 สแกนห้างสรรพสินค้าใกล้ฉัน (แท็บขนส่งใกล้ฉัน) เลือกรัศมีได้ 3/5/10 กม. พร้อมปุ่มนำทางและโทร","🆕 แจ้งเตือนสรุปว่าอัปเดตอะไรบ้างทุกครั้งที่ขึ้นเวอร์ชันใหม่"]],
 ["4.0",["ปุ่มค้นหาห้างบน Google Maps ท้ายแท็บขนส่งใกล้ฉัน"]],
@@ -1236,7 +1242,7 @@ b.onclick=function(){if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null
 if(!("serviceWorker"in navigator))return;
 var menu=document.getElementById("moreBox"),had=!!navigator.serviceWorker.controller,bar=document.createElement("div");
 bar.id="updBar";bar.hidden=true;bar.innerHTML='<span>🔄 มีเวอร์ชันใหม่แล้ว</span><button type="button">โหลดใหม่</button>';document.body.appendChild(bar);
-function fresh(){return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("kgk-run")===0}).map(function(k){return caches.delete(k)}))}).catch(function(){})}
+function fresh(){return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("kgk-run")===0||k==="kgk-page"}).map(function(k){return caches.delete(k)}))}).catch(function(){})}
 function reloadNew(){fresh().then(function(){location.reload()})}
 var dlg=document.createElement("div");dlg.id="updAsk";dlg.hidden=true;dlg.innerHTML='<div class="box" role="dialog" aria-modal="true"><h3>ก่อนอัปเดตแอป</h3><p id="updTxt">ต้องการสำรองข้อมูลเป็นรูปไว้ก่อนไหม? (ข้อมูลของคุณไม่หายตอนอัปเดต แต่สำรองไว้ปลอดภัยกว่า)</p><div class="row"><button type="button" class="go" id="updBk">📷 สำรองก่อน แล้วอัปเดต</button><button type="button" id="updNo">อัปเดตเลย ไม่ต้องสำรอง</button><button type="button" id="updCancel">ยกเลิก</button></div></div>';document.body.appendChild(dlg);
 var st=document.createElement("style");st.textContent="#updAsk{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px}#updAsk[hidden]{display:none}#updAsk .box{background:var(--card,#fff);color:var(--ink,#14232b);border-radius:16px;padding:18px;max-width:380px;width:100%}#updAsk h3{margin:0 0 8px;font-size:18px}#updAsk p{margin:0 0 14px;font-size:15px;line-height:1.5}#updAsk .row{display:grid;gap:8px}#updAsk button{padding:12px;border-radius:12px;border:2px solid var(--acc,#0b6e8c);background:transparent;color:var(--acc,#0b6e8c);font:inherit;font-weight:700}#updAsk button.go{background:var(--acc,#0b6e8c);color:#fff}";document.head.appendChild(st);
@@ -1375,6 +1381,24 @@ $("mvRec").onclick=function(){if(recBusy)return;
   msg.textContent="กำลังอัดวิดีโอ อย่าออกจากหน้านี้…";document.addEventListener("visibilitychange",hid);rec.start(500);
   var t0=0;(function step(ts){if(dead)return;if(ts&&!t0)t0=ts;var el=t0?ts-t0:0;draw(Math.min(1,el/dur));if(el<dur+1500)raf2=requestAnimationFrame(step);else rec.stop()})()})};
 }
+})();</script>
+<style>#updTop.has-new{position:relative}#updTop.has-new::after{content:"NEW";position:absolute;top:-9px;right:-8px;background:#d32f2f;color:#fff;font:700 11px/1 sans-serif;padding:4px 6px;border-radius:9px;pointer-events:none}</style>
+<script>(function(){
+var btn=document.getElementById("updTop");if(!btn)return;
+function ver(d){var e=d.getElementById("appVer"),m=e&&/\d+(\.\d+)+/.exec(e.textContent);return m?m[0]:""}
+var current=ver(document),busy=false;
+function check(){
+if(busy||!current||navigator.onLine===false)return;busy=true;
+var url=new URL(location.pathname+"?check="+Date.now(),location.href).href;
+fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+var latest=ver(new DOMParser().parseFromString(t,"text/html"));
+if(latest)btn.classList.toggle("has-new",latest.localeCompare(current,undefined,{numeric:true})>0)
+}).catch(function(){}).then(function(){busy=false;
+if(window.caches)setTimeout(function(){caches.keys().then(function(ks){ks.forEach(function(k){caches.open(k).then(function(c){c.delete(url)})})}).catch(function(){})},3000)})}
+check();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+window.addEventListener("online",check);
+setInterval(check,30*60*1000);
 })();</script>
 </body>
 </html>
