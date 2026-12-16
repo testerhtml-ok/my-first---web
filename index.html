@@ -194,6 +194,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div style="grid-column:1/-1"><label for="fuel">ค่าน้ำมัน (ระบุ)</label><input id="fuel" type="number" inputmode="decimal" min="0" step="1"></div>
 </div>
 <label for="ot">จำนวน OT (ชม.)</label><input id="ot" type="number" inputmode="decimal" min="0" step="0.5">
+<div class="kmtot" style="margin-top:6px" aria-live="polite">เป็นเงิน OT: <b id="otPay">0 บาท</b> <small>(ชม.ละ 100 บาท)</small></div>
 <label for="svc">เซอร์วิสรถ (ระบุ)</label><input id="svc" list="dlSvc">
 <label for="plate">ทะเบียนรถที่ใช้วิ่งงาน (ระบุ)</label><input id="plate" list="dlPlate">
 <label for="note">หมายเหตุ</label><input id="note">
@@ -1424,5 +1425,15 @@ window.addEventListener("online",check);
 setInterval(check,30*60*1000);
 })();</script>
 <style>/* ช่องกรอกข้อมูลแบบกระชับ */form input:not([type=checkbox]):not([type=radio]),form select{padding:4px 10px;min-height:36px!important;border-radius:8px}form label{font-size:13px;margin:6px 0 2px}.kmtot{padding:6px 10px!important;font-size:14px}</style>
+<script>
+/* เงิน OT: ชั่วโมงละ 100 บาท */
+(function(){
+var OT_RATE=100,inp=document.getElementById("ot"),out=document.getElementById("otPay");
+function upd(){var h=Math.max(0,parseFloat(inp.value)||0);out.textContent=(Math.round(h*OT_RATE*100)/100).toLocaleString("th-TH")+" บาท"}
+inp.addEventListener("input",upd);
+["resetForm","startEdit"].forEach(function(n){var f=window[n];if(typeof f==="function")window[n]=function(){var r=f.apply(this,arguments);upd();return r}});
+upd();
+})();
+</script>
 </body>
 </html>
