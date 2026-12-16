@@ -172,11 +172,12 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div><b id="sO2">–</b><span>ไมล์สิ้นสุด</span></div>
 </section>
 
-<div class="btns">
+<div class="btns" id="mainBtns">
 <button class="btn" id="toggle">+ เพิ่ม</button>
 <button class="btn ghost" id="editmode">แก้ไข</button>
 <button class="btn ghost" id="delmode">- ลบ</button>
 <button class="btn ghost" id="summary">สรุปประจำวัน</button>
+<button class="btn ghost" id="bkQuick" type="button">📷 สำรองข้อมูลเป็นรูป</button>
 </div>
 
 <div class="sum" id="sumBox"></div>
@@ -1224,7 +1225,14 @@ var menu=document.getElementById("moreBox"),had=!!navigator.serviceWorker.contro
 bar.id="updBar";bar.hidden=true;bar.innerHTML='<span>🔄 มีเวอร์ชันใหม่แล้ว</span><button type="button">โหลดใหม่</button>';document.body.appendChild(bar);
 function fresh(){return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("kgk-run")===0}).map(function(k){return caches.delete(k)}))}).catch(function(){})}
 function reloadNew(){fresh().then(function(){location.reload()})}
-bar.querySelector("button").onclick=reloadNew;
+var dlg=document.createElement("div");dlg.id="updAsk";dlg.hidden=true;dlg.innerHTML='<div class="box" role="dialog" aria-modal="true"><h3>ก่อนอัปเดตแอป</h3><p id="updTxt">ต้องการสำรองข้อมูลเป็นรูปไว้ก่อนไหม? (ข้อมูลของคุณไม่หายตอนอัปเดต แต่สำรองไว้ปลอดภัยกว่า)</p><div class="row"><button type="button" class="go" id="updBk">📷 สำรองก่อน แล้วอัปเดต</button><button type="button" id="updNo">อัปเดตเลย ไม่ต้องสำรอง</button><button type="button" id="updCancel">ยกเลิก</button></div></div>';document.body.appendChild(dlg);
+var st=document.createElement("style");st.textContent="#updAsk{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px}#updAsk[hidden]{display:none}#updAsk .box{background:var(--card,#fff);color:var(--ink,#14232b);border-radius:16px;padding:18px;max-width:380px;width:100%}#updAsk h3{margin:0 0 8px;font-size:18px}#updAsk p{margin:0 0 14px;font-size:15px;line-height:1.5}#updAsk .row{display:grid;gap:8px}#updAsk button{padding:12px;border-radius:12px;border:2px solid var(--acc,#0b6e8c);background:transparent;color:var(--acc,#0b6e8c);font:inherit;font-weight:700}#updAsk button.go{background:var(--acc,#0b6e8c);color:#fff}";document.head.appendChild(st);
+var tm=null;function lb(){try{return typeof lsGet==="function"?lsGet("messenger-lastbackup"):localStorage.getItem("messenger-lastbackup")}catch(e){return null}}
+function close(){dlg.hidden=true;clearInterval(tm);var u=document.getElementById("updBk");u.disabled=false;u.textContent="📷 สำรองก่อน แล้วอัปเดต";document.getElementById("updTxt").textContent="ต้องการสำรองข้อมูลเป็นรูปไว้ก่อนไหม? (ข้อมูลของคุณไม่หายตอนอัปเดต แต่สำรองไว้ปลอดภัยกว่า)";document.getElementById("updNo").textContent="อัปเดตเลย ไม่ต้องสำรอง"}
+function ask(){dlg.hidden=false;var u=document.getElementById("updBk");
+u.onclick=function(){var before=lb(),be=document.getElementById("bkExp");if(!be){close();reloadNew();return}u.disabled=true;u.textContent="กำลังสำรอง…";document.getElementById("updTxt").textContent="กำลังสร้างรูปสำรอง เมื่อบันทึกไฟล์เสร็จแล้วจะอัปเดตให้เอง ถ้าไม่ขึ้นเอง กด “อัปเดตต่อ”";document.getElementById("updNo").textContent="อัปเดตต่อ";be.click();var n=0;tm=setInterval(function(){n++;if(lb()!==before){clearInterval(tm);setTimeout(function(){close();reloadNew()},1200)}else if(n>120)clearInterval(tm)},500)};
+document.getElementById("updNo").onclick=function(){close();reloadNew()};document.getElementById("updCancel").onclick=close}
+bar.querySelector("button").onclick=ask;
 navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)bar.hidden=false;had=true});
 function chk(){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,30*60*1000);
@@ -1232,9 +1240,21 @@ if(!menu)return;
 var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="🔄 อัปเดตแอป (โหลดไฟล์ใหม่)";menu.appendChild(b);
 var v=document.createElement("div");v.className="mh";v.style.margin="4px 0 0";menu.appendChild(v);
 caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf("kgk-run")===0})[0];v.textContent=k?"เวอร์ชันที่ใช้อยู่: "+k.replace("kgk-run-",""):""}).catch(function(){});
-b.onclick=function(){if(navigator.onLine===false){toast("ไม่มีอินเทอร์เน็ต อัปเดตไม่ได้");return}b.disabled=true;toast("กำลังโหลดเวอร์ชันล่าสุด ข้อมูลของคุณไม่หาย…");
-navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){}).then(function(){return new Promise(function(ok){setTimeout(ok,800)})}).then(reloadNew)}
+b.onclick=function(){if(navigator.onLine===false){toast("ไม่มีอินเทอร์เน็ต อัปเดตไม่ได้");return}navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){});ask()}
 })();</script>
 <style>.clk .clkBrand{flex:1 0 100%;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);line-height:1;margin-bottom:-2px}</style>
+<style>
+.ticket{padding:10px 14px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 10px!important}
+.ticket div:nth-child(n+3){padding-top:0!important;border-top:0!important}
+.ticket div:nth-child(n+4){padding-top:8px!important;border-top:2px dashed var(--line)!important}
+.ticket b{font-size:20px!important;line-height:1.2!important}
+.ticket span{font-size:12px!important}
+</style>
+<style>
+#mainBtns{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#mainBtns .btn{grid-column:span 2;min-width:0;margin:0}
+#mainBtns #summary,#mainBtns #bkQuick{grid-column:span 3}
+</style>
+<script>(function(){var q=document.getElementById("bkQuick"),b=document.getElementById("bkExp");if(!q)return;q.onclick=function(){if(b)b.click()}})();</script>
 </body>
 </html>
