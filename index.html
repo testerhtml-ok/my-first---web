@@ -143,7 +143,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <main>
 <div class="clk"><span class="clkBrand">Messenger</span><b id="clkT">--:--:--</b><span id="clkD"></span></div>
 <div class="head">
-<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 1.1 · อัปเดต 16 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
+<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 1.2 · อัปเดต 16 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
 <div class="wxTop" id="wxTop"><span class="wxs">กำลังโหลดสภาพอากาศ…</span></div>
 </div>
 
@@ -924,7 +924,8 @@ $("mlR").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;ml.
 /* สแกนห้างตามเมื่อสแกนขนส่งใหม่ (หน่วงไว้ไม่ให้ชนกันที่เซิร์ฟเวอร์) */
 var _cs=window.csScan;if(typeof _cs==="function")window.csScan=function(la,ln){_cs(la,ln);if(ml.at||ml.t)setTimeout(function(){mlScan(la,ln)},2500)};
 /* ===== แจ้งเตือนสรุปอัปเดต ===== */
-var CL=[["1.1",["🎬 ปุ่มใหม่บนแผนที่ (ใต้ปุ่ม ⏪): สำรองเส้นทางที่วิ่งเป็นวิดีโอ","บันทึกวิดีโอลงเครื่องได้ และแชร์ได้ในเครื่องที่รองรับ","ต้องต่ออินเทอร์เน็ตและมีเส้นทางที่บันทึกไว้ วิดีโอใช้กู้ข้อมูลไม่ได้"]],
+var CL=[["1.2",["⚡ เมนูด่วน: ตำแหน่งของฉัน สรุปประจำวัน สำรองข้อมูล ปั๊มน้ำมัน และแผนที่","🎬 สำรองเส้นทางที่วิ่งเป็นวิดีโอได้จากปุ่มบนแผนที่"]],
+["1.1",["🎬 ปุ่มใหม่บนแผนที่ (ใต้ปุ่ม ⏪): สำรองเส้นทางที่วิ่งเป็นวิดีโอ","บันทึกวิดีโอลงเครื่องได้ และแชร์ได้ในเครื่องที่รองรับ","ต้องต่ออินเทอร์เน็ตและมีเส้นทางที่บันทึกไว้ วิดีโอใช้กู้ข้อมูลไม่ได้"]],
 ["4.6",["⚠️ ตรวจเลขไมล์ผิดปกติ (สิ้นสุดน้อยกว่าเริ่มต้น ไมล์ไม่ต่อกัน ระยะผิดปกติ)","⛽ แสดงต้นทุนน้ำมันต่อ กม. เทียบค่าเฉลี่ยของคุณ","📱 ทางลัดบนไอคอนแอป: เพิ่มงานใหม่ / โหมดวิ่งอัตโนมัติ (กดค้างที่ไอคอน)","📍 เด้งถามว่าถึงจุดหมายแล้วใช่ไหม เมื่อเข้าใกล้ 300 ม. หรือรถจอดนาน แล้วบันทึกเวลาให้","🗑️ ลบรูปถ่ายเก่าได้ (หน้าข้อมูลบริษัท > จัดการรูปถ่าย) ตั้งให้ลบเองได้"]],["4.5",["ไมล์เริ่มต้นของงานใหม่ใส่ต่อจากไมล์สิ้นสุดของงานล่าสุดให้อัตโนมัติ (แก้เองได้)"]],["4.4",["🎤 พูดเพิ่มสถานที่: กดไมค์แล้วพูดชื่อสถานที่ เพิ่มเป็นช่องใหม่ให้เอง พูด “แล้วก็” คั่นเพื่อเพิ่มหลายที่ในครั้งเดียว (ต้องมีอินเทอร์เน็ต)"]],["4.3",["เอาปุ่มความปลอดภัยออกตามที่ขอ"]],["4.2",["🛡️ ปุ่มความปลอดภัย: โทร 191 ส่งตำแหน่งให้คนที่ไว้ใจทาง SMS/LINE และตั้งเช็กอิน 15/30/60 นาที"]],["4.1",["🏬 สแกนห้างสรรพสินค้าใกล้ฉัน (แท็บขนส่งใกล้ฉัน) เลือกรัศมีได้ 3/5/10 กม. พร้อมปุ่มนำทางและโทร","🆕 แจ้งเตือนสรุปว่าอัปเดตอะไรบ้างทุกครั้งที่ขึ้นเวอร์ชันใหม่"]],
 ["4.0",["ปุ่มค้นหาห้างบน Google Maps ท้ายแท็บขนส่งใกล้ฉัน"]],
 ["3.9",["โหมดสี ตามระบบ/มืด/แสงจ้า","เตือนฝนตก และเตือนเก็บของกันเปียกตอนจบงาน","เตือนเอกสารรถหมดอายุ (30 และ 7 วัน)","เตือนแบตเตอรี่ต่ำที่ 20%","เตือนกลับมาดูหน้าบันทึกทุก 10 นาที"]],
@@ -993,8 +994,19 @@ function upd(){var rows=[].slice.call(document.querySelectorAll("#places .prow")
  if(km>0&&fuel>0){var c=fuel/km,sf=0,sk=0,n=0;runsAll().forEach(function(r){if(r&&r.km>0&&r.fuel>0&&!(ed&&r.id==ed)){sf+=r.fuel;sk+=r.km;n++}});var t="⛽ ต้นทุนน้ำมัน "+(Math.round(c*100)/100)+" บาท/กม.";if(n>=3){var av=sf/sk;t+=" (เฉลี่ยของคุณ "+(Math.round(av*100)/100)+")"+(c>av*1.5?" ⚠️ สูงกว่าปกติ ตรวจตัวเลขอีกที":"")}cb.textContent=t;cb.hidden=false}else cb.hidden=true}
 var _k=window.kmShow;if(typeof _k==="function")window.kmShow=function(){var r=_k.apply(this,arguments);try{upd()}catch(e){}return r};
 $("fuel").addEventListener("input",upd);$("places").addEventListener("input",function(){setTimeout(upd,0)});$("toggle").addEventListener("click",function(){setTimeout(upd,50)});upd();
+function quickMenu(){var d=document.createElement("dialog");d.style.cssText="border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:92%;max-width:420px;padding:16px";
+ function add(t,f){var b=document.createElement("button");b.type="button";b.className="lnk";b.textContent=t;b.style.cssText="display:block;width:100%;margin-top:8px;padding:12px";b.onclick=function(){d.close();d.remove();if(f)f()};d.appendChild(b)}
+ function go(id){var e=$(id),pg=e&&e.closest('[id^="pg"]');if(pg)showPg(+pg.id.slice(2));return e}
+ function see(e){if(e)setTimeout(function(){e.scrollIntoView({block:"center"})},100)}
+ var h=document.createElement("b");h.textContent="⚡ เมนูด่วน";d.appendChild(h);
+ add("📍 ตำแหน่งของฉัน",function(){showPg(3);see($("mvMap"));setTimeout(function(){$("mvMe").click()},900)});
+ add("📋 สรุปประจำวัน",function(){showPg(1);$("summary").click();see($("sumBox"))});
+ add("📷 สำรองข้อมูล",function(){showPg(1);$("bkQuick").click()});
+ add("⛽ ปั๊มน้ำมันใกล้ฉัน",function(){var e=go("gsScan");if(e){e.click();see(e)}});
+ add("🗺️ แผนที่และเส้นทาง",function(){showPg(3);see($("mvMap"))});
+ add("ปิด");document.body.appendChild(d);d.showModal()}
 /* 3) ทางลัดจากไอคอนแอป */
-try{var q=new URLSearchParams(location.search).get("a");if(q){setTimeout(function(){if(q==="new"){showPg(1);$("form").classList.add("open");$("form").scrollIntoView()}else if(q==="auto"){showPg(3)}try{history.replaceState(null,"",location.pathname)}catch(e){}},400)}}catch(e){}
+try{var q=new URLSearchParams(location.search).get("a");if(q){setTimeout(function(){if(q==="new"){showPg(1);$("form").classList.add("open");$("form").scrollIntoView()}else if(q==="auto"){showPg(3)}else if(q==="menu"){quickMenu()}try{history.replaceState(null,"",location.pathname)}catch(e){}},400)}}catch(e){}
 /* 5) ใกล้ถึง/จอดแล้ว ถามว่าถึงจุดหมายหรือยัง */
 var seenKey="",seenStops=0,dis={},nb=$("nearBan"),curK="";
 function nextStop(){var td=iso(new Date()),rs=runsAll().filter(function(r){return r.d===td&&r.stops}).sort(function(a,b){return String(a.id)<String(b.id)?-1:1});for(var i=0;i<rs.length;i++)for(var j=0;j<rs[i].stops.length;j++)if(!rs[i].stops[j].tm&&rs[i].stops[j].p)return{r:rs[i],j:j,s:rs[i].stops[j]};return null}
