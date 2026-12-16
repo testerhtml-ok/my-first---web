@@ -60,6 +60,18 @@
      "type": "image/png"
     }
    ]
+  },
+  {
+   "name": "เมนูด่วน",
+   "short_name": "เมนูด่วน",
+   "url": "./?a=menu",
+   "icons": [
+    {
+     "src": "icon-kgk-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
   }
  ],
  "categories": [
