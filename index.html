@@ -284,7 +284,11 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="mb2" id="mlR"><span class="mh" style="margin:0 4px 0 0">รัศมี</span><button class="lnk" type="button" data-r="3000">3 กม.</button><button class="lnk on" type="button" data-r="5000">5 กม.</button><button class="lnk" type="button" data-r="10000">10 กม.</button></div>
 <div class="mh" id="mlSt" style="margin-top:8px">กดสแกนห้างเพื่อค้นหารอบตัว</div><div id="mlList"></div>
 <div class="mh" style="margin-top:10px">ข้อมูลจาก OpenStreetMap อาจไม่ครบทุกห้าง <a class="lnk" id="mlG" target="_blank" rel="noopener" href="https://www.google.com/maps/search/%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%A3%E0%B8%A3%E0%B8%9E%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B9%89%E0%B8%B2">ค้นเพิ่มใน Google Maps</a></div></div>
-</section></div>
+</section>
+<section class="hist" id="medBox"><div class="hh"><h2>โรงพยาบาลและคลินิกใกล้ฉัน</h2><button class="lnk on" type="button" id="medGo">🔄 สแกนใหม่</button></div>
+<div class="mh">สแกนรอบตัวเมื่อเปิดหน้านี้ ฉุกเฉินโทร <a href="tel:1669">1669</a></div>
+<div class="mb2" id="medR"><span class="mh" style="margin:0 4px 0 0">รัศมี</span></div>
+<div id="medOut" style="font-size:.85rem"></div></section></div>
 <div id="pg6" style="display:none">
 <section class="hist"><div class="hh"><h2>วันลาทั้งหมด</h2><span class="spdH" style="gap:4px"><button class="lnk" type="button" id="lvPY">‹</button><b id="lvY"></b><button class="lnk" type="button" id="lvNY">›</button></span></div>
 <div class="lvG"><div class="lvC"><div class="mh" style="margin:0">🏖️ ลาพักร้อน (18 วัน/ปี · สะสมเดือนละ 1.5 วัน)</div><div class="lvN" id="lvVac"></div><div class="sub" id="lvVac2"></div><div class="lvBar"><i id="lvVacB"></i></div></div>
@@ -951,7 +955,7 @@ $("mlR").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;ml.
 /* สแกนห้างตามเมื่อสแกนขนส่งใหม่ (หน่วงไว้ไม่ให้ชนกันที่เซิร์ฟเวอร์) */
 var _cs=window.csScan;if(typeof _cs==="function")window.csScan=function(la,ln){_cs(la,ln);if(ml.at||ml.t)setTimeout(function(){mlScan(la,ln)},2500)};
 /* ===== แจ้งเตือนสรุปอัปเดต ===== */
-var CL=[["2.3",["🏦 เพิ่มปุ่มแอปธนาคาร ใส่สีตามธนาคาร","📝 สำรองแบบละเอียดได้ก่อนอัปเดต","🗺️ ปุ่มบนแผนที่มีชื่อกำกับ","📶 กล่องสถานะเน็ตและค่าเงินเล็กลง"]],["2.2",["⚠️ เตือนภัยข้างหน้า: ข่าวจราจร จุดอันตรายที่ปักเอง และโอกาสฝน"]],["2.1",["🛵 สแกนวินไม่สำเร็จ จะลองใหม่ให้เองอีกรอบ"]],["2.0",["📐 ปุ่มไอคอนแถวบนขนาดเท่ากันทุกปุ่ม"]],["1.9",["🛵 ปุ่มใหม่ วินมอไซค์ ข้างปุ่มรถเมล์"]],["1.8",["💰 สรุปยอดเงิน OT รายวันและรายเดือน","⚙️ ตั้งเรต OT เองได้ในฟอร์มกรอกงาน","⚡ หน้าต้อนรับหายเร็วขึ้น"]],["1.7",["🆕 ป้าย NEW ที่ปุ่มอัปเดตแอปเมื่อมีเวอร์ชันใหม่ และอัปเดตเมื่อกดปุ่มเท่านั้น","📍 หน้าต่างเตือนตำแหน่งมีขั้นตอนเปิด GPS และเหลือแค่ปุ่มปิด","📝 ช่องกรอกข้อมูลเล็กลง ดูกระชับขึ้น","📋 หน้าต่างนี้แสดงรายการที่แก้ไขแล้ว"]],
+var CL=[["2.3",["🏥 หาโรงพยาบาลและคลินิกใกล้ฉัน 1–10 กม.","🏦 เพิ่มปุ่มแอปธนาคาร ใส่สีตามธนาคาร","📝 สำรองแบบละเอียดได้ก่อนอัปเดต","🗺️ ปุ่มบนแผนที่มีชื่อกำกับ","📶 กล่องสถานะเน็ตและค่าเงินเล็กลง"]],["2.2",["⚠️ เตือนภัยข้างหน้า: ข่าวจราจร จุดอันตรายที่ปักเอง และโอกาสฝน"]],["2.1",["🛵 สแกนวินไม่สำเร็จ จะลองใหม่ให้เองอีกรอบ"]],["2.0",["📐 ปุ่มไอคอนแถวบนขนาดเท่ากันทุกปุ่ม"]],["1.9",["🛵 ปุ่มใหม่ วินมอไซค์ ข้างปุ่มรถเมล์"]],["1.8",["💰 สรุปยอดเงิน OT รายวันและรายเดือน","⚙️ ตั้งเรต OT เองได้ในฟอร์มกรอกงาน","⚡ หน้าต้อนรับหายเร็วขึ้น"]],["1.7",["🆕 ป้าย NEW ที่ปุ่มอัปเดตแอปเมื่อมีเวอร์ชันใหม่ และอัปเดตเมื่อกดปุ่มเท่านั้น","📍 หน้าต่างเตือนตำแหน่งมีขั้นตอนเปิด GPS และเหลือแค่ปุ่มปิด","📝 ช่องกรอกข้อมูลเล็กลง ดูกระชับขึ้น","📋 หน้าต่างนี้แสดงรายการที่แก้ไขแล้ว"]],
 ["1.3",["📍 ถ้าหาตำแหน่งไม่ได้ จะมีหน้าต่างเตือนให้เปิด GPS พร้อมปุ่มลองใหม่","⚡ เมนูด่วน: ตำแหน่งของฉัน สรุปประจำวัน สำรองข้อมูล ปั๊มน้ำมัน และแผนที่","🎬 สำรองเส้นทางที่วิ่งเป็นวิดีโอได้จากปุ่มบนแผนที่"]],
 ["1.2",["⚡ เมนูด่วน: ตำแหน่งของฉัน สรุปประจำวัน สำรองข้อมูล ปั๊มน้ำมัน และแผนที่","🎬 สำรองเส้นทางที่วิ่งเป็นวิดีโอได้จากปุ่มบนแผนที่"]],
 ["1.1",["🎬 ปุ่มใหม่บนแผนที่ (ใต้ปุ่ม ⏪): สำรองเส้นทางที่วิ่งเป็นวิดีโอ","บันทึกวิดีโอลงเครื่องได้ และแชร์ได้ในเครื่องที่รองรับ","ต้องต่ออินเทอร์เน็ตและมีเส้นทางที่บันทึกไว้ วิดีโอใช้กู้ข้อมูลไม่ได้"]],
@@ -1538,5 +1542,23 @@ box.addEventListener("toggle",function(){if(box.open)load()});
 })();
 </script>
 <style>.mvBtns button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:58px!important;height:auto!important;min-height:48px;padding:4px 2px!important;line-height:1.15!important}.mvBtns button::after{font-size:10px;font-weight:700;white-space:nowrap}#mvFs::after{content:"เต็มจอ"}.mvFull #mvFs::after{content:"ย่อจอ"}#mvFol::after{content:"ตามฉัน"}#mvRp::after{content:"ย้อนหลัง"}#mvRec::after{content:"ทำวิดีโอ"}</style>
+<script>(function(){
+var rad=document.getElementById("medR"),out=document.getElementById("medOut"),go=document.getElementById("medGo"),R=1,at=null,busy=false;
+[1,2,3,5,10].forEach(function(k){var x=document.createElement("button");x.type="button";x.className="lnk"+(k===R?" on":"");x.textContent=k+" กม.";x.onclick=function(){if(busy)return;R=k;rad.querySelectorAll("button").forEach(function(y){y.classList.toggle("on",y===x)});scan(true)};rad.appendChild(x)});
+function dist(a,b,c,d){var R=Math.PI/180,x=Math.sin((c-a)*R/2),y=Math.sin((d-b)*R/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*R)*Math.cos(c*R)*y*y))}
+function ask(q,i){var u=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];return fetch(u[i],{method:"POST",body:new URLSearchParams({data:q})}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(i<u.length-1)return ask(q,i+1);throw e})}
+function link(t,h){var a=document.createElement("a");a.textContent=t;a.href=h;a.target="_blank";a.rel="noopener";a.style.marginRight="14px";return a}
+function done(m){busy=false;go.disabled=false;out.textContent=m||""}
+function scan(force){if(busy)return;if(!navigator.geolocation){done("เครื่องนี้หาตำแหน่งไม่ได้");return}busy=true;go.disabled=true;var km=R;if(force)out.textContent="กำลังหาตำแหน่ง…";
+navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude,ln=p.coords.longitude;if(!force&&at&&dist(at[0],at[1],la,ln)<1){busy=false;go.disabled=false;return}out.textContent="กำลังค้นหา…";
+ask('[out:json][timeout:25];nwr["amenity"~"^(hospital|clinic)$"](around:'+km*1000+','+la+','+ln+');out center tags;',0).then(function(j){at=[la,ln];
+var L=(j.elements||[]).map(function(e){var y=e.lat||(e.center||{}).lat,x=e.lon||(e.center||{}).lon,t=e.tags||{};return{y:y,x:x,t:t,d:dist(la,ln,y,x)}}).sort(function(a,b){return a.d-b.d});
+if(!L.length){done("ไม่พบในระยะ "+km+" กม."+(km<10?" ลองเพิ่มระยะ":""));return}
+done();out.textContent="พบ "+L.length+" แห่ง"+(L.length>30?" (แสดง 30 แห่งที่ใกล้สุด)":"");
+L.slice(0,30).forEach(function(h){var d=document.createElement("div");d.style.cssText="padding:6px 0;border-top:1px solid var(--line)";var b=document.createElement("b");b.textContent=(h.t.amenity==="hospital"?"🏥 ":"🩺 ")+(h.t["name:th"]||h.t.name||(h.t.amenity==="hospital"?"โรงพยาบาล (ไม่มีชื่อ)":"คลินิก (ไม่มีชื่อ)"));d.appendChild(b);d.appendChild(document.createTextNode(" · "+h.d.toFixed(1)+" กม."));d.appendChild(document.createElement("br"));d.appendChild(link("🧭 นำทาง","https://www.google.com/maps/dir/?api=1&destination="+h.y+","+h.x));var ph=h.t.phone||h.t["contact:phone"];if(ph)d.appendChild(link("📞 โทร","tel:"+ph.split(";")[0]));out.appendChild(d)})
+}).catch(function(){done("ค้นหาไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่")})},function(){done("หาตำแหน่งไม่ได้ กรุณาเปิด GPS และอนุญาตตำแหน่ง")},{enableHighAccuracy:true,timeout:15000})}
+go.onclick=function(){scan(true)};
+document.getElementById("tab5").addEventListener("click",function(){scan(!at)});
+})();</script>
 </body>
 </html>
