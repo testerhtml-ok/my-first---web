@@ -1268,9 +1268,9 @@ var MN=["January","February","March","April","May","June","July","August","Septe
 if(kind==="leave")dmy=function(v){if(!v)return["","",""];var a=v.split("-");return[+a[2]+"",MN[a[1]-1],a[0]]};
 dur=function(a,b){return dur0(a,b).replace("ชม.","hr").replace("น.","min")};q=function(k){return q0(k)||V[k]||""};d[2]=function(){draw();x.fillStyle="#0a2a8a";
 if(real){sig.forEach(function(g){var y=840+g.i*110;x.drawImage(g.im,960,y+4,200,87);x.fillStyle="#111";T(g.w,1232,y+100,20,"right")});return}
-if(kind==="time")for(var i=0;i<11;i++)T("(หัวหน้าเซ็น)",1090,910+i*110,30,"center");
+if(kind==="time")for(var i=0;i<11;i++){T("(หัวหน้า หรือ",1090,890+i*110,28,"center");T("คนที่ใช้เซ็น)",1090,925+i*110,28,"center")}
 else if(kind==="leave"){T("(Employee signature)",650,1100,32,"center");T("(Supervisor signature)",1660,1385,32,"center");T("✓",1147,1182,36)}
-else for(var n=0;n<2;n++)T("(หัวหน้าเซ็น)",1777,710+n*240,26,"center",165);
+else for(var n=0;n<2;n++){T("(หัวหน้า หรือ",1777,690+n*240,26,"center",165);T("คนที่ใช้เซ็น)",1777,725+n*240,26,"center",165)}
 x.save();x.translate(d[0]/2,d[1]/2);x.rotate(-0.5);x.fillStyle="rgba(214,69,69,.16)";T("ตัวอย่าง",0,60,260,"center",0,1);x.restore()};
 try{mk0()}finally{q=q0;d[2]=draw;dmy=dmy0;dur=dur0}})};
 box.addEventListener("click",function(e){var k=e.target.getAttribute("data-f");if(k){cur=k;make()}});
