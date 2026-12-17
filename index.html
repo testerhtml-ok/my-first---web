@@ -233,6 +233,15 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 </div><div class="mb2"><button class="lnk" type="button" id="cCopy">คัดลอกผลลัพธ์</button></div></div></section>
 </div>
 <div id="pg2" style="display:none">
+<details class="hist" id="slipBox" style="margin:6px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px"><summary style="font-weight:700;cursor:pointer">🕘 ใบลงเวลา (Time-Declaration Slip)</summary>
+<style>#slipBox input,#slipBox select{font:inherit;font-size:14px;padding:6px;width:100%;box-sizing:border-box;min-width:0}#slipBox label{display:block;margin-top:6px;font-size:13px}#slipBox table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px}#slipBox td,#slipBox th{border:1px solid var(--line);padding:2px;font-size:12px;text-align:center}#slipBox td input{border:0;padding:4px 0;font-size:12px;background:transparent;color:inherit}#slipBox td img{width:100%;height:30px;object-fit:contain;background:#fff}</style>
+<ol style="font-size:13px;padding-left:20px"><li>ชื่อ: ชื่อ-นามสกุลของคุณ</li><li>ตำแหน่ง: เช่น แมสเซ็นเจอร์</li><li>บริษัท: เลือก Diamonds หรือ Gems</li><li>ประจำเดือน: เดือนของใบนี้</li><li>ว/ด/ป: วันที่ทำงาน</li><li>เข้า: เวลาเริ่มงาน</li><li>ออก: เวลาเลิกงาน</li><li>ลายเซ็น: ให้หัวหน้าของคุณ หรือคนที่ใช้งานคุณ เป็นผู้เซ็น</li></ol>
+<label>ชื่อ Name<input id="slN"></label><label>ตำแหน่ง Position<input id="slP"></label>
+<label>บริษัท<select id="slC"><option>ไดมอนด์ส Diamonds</option><option>เจมส์ Gems</option></select></label>
+<label>ประจำเดือน<input type="month" id="slM"></label>
+<table><thead><tr><th style="width:34%">ว/ด/ป</th><th>เข้า</th><th>ออก</th><th>ลายเซ็น</th></tr></thead><tbody id="slT"></tbody></table>
+<button type="button" class="lnk" id="slAdd">➕ เพิ่มแถว</button> <button type="button" class="lnk on" id="slImg">📷 บันทึกเป็นรูป</button></details>
+
 <section class="hist"><div class="hh"><h2>ข้อมูลบริษัท</h2></div>
 <div class="hrun"><div style="min-width:0;width:100%">
 <div class="route">บริษัท เค.จี.เค.ไดมอนด์ส จำกัด</div>
@@ -967,7 +976,7 @@ $("mlR").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;ml.
 /* สแกนห้างตามเมื่อสแกนขนส่งใหม่ (หน่วงไว้ไม่ให้ชนกันที่เซิร์ฟเวอร์) */
 var _cs=window.csScan;if(typeof _cs==="function")window.csScan=function(la,ln){_cs(la,ln);if(ml.at||ml.t)setTimeout(function(){mlScan(la,ln)},2500)};
 /* ===== แจ้งเตือนสรุปอัปเดต ===== */
-var CL=[["2.5",["🔔 เตือนวันหยุดของตึกพร้อมเสียง","🏢 วันหยุดของตึก ปี 2570","👮 หาสถานีตำรวจใกล้ฉัน และเส้นแบ่งในหน้าขนส่ง","🔧 หาร้านซ่อมมอเตอร์ไซค์ใกล้ฉันในหน้าขนส่ง","🏥 หาโรงพยาบาลและคลินิกใกล้ฉัน 1–10 กม.","🏦 เพิ่มปุ่มแอปธนาคาร ใส่สีตามธนาคาร","📝 สำรองแบบละเอียดได้ก่อนอัปเดต","🗺️ ปุ่มบนแผนที่มีชื่อกำกับ","📶 กล่องสถานะเน็ตและค่าเงินเล็กลง"]],["2.2",["⚠️ เตือนภัยข้างหน้า: ข่าวจราจร จุดอันตรายที่ปักเอง และโอกาสฝน"]],["2.1",["🛵 สแกนวินไม่สำเร็จ จะลองใหม่ให้เองอีกรอบ"]],["2.0",["📐 ปุ่มไอคอนแถวบนขนาดเท่ากันทุกปุ่ม"]],["1.9",["🛵 ปุ่มใหม่ วินมอไซค์ ข้างปุ่มรถเมล์"]],["1.8",["💰 สรุปยอดเงิน OT รายวันและรายเดือน","⚙️ ตั้งเรต OT เองได้ในฟอร์มกรอกงาน","⚡ หน้าต้อนรับหายเร็วขึ้น"]],["1.7",["🆕 ป้าย NEW ที่ปุ่มอัปเดตแอปเมื่อมีเวอร์ชันใหม่ และอัปเดตเมื่อกดปุ่มเท่านั้น","📍 หน้าต่างเตือนตำแหน่งมีขั้นตอนเปิด GPS และเหลือแค่ปุ่มปิด","📝 ช่องกรอกข้อมูลเล็กลง ดูกระชับขึ้น","📋 หน้าต่างนี้แสดงรายการที่แก้ไขแล้ว"]],
+var CL=[["2.5",["🕘 ใบลงเวลา เซ็นบนจอได้ ในหน้า ลา/โอที","🔔 เตือนวันหยุดของตึกพร้อมเสียง","🏢 วันหยุดของตึก ปี 2570","👮 หาสถานีตำรวจใกล้ฉัน และเส้นแบ่งในหน้าขนส่ง","🔧 หาร้านซ่อมมอเตอร์ไซค์ใกล้ฉันในหน้าขนส่ง","🏥 หาโรงพยาบาลและคลินิกใกล้ฉัน 1–10 กม.","🏦 เพิ่มปุ่มแอปธนาคาร ใส่สีตามธนาคาร","📝 สำรองแบบละเอียดได้ก่อนอัปเดต","🗺️ ปุ่มบนแผนที่มีชื่อกำกับ","📶 กล่องสถานะเน็ตและค่าเงินเล็กลง"]],["2.2",["⚠️ เตือนภัยข้างหน้า: ข่าวจราจร จุดอันตรายที่ปักเอง และโอกาสฝน"]],["2.1",["🛵 สแกนวินไม่สำเร็จ จะลองใหม่ให้เองอีกรอบ"]],["2.0",["📐 ปุ่มไอคอนแถวบนขนาดเท่ากันทุกปุ่ม"]],["1.9",["🛵 ปุ่มใหม่ วินมอไซค์ ข้างปุ่มรถเมล์"]],["1.8",["💰 สรุปยอดเงิน OT รายวันและรายเดือน","⚙️ ตั้งเรต OT เองได้ในฟอร์มกรอกงาน","⚡ หน้าต้อนรับหายเร็วขึ้น"]],["1.7",["🆕 ป้าย NEW ที่ปุ่มอัปเดตแอปเมื่อมีเวอร์ชันใหม่ และอัปเดตเมื่อกดปุ่มเท่านั้น","📍 หน้าต่างเตือนตำแหน่งมีขั้นตอนเปิด GPS และเหลือแค่ปุ่มปิด","📝 ช่องกรอกข้อมูลเล็กลง ดูกระชับขึ้น","📋 หน้าต่างนี้แสดงรายการที่แก้ไขแล้ว"]],
 ["1.3",["📍 ถ้าหาตำแหน่งไม่ได้ จะมีหน้าต่างเตือนให้เปิด GPS พร้อมปุ่มลองใหม่","⚡ เมนูด่วน: ตำแหน่งของฉัน สรุปประจำวัน สำรองข้อมูล ปั๊มน้ำมัน และแผนที่","🎬 สำรองเส้นทางที่วิ่งเป็นวิดีโอได้จากปุ่มบนแผนที่"]],
 ["1.2",["⚡ เมนูด่วน: ตำแหน่งของฉัน สรุปประจำวัน สำรองข้อมูล ปั๊มน้ำมัน และแผนที่","🎬 สำรองเส้นทางที่วิ่งเป็นวิดีโอได้จากปุ่มบนแผนที่"]],
 ["1.1",["🎬 ปุ่มใหม่บนแผนที่ (ใต้ปุ่ม ⏪): สำรองเส้นทางที่วิ่งเป็นวิดีโอ","บันทึกวิดีโอลงเครื่องได้ และแชร์ได้ในเครื่องที่รองรับ","ต้องต่ออินเทอร์เน็ตและมีเส้นทางที่บันทึกไว้ วิดีโอใช้กู้ข้อมูลไม่ได้"]],
@@ -1616,6 +1625,32 @@ function show(msg,key){if(shown)return;shown=true;var w=document.createElement("
 function check(){var k=today(),seen="";try{seen=localStorage.getItem("kgk-holseen")}catch(e){}if(seen===k)return;var L=(HOL[k]||[]).filter(function(x){return x.t==="special"});if(L.length)show(L.map(function(x){return x.n}).join(" · "),k)}
 setTimeout(check,1500);setInterval(check,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
 var lg=document.getElementById("calList");if(lg){var t=document.createElement("button");t.type="button";t.className="lnk";t.textContent="🔔 ทดลองแจ้งเตือนวันหยุด";t.onclick=function(){show("นี่คือการทดลองแจ้งเตือน")};lg.parentNode.insertBefore(t,lg)}
+})();</script>
+<script>(function(){
+function $i(i){return document.getElementById(i)}
+var D={n:"",p:"แมสเซ็นเจอร์",c:0,m:{}};try{D=JSON.parse(localStorage.getItem("kgk-slip"))||D}catch(e){}
+function save(){try{localStorage.setItem("kgk-slip",JSON.stringify(D))}catch(e){toast("บันทึกใบลงเวลาไม่สำเร็จ")}}
+var now=new Date();$i("slM").value=now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2);
+function rows(){var k=$i("slM").value,r=D.m[k]=D.m[k]||[];while(r.length<11)r.push({});return r}
+function draw(){var t=$i("slT");t.innerHTML="";rows().forEach(function(r){var tr=document.createElement("tr");["date","time","time"].forEach(function(type,j){var key=["d","i","o"][j],td=document.createElement("td"),x=document.createElement("input");x.type=type;x.value=r[key]||"";x.onchange=function(){r[key]=x.value;if(r.s){delete r.s;delete r.w;toast("ข้อมูลเปลี่ยน ต้องเซ็นใหม่");draw()}save()};td.appendChild(x);tr.appendChild(td)});
+var c=document.createElement("td");if(r.s){var im=new Image();im.src=r.s;c.appendChild(im);c.appendChild(document.createTextNode(r.w||""))}else c.textContent="✍️ เซ็น";c.onclick=function(){if(!r.d||!(r.i||r.o)){toast("กรอกวันที่และเวลาก่อนเซ็น");return}sign(r)};tr.appendChild(c);t.appendChild(tr)})}
+function sign(r){var w=document.createElement("div");w.style.cssText="position:fixed;inset:0;z-index:10002;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px";
+w.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#14232b);border-radius:14px;padding:14px;width:100%;max-width:360px"><b></b><br><select><option>หัวหน้า</option><option>ผู้ใช้งาน</option></select><canvas width="600" height="260" style="width:100%;background:#fff;border:1px dashed #555;touch-action:none;margin:8px 0"></canvas><button type="button" class="lnk on">ตกลง</button> <button type="button" class="lnk">ล้าง</button> <button type="button" class="lnk">ยกเลิก</button></div>';
+document.body.appendChild(w);w.querySelector("b").textContent="ผู้เซ็น · "+dm(r.d)+" เข้า "+(r.i||"-")+" ออก "+(r.o||"-");
+var cv=w.querySelector("canvas"),g=cv.getContext("2d"),down=false,ink=false,b=w.querySelectorAll("button");g.lineWidth=4;g.lineCap="round";g.strokeStyle="#123a9c";
+function pt(e){var q=cv.getBoundingClientRect();return[(e.clientX-q.left)*600/q.width,(e.clientY-q.top)*260/q.height]}
+cv.onpointerdown=function(e){down=true;cv.setPointerCapture(e.pointerId);g.beginPath();g.moveTo.apply(g,pt(e))};cv.onpointermove=function(e){if(down){g.lineTo.apply(g,pt(e));g.stroke();ink=true}};cv.onpointerup=cv.onpointercancel=function(){down=false};
+b[0].onclick=function(){if(!ink){toast("ยังไม่ได้เซ็น");return}r.s=cv.toDataURL();r.w=w.querySelector("select").value;save();w.remove();draw()};b[1].onclick=function(){g.clearRect(0,0,600,260);ink=false};b[2].onclick=function(){w.remove()}}
+function dm(d){if(!d)return"";var a=d.split("-");return+a[2]+"/"+ +a[1]+"/"+a[0].slice(2)}
+function img(){var R=rows().filter(function(r,i){return i<11||r.d}),H=320+R.length*60,cv=document.createElement("canvas");cv.width=800;cv.height=H;var g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,800,H);g.fillStyle="#000";g.textAlign="center";g.font="bold 28px sans-serif";g.fillText("Time-Declaration Slip",400,40);g.fillText("ใบลงเวลา",400,76);g.fillText("KGK",80,56);
+g.textAlign="left";g.font="22px sans-serif";g.fillText("ชื่อ Name: "+D.n,40,120);g.fillText("ตำแหน่ง Position: "+D.p,40,154);g.fillText((D.c?"( ) ":"(✓) ")+"ไดมอนด์ส Diamonds     "+(D.c?"(✓) ":"( ) ")+"เจมส์ Gems",40,188);var m=$i("slM").value.split("-");g.fillText("ประจำเดือน: "+new Date(+m[0],+m[1]-1,1).toLocaleDateString("th-TH",{month:"long",year:"numeric"}),40,222);
+var X=[40,240,400,560,760];g.textAlign="center";g.lineWidth=1.5;
+function row(y,v){for(var j=0;j<4;j++){g.strokeRect(X[j],y,X[j+1]-X[j],60);g.fillText(v[j]||"",(X[j]+X[j+1])/2,y+38)}}
+row(240,["ว/ด/ป","In เข้า","Out ออก","Sign ลายเซ็น"]);var P=R.map(function(r,n){var y=300+n*60;if(y+60>H)return null;row(y,[dm(r.d),r.i,r.o]);if(!r.s)return null;return new Promise(function(ok){var im=new Image();im.onload=function(){g.drawImage(im,570,y+2,120,52);g.font="14px sans-serif";g.fillText(r.w||"",725,y+52);g.font="22px sans-serif";ok()};im.onerror=ok;im.src=r.s})});
+Promise.all(P).then(function(){var a=document.createElement("a");a.download="time-slip-"+$i("slM").value+".png";a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();toast("บันทึกรูปใบลงเวลาแล้ว")})}
+[["slN","n"],["slP","p"]].forEach(function(p){$i(p[0]).value=D[p[1]];$i(p[0]).oninput=function(){D[p[1]]=this.value;save()}});
+$i("slC").selectedIndex=D.c;$i("slC").onchange=function(){D.c=this.selectedIndex;save()};$i("slM").onchange=function(){if(this.value)draw()};
+$i("slAdd").onclick=function(){rows().push({});draw()};$i("slImg").onclick=img;draw();
 })();</script>
 </body>
 </html>
