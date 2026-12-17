@@ -155,6 +155,11 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="spdV" id="liveV"></div><div class="spdV" id="testV" hidden><span>ตอนนี้ <b id="spdNow">–</b> Mbps</span><span>เฉลี่ย <b id="spdAvg">–</b></span><span>สูงสุด <b id="spdMax">–</b></span><span>ใช้เน็ต <b id="spdMB">0</b> MB</span></div>
 <div id="spdG"></div><div class="mh" id="spdMsg" style="margin:4px 0 0">อัปเดตอัตโนมัติทุก 2 วินาที ไม่เปลืองเน็ต · ถ้าอยากรู้ความเร็วจริงแบบแม่นยำ กด “วัดละเอียด” (ใช้เน็ตไม่เกิน 25 MB)</div></div>
 </details>
+<details class="hist" id="fxBox" style="margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px"><summary style="font-weight:700;cursor:pointer">💱 ค่าเงินประจำวัน (ทุกประเทศ)</summary>
+<input type="text" id="fxQ" placeholder="ค้นหาสกุลเงิน เช่น USD, เยน, ดอลลาร์" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0">
+<div id="fxList" style="max-height:260px;overflow:auto"></div>
+<div class="mh" id="fxMsg" style="margin:6px 0 0">กำลังโหลดอัตราแลกเปลี่ยน…</div>
+</details>
 <div class="warn" id="holBanner" style="display:none"></div>
 
 <div class="day">
@@ -208,7 +213,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <section class="hist"><div class="hh"><h2>ประวัติการลบ</h2><button class="lnk" id="clearTrash">ล้างประวัติ</button></div><div id="trashList"></div></section>
 <section class="hist"><div class="hh"><h2>ประวัติย้อนหลัง</h2><button class="lnk" type="button" id="histTog">ซ่อน</button></div><div id="histBody"><input type="search" id="q" placeholder="ค้นหา สถานที่ เซลล์ ทะเบียน หมายเหตุ" aria-label="ค้นหาประวัติ"><div id="pastList"></div></div></section>
 <section class="hist"><div class="hh"><h2>สรุปรายเดือน</h2><button class="lnk" type="button" id="monTog">ซ่อน</button></div><div id="monBody"><input type="month" id="mon" aria-label="เลือกเดือน"><div id="monBox"></div><div class="mb2"><button class="lnk" type="button" id="expCsv">ส่งออก CSV (Excel)</button></div></div></section>
-<section class="hist"><div class="hh"><h2>สำรองข้อมูล</h2></div><div class="mb2"><button class="lnk" type="button" id="bkExp">สำรองข้อมูลเป็นรูป</button><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bkPh" checked style="width:auto"> รวมรูปถ่าย</label><button class="lnk" type="button" id="bkImp">นำเข้าไฟล์สำรอง</button><input type="file" id="bkFile" accept=".png,image/png,.json,application/json" hidden></div><div class="mh">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ ควรสำรองเป็นระยะ · เก็บรูปต้นฉบับไว้ อย่าส่งผ่านแชทที่บีบอัดรูป</div></section><section class="hist"><div class="hh"><h2>จัดการรูปถ่าย</h2></div><div class="mb2"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="phAuto" style="width:auto"> ลบรูปที่เก่ากว่า</label><select id="phDays"><option value="30">30 วัน</option><option value="60">60 วัน</option><option value="90">90 วัน</option></select><button class="lnk" type="button" id="phNow">ลบรูปเก่าตอนนี้</button></div><div class="mh">ลบเฉพาะรูปถ่ายประกอบงาน ข้อมูลงาน สถานที่ ไมล์ และค่าน้ำมันยังอยู่ครบ ตั้งให้ลบเองได้วันละครั้งตอนเปิดแอป</div></section>
+<section class="hist"><div class="hh"><h2>สำรองข้อมูล</h2></div><div class="mb2"><button class="lnk" type="button" id="bkExp">สำรองข้อมูลเป็นรูป</button><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bkPh" checked style="width:auto"> รวมรูปถ่าย</label><button class="lnk" type="button" id="bkImp">นำเข้าไฟล์สำรอง</button><button class="lnk" type="button" id="bkTxt">📝 สำรองแบบละเอียด (อ่านได้)</button><input type="file" id="bkFile" accept=".png,image/png,.json,application/json" hidden></div><div class="mh">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ ควรสำรองเป็นระยะ · เก็บรูปต้นฉบับไว้ อย่าส่งผ่านแชทที่บีบอัดรูป · ไฟล์ “สำรองแบบละเอียด” เป็นข้อความอ่านได้ทันที แจกแจงทุกงานเป็นข้อๆ (ไปไหน กี่กม.) แต่ใช้กู้คืนข้อมูลกลับเข้าแอปไม่ได้ ให้ใช้ไฟล์รูปสำหรับกู้คืน</div></section><section class="hist"><div class="hh"><h2>จัดการรูปถ่าย</h2></div><div class="mb2"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="phAuto" style="width:auto"> ลบรูปที่เก่ากว่า</label><select id="phDays"><option value="30">30 วัน</option><option value="60">60 วัน</option><option value="90">90 วัน</option></select><button class="lnk" type="button" id="phNow">ลบรูปเก่าตอนนี้</button></div><div class="mh">ลบเฉพาะรูปถ่ายประกอบงาน ข้อมูลงาน สถานที่ ไมล์ และค่าน้ำมันยังอยู่ครบ ตั้งให้ลบเองได้วันละครั้งตอนเปิดแอป</div></section>
 
 <section class="hist" hidden style="display:none"><div class="hh"><h2>การซิงก์ข้ามเครื่อง</h2></div><div class="mb2"><button class="lnk" type="button" id="shareLink">แชร์ลิงก์</button><button class="lnk" type="button" id="copyLink">คัดลอกลิงก์</button></div><div id="syncSt" class="mh"></div><div class="mh">ปุ่มด้านบนส่งแค่ลิงก์ ยังไม่ให้สิทธิ์ ต้องไปที่ปุ่มแชร์ของหน้านี้ใน Claude แล้วเชิญอีเมลบัญชีนั้นเป็นผู้แก้ไขด้วย จึงจะซิงก์ข้อมูลได้ ทุกคนที่ได้สิทธิ์จะเห็นและแก้ข้อมูลชุดเดียวกัน</div></section>
 
@@ -843,6 +848,8 @@ function makeBackupImage(cb,ph){
 function csvq(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 $("expCsv").onclick=function(){var t=monRuns();if(!t.length){toast("ไม่มีงานในเดือนนี้");return}var L=[["วันที่","สถานที่","เวลา","เซลล์","ไมล์เริ่มต้น","ไมล์สิ้นสุด","กม.","ค่าน้ำมัน","OT (ชม.)","เรต OT","เงิน OT","เซอร์วิส","ทะเบียน","หมายเหตุ"]];t.forEach(function(r){var st=r.stops&&r.stops.length?r.stops:[{p:r.place,s:r.sale,k:r.km}];st.forEach(function(o,i){L.push([r.d,arw(o.p),o.tm||"",o.s||"",o.o1==null?"":o.o1,o.o2==null?"":o.o2,o.k||0,i?"":r.fuel,i?"":r.ot,i?"":otRate(r),i?"":otBaht(r),i?"":(r.svc||""),i?"":(r.plate||""),i?"":(r.note||"")])})});saveFile("logbook-"+$("mon").value+".csv","\uFEFF"+L.map(function(a){return a.map(csvq).join(",")}).join("\r\n"))};
 $("bkExp").onclick=function(){($("bkPh").checked?idbAll():Promise.resolve([])).then(function(ph){makeBackupImage(function(cv){cv.toBlob(function(b){if(!b){toast("สร้างรูปไม่สำเร็จ");return}b.arrayBuffer().then(function(ab){var out=pngWithData(ab,JSON.stringify({v:2,runs:runs,trash:trash,lv:lv,info:info,photos:ph}));saveFile("logbook-backup-"+iso(new Date())+".png",new Blob([out],{type:"image/png"}),function(){lsSet("messenger-lastbackup",String(Date.now()));checkBackup()})})},"image/png")},ph)})};
+function routeTxt(r){if(r.stops&&r.stops.length)return r.stops.map(function(o){return arw(o.p)}).join(" -> ");return r.places&&r.places.length?r.places.map(function(p){return arw(p)}).join(" -> "):arw(r.place)}
+$("bkTxt").onclick=function(){var all=runsAll().slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.id-b.id});if(!all.length){toast("ยังไม่มีข้อมูลงาน");return}var now=new Date(),L=["สมุดวิ่งงานแมสเซนเจอร์ — สำรองข้อมูลแบบละเอียด","สร้างเมื่อ "+dstr(iso(now))+" "+("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2),"รวมทั้งหมด "+all.length+" งาน","=============================",""];var sk=0,sf=0,so=0;all.forEach(function(r,i){var rt=routeTxt(r);sk+=r.km||0;sf+=r.fuel||0;so+=otBaht(r);L.push((i+1)+". "+dstr(r.d)+" ("+r.d+")");L.push("   ไปไหนมาบ้าง: "+(rt||"-"));L.push("   ระยะทางรวม: "+fmt(r.km||0)+" กม. · ค่าน้ำมัน: "+fmt(r.fuel||0)+" บาท"+(r.ot?" · OT "+fmt(r.ot)+" ชม. = "+mny(otBaht(r))+" บาท":"")+(r.svc?" · เซอร์วิส "+r.svc:"")+(r.plate?" · ทะเบียน "+r.plate:""));if(r.note)L.push("   หมายเหตุ: "+r.note);L.push("")});L.push("=============================");L.push("สรุปรวม: "+fmt(sk)+" กม. · ค่าน้ำมันรวม "+fmt(sf)+" บาท · เงิน OT รวม "+mny(so)+" บาท");saveFile("logbook-detail-"+iso(now)+".txt",L.join("\n"))};
 $("bkImp").onclick=function(){$("bkFile").click()};
 $("bkFile").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){try{var u8=new Uint8Array(rd.result),txt=(u8[0]===137&&u8[1]===80)?dataFromPng(rd.result):new TextDecoder().decode(u8);var o=JSON.parse(txt),a=o.runs||[],n=0,c0=[lv.length,info.contacts.length,info.hol.length,trash.length];a.forEach(function(r){if(r&&r.id&&r.d&&!runs.some(function(x){return x.id===r.id})){runs.push(r);n++}});restoreExtra(o);save();render();var got=[];[["งาน",n],["วันลา",lv.length-c0[0]],["ติดต่อ",info.contacts.length-c0[1]],["วันหยุด",info.hol.length-c0[2]],["ประวัติการลบ",trash.length-c0[3]],["รูปในไฟล์",(o.photos||[]).length]].forEach(function(x){if(x[1]>0)got.push(x[0]+" "+x[1])});toast(got.length?"นำเข้าแล้ว: "+got.join(" · "):"ไม่มีข้อมูลใหม่ในไฟล์นี้")}catch(e){toast("ไม่พบข้อมูลสำรอง (ต้องเป็นรูปต้นฉบับ)")}};rd.readAsArrayBuffer(f)};
 var editId=null;
@@ -1305,8 +1312,6 @@ function chk(){navigator.serviceWorker.getRegistration().then(function(r){if(r)r
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,30*60*1000);
 if(!menu)return;
 var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="🔄 อัปเดตแอป (โหลดไฟล์ใหม่)";b.style.display="none";menu.appendChild(b);
-var v=document.createElement("div");v.className="mh";v.style.margin="4px 0 0";menu.appendChild(v);
-caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf("kgk-run")===0})[0];v.textContent=k?"เวอร์ชันที่ใช้อยู่: "+k.replace("kgk-run-",""):""}).catch(function(){});
 b.onclick=function(){if(navigator.onLine===false){toast("ไม่มีอินเทอร์เน็ต อัปเดตไม่ได้");return}navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){});ask()}
 })();</script>
 <style>.clk .clkBrand{flex:1 0 100%;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);line-height:1;margin-bottom:-2px}</style>
@@ -1461,7 +1466,7 @@ upd();
 })();
 </script>
 <style>/* ปุ่มแถวบนขนาดเท่ากัน */.head>.ttl{grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:5px}.ttl>.row1>button{width:100%;height:58px;margin:0!important;padding:4px 0!important;font-size:22px!important;line-height:1!important;gap:5px}.ttl>.row1>button small{font-size:10px!important;line-height:1.2;margin:0}@media (max-width:420px){.ttl>.row1>button small{font-size:9.5px!important;letter-spacing:-.2px}}@media (max-width:379px){.head>.ttl{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ttl>.row1>button{grid-row:auto}}</style>
-<style>.ttl>.row1>button#hzBtn{grid-column:1/-1;grid-row:auto;height:46px!important;flex-direction:row;gap:8px;font-size:18px!important}.ttl>.row1>button#hzBtn small{font-size:13px!important}#hzBan{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:100000;background:#b3261e;color:#fff;border-radius:14px;padding:14px;font-size:18px;font-weight:700}#hzBan[hidden]{display:none}.hzI{border:1px solid #9aa;border-radius:12px;padding:8px 10px;margin-top:8px}</style>
+<style>#hzBan{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:100000;background:#b3261e;color:#fff;border-radius:14px;padding:14px;font-size:18px;font-weight:700}#hzBan[hidden]{display:none}.hzI{border:1px solid #9aa;border-radius:12px;padding:8px 10px;margin-top:8px}</style>
 <script>(function(){var calc=document.querySelector('.row1 [aria-label="เครื่องคิดเลข"]');if(!calc)return;
 var KEY="messenger-hazards",ONKEY="messenger-hazards-on",on=false,watch=null,timer=null,lock=null,pos=null,head=null,feed=[],feedAt=0,feedErr=false,rain="",rainAt=0,told={},rad=1000,voice=true;
 function mine(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
@@ -1497,5 +1502,29 @@ $$("#hzMine").onclick=function(e){var b=e.target.closest("[data-del]");if(!b)ret
 $$("#hzAdd").onclick=function(e){var b=e.target.closest("button");if(!b)return;function put(la,ln){var a=mine(),id=Date.now();a.push({id:id,n:b.textContent,la:la,ln:ln});keep(a);told["m"+id]=id;list();check();toast("ปักจุด “"+b.textContent+"” แล้ว")}if(pos){put(pos[0],pos[1]);return}navigator.geolocation.getCurrentPosition(function(p){put(p.coords.latitude,p.coords.longitude)},function(){toast("หาตำแหน่งไม่ได้ เปิด GPS ก่อน")},{enableHighAccuracy:true,timeout:15000})};
 var w=document.createElement("button");w.type="button";w.id="hzBtn";w.className="lnk hbtn";w.innerHTML="⚠️<small>เตือนภัยข้างหน้า</small>";w.onclick=function(){o.hidden=false;list()};calc.parentNode.appendChild(w);
 if(lsGet(ONKEY)==="1")start(true)})();</script>
+<script>
+/* ค่าเงินประจำวันทุกสกุล (เทียบบาท) */
+(function(){
+var box=document.getElementById("fxBox");if(!box)return;
+var FXKEY="messenger-fx",q=document.getElementById("fxQ"),list=document.getElementById("fxList"),msg=document.getElementById("fxMsg");
+var NAME={USD:"ดอลลาร์สหรัฐ",EUR:"ยูโร",GBP:"ปอนด์สเตอร์ลิง",JPY:"เยนญี่ปุ่น",CNY:"หยวนจีน",KRW:"วอนเกาหลีใต้",SGD:"ดอลลาร์สิงคโปร์",MYR:"ริงกิตมาเลเซีย",IDR:"รูเปียห์อินโดนีเซีย",PHP:"เปโซฟิลิปปินส์",VND:"ดองเวียดนาม",LAK:"กีบลาว",KHR:"เรียลกัมพูชา",MMK:"จัตเมียนมา",HKD:"ดอลลาร์ฮ่องกง",TWD:"ดอลลาร์ไต้หวัน",AUD:"ดอลลาร์ออสเตรเลีย",NZD:"ดอลลาร์นิวซีแลนด์",CAD:"ดอลลาร์แคนาดา",CHF:"ฟรังก์สวิส",INR:"รูปีอินเดีย",AED:"ดีแรห์มสหรัฐอาหรับเอมิเรตส์",SAR:"ริยัลซาอุดีอาระเบีย",BND:"ดอลลาร์บรูไน"};
+var TOP=["USD","EUR","GBP","JPY","CNY","SGD","MYR","IDR","PHP","VND","LAK","KHR","MMK","HKD","TWD","KRW","AUD","INR"];
+function fmtFx(v){if(v>=100)return v.toLocaleString("th-TH",{maximumFractionDigits:2});if(v>=1)return v.toLocaleString("th-TH",{maximumFractionDigits:3});return v.toLocaleString("th-TH",{maximumFractionDigits:5})}
+function render(data,filter){var rates=data.rates,codes=Object.keys(rates).filter(function(c){return c!=="THB"});
+var order=TOP.filter(function(c){return rates[c]!=null}).concat(codes.filter(function(c){return TOP.indexOf(c)<0}).sort());
+var f=(filter||"").trim().toLowerCase();
+var rows=order.filter(function(c){if(!f)return true;var nm=(NAME[c]||"").toLowerCase();return c.toLowerCase().indexOf(f)>=0||nm.indexOf(f)>=0}).map(function(c){var thb=rates[c]?1/rates[c]:0,nm=NAME[c]?NAME[c]+" ("+c+")":c;return '<div class="hzI"><b>'+nm+'</b><br>1 '+c+' ≈ '+fmtFx(thb)+' บาท</div>'});
+list.innerHTML=rows.length?rows.join(""):'<div class="mh">ไม่พบสกุลเงินที่ค้นหา</div>';
+msg.textContent="อัปเดตล่าสุด "+data.date+" · ข้อมูลจาก open.er-api.com · พิมพ์ค้นหาเพื่อกรองสกุลเงิน";
+}
+function load(){var cached=null;try{cached=JSON.parse(lsGet(FXKEY)||"null")}catch(e){}
+var today=iso(new Date());
+if(cached&&cached.date===today){render(cached,q.value);return}
+msg.textContent="กำลังโหลดอัตราแลกเปลี่ยน…";
+fetch("https://open.er-api.com/v6/latest/THB").then(function(r){return r.json()}).then(function(j){if(!j||!j.rates)throw 0;var data={date:today,rates:j.rates};lsSet(FXKEY,JSON.stringify(data));render(data,q.value)}).catch(function(){if(cached){render(cached,q.value);msg.textContent+=" · ดึงข้อมูลใหม่ไม่ได้ แสดงข้อมูลล่าสุดที่มี ("+cached.date+")"}else msg.textContent="โหลดอัตราแลกเปลี่ยนไม่สำเร็จ ลองใหม่อีกครั้ง"})}
+q.addEventListener("input",function(){try{var c=JSON.parse(lsGet(FXKEY)||"null");if(c)render(c,q.value)}catch(e){}});
+box.addEventListener("toggle",function(){if(box.open)load()});
+})();
+</script>
 </body>
 </html>
