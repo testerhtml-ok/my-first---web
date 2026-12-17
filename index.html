@@ -1252,6 +1252,23 @@ var w=q("desc"+i),n=Math.ceil(w.length/40);for(var k=0;k<Math.min(n,5);k++)T(w.s
 function make(){var d=D[cur];c=document.createElement("canvas");c.width=d[0];c.height=d[1];x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,d[0],d[1]);x.fillStyle="#111";x.strokeStyle="#222";x.lineWidth=2;d[2]();
 var url=c.toDataURL("image/png"),name="KGK-"+cur+".png";out.innerHTML='<img alt="แบบฟอร์ม" style="width:100%;border:1px solid #ccc;margin-top:8px"><button type="button" class="lnk">📤 ส่ง / บันทึกรูป</button><p style="font-size:12px">หรือกดค้างที่รูปเพื่อบันทึก</p>';out.firstChild.src=url;
 out.querySelector("button").onclick=function(){c.toBlob(function(b){var f=new File([b],name,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else if(window.claude&&claude.use)toast("กดค้างที่รูปเพื่อบันทึก");else{var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}})};out.scrollIntoView()}
+/* เติมแบบฟอร์ม KGK: ใช้ข้อมูลจริงจากใบลงเวลาถ้ามี ถ้าไม่มีใช้ข้อมูลตัวอย่าง */
+var EX={name:"สมชาย ใจดี",nick:"ชาย",pos:"แมสเซ็นเจอร์",dept:"ธุรการ",co:"d",tel:"08X-XXX-XXXX"};
+var mk0=make,q0=q;make=function(){var kind=cur,S={};try{S=JSON.parse(localStorage.getItem("kgk-slip"))||{}}catch(e){}
+var mon=(document.getElementById("slM")||{}).value||"",R=((S.m||{})[mon]||[]).filter(function(r){return r.d}).slice(0,11),m=mon.split("-"),real=kind==="time"&&R.length>0,sig=[],V={};
+Object.keys(EX).forEach(function(k){V[k]=EX[k]});
+if(real){V.name=S.n||"";V.pos=S.p||"";V.co=S.c?"g":"d";V.month=new Date(+m[0],+m[1]-1,1).toLocaleDateString("th-TH",{month:"long",year:"numeric"});R.forEach(function(r,i){V["d"+i]=r.d;V["in"+i]=r.i||"";V["out"+i]=r.o||"";if(r.s)sig.push({i:i,s:r.s,w:r.w||""})})}
+else if(kind==="time"){V.month="มกราคม 2570";["04","05","06","07","08","11","12","13","14","15","18"].forEach(function(day,i){V["d"+i]="2027-01-"+day;V["in"+i]="09:00";V["out"+i]="18:00"})}
+else if(kind==="leave"){V.today="2027-01-04";V.from="2027-01-18";V.to="2027-01-19";V.days="2"}
+else{[["2027-01-05","18:00","20:00","ส่งเอกสารให้ลูกค้าย่านสีลม"],["2027-01-07","18:00","19:30","รับพัสดุจากสนามบิน"]].forEach(function(a,i){V["d"+i]=a[0];V["s"+i]=a[1];V["e"+i]=a[2];V["desc"+i]=a[3];V["for"+i]="คุณสมหญิง"})}
+Promise.all(sig.map(function(g){return new Promise(function(ok){g.im=new Image();g.im.onload=g.im.onerror=ok;g.im.src=g.s})})).then(function(){
+var d=D[kind],draw=d[2];q=function(k){return q0(k)||V[k]||""};d[2]=function(){draw();x.fillStyle="#0a2a8a";
+if(real){sig.forEach(function(g){var y=840+g.i*110;x.drawImage(g.im,960,y+4,200,87);x.fillStyle="#111";T(g.w,1232,y+100,20,"right")});return}
+if(kind==="time")for(var i=0;i<11;i++)T("(หัวหน้าเซ็น)",1090,910+i*110,30,"center");
+else if(kind==="leave"){T("(พนักงานเซ็น)",650,1100,32,"center");T("(หัวหน้าเซ็น)",1660,1385,32,"center");T("✓",1147,1182,36)}
+else for(var n=0;n<2;n++)T("(หัวหน้าเซ็น)",1777,710+n*240,26,"center",165);
+x.save();x.translate(d[0]/2,d[1]/2);x.rotate(-0.5);x.fillStyle="rgba(214,69,69,.16)";T("ตัวอย่าง",0,60,260,"center",0,1);x.restore()};
+try{mk0()}finally{q=q0;d[2]=draw}})};
 box.addEventListener("click",function(e){var k=e.target.getAttribute("data-f");if(k){cur=k;make()}});
 })();</script>
 <script>(function(){var K="kgk-draft",S='input[type=text][id],input[type=number][id],input[type=tel][id],input:not([type])[id],textarea[id]';
