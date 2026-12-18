@@ -530,7 +530,8 @@ $("fsBtns").onclick=function(e){var b=e.target.closest("button[data-z]");if(b)se
 setFs(lsGet("messenger-fs")||1);
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);saveOk(k)}catch(e){saveFail(k)}}
-function checkBackup(){var w=$("bkWarn");if(!runs.length){w.style.display="none";return}var last=+lsGet("messenger-lastbackup")||0,now=Date.now(),td=iso(new Date()),days=last?Math.floor((now-last)/864e5):0,eom=new Date().getDate()>=28&&(!last||new Date(last).getMonth()!==new Date().getMonth());if(lsGet("messenger-bksnooze")===td||!(!last||days>=14||eom)){w.style.display="none";return}$("bkMsg").textContent=last?("ยังไม่ได้สำรองข้อมูลมา "+days+" วันแล้ว"+(eom?" (สิ้นเดือนแล้ว)":"")):"ยังไม่เคยสำรองข้อมูล ข้อมูลอยู่ในเครื่องนี้เครื่องเดียว";w.style.display=""}
+function bkHash(){var t=snap(),h=5381,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h)}
+function checkBackup(){var w=$("bkWarn");if(!runs.length){w.style.display="none";return}var last=+lsGet("messenger-lastbackup")||0,now=Date.now(),td=iso(new Date()),days=last?Math.floor((now-last)/864e5):0,eom=new Date().getDate()>=28&&(!last||new Date(last).getMonth()!==new Date().getMonth());var chg=lsGet("messenger-bkhash")!==bkHash();if(lsGet("messenger-bksnooze")===td||!(!last||(chg&&days>=1)||days>=14||eom)){w.style.display="none";return}$("bkMsg").textContent=last?("มีงานใหม่ ยังไม่ได้สำรองไฟล์มา "+days+" วันแล้ว"+(eom?" (สิ้นเดือนแล้ว)":"")+" · ไฟล์สำรองในโฟลเดอร์ดาวน์โหลดไม่หายเมื่อล้างเบราว์เซอร์"):"ยังไม่เคยสำรองข้อมูล ข้อมูลอยู่ในเครื่องนี้เครื่องเดียว";w.style.display=""}
 var phCache={},idbP=null,myId=null,curPh=null;
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 function idb(){if(idbP)return idbP;idbP=new Promise(function(res){try{var rq=indexedDB.open("messenger-photos",1);rq.onupgradeneeded=function(){rq.result.createObjectStore("p",{keyPath:"id"})};rq.onsuccess=function(){res(rq.result)};rq.onerror=function(){res(null)}}catch(e){res(null)}});return idbP}
@@ -889,7 +890,7 @@ function makeBackupImage(cb,ph){
  try{Promise.all([document.fonts.load("700 44px 'Noto Sans Thai'"),document.fonts.load("400 32px 'Noto Sans Thai'")]).then(go,go)}catch(e){go()}}
 function csvq(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 $("expCsv").onclick=function(){var t=monRuns();if(!t.length){toast("ไม่มีงานในเดือนนี้");return}var L=[["วันที่","สถานที่","เวลา","เซลล์","ไมล์เริ่มต้น","ไมล์สิ้นสุด","กม.","ค่าน้ำมัน","OT (ชม.)","เรต OT","เงิน OT","เซอร์วิส","ทะเบียน","หมายเหตุ"]];t.forEach(function(r){var st=r.stops&&r.stops.length?r.stops:[{p:r.place,s:r.sale,k:r.km}];st.forEach(function(o,i){L.push([r.d,arw(o.p),o.tm||"",o.s||"",o.o1==null?"":o.o1,o.o2==null?"":o.o2,o.k||0,i?"":r.fuel,i?"":r.ot,i?"":otRate(r),i?"":otBaht(r),i?"":(r.svc||""),i?"":(r.plate||""),i?"":(r.note||"")])})});saveFile("logbook-"+$("mon").value+".csv","\uFEFF"+L.map(function(a){return a.map(csvq).join(",")}).join("\r\n"))};
-$("bkExp").onclick=function(){($("bkPh").checked?idbAll():Promise.resolve([])).then(function(ph){makeBackupImage(function(cv){cv.toBlob(function(b){if(!b){toast("สร้างรูปไม่สำเร็จ");return}b.arrayBuffer().then(function(ab){var out=pngWithData(ab,JSON.stringify({v:2,slip:JSON.parse(localStorage.getItem("kgk-slip")||"null"),runs:runs,trash:trash,lv:lv,info:info,photos:ph}));saveFile("logbook-backup-"+iso(new Date())+".png",new Blob([out],{type:"image/png"}),function(){lsSet("messenger-lastbackup",String(Date.now()));checkBackup()})})},"image/png")},ph)})};
+$("bkExp").onclick=function(){($("bkPh").checked?idbAll():Promise.resolve([])).then(function(ph){makeBackupImage(function(cv){cv.toBlob(function(b){if(!b){toast("สร้างรูปไม่สำเร็จ");return}b.arrayBuffer().then(function(ab){var out=pngWithData(ab,JSON.stringify({v:2,slip:JSON.parse(localStorage.getItem("kgk-slip")||"null"),runs:runs,trash:trash,lv:lv,info:info,photos:ph}));saveFile("logbook-backup-"+iso(new Date())+".png",new Blob([out],{type:"image/png"}),function(){lsSet("messenger-lastbackup",String(Date.now()));lsSet("messenger-bkhash",bkHash());checkBackup()})})},"image/png")},ph)})};
 function routeTxt(r){if(r.stops&&r.stops.length)return r.stops.map(function(o){return arw(o.p)}).join(" -> ");return r.places&&r.places.length?r.places.map(function(p){return arw(p)}).join(" -> "):arw(r.place)}
 var DWF=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
 function dstrFull(key){var q=key.split("-"),d=new Date(+q[0],+q[1]-1,+q[2]);return "วัน"+DWF[d.getDay()]+"ที่ "+(+q[2])+" "+MTH[+q[1]-1]+" "+(+q[0]+543)}
@@ -1859,6 +1860,21 @@ setInterval(function(){
  bar.hidden=!live;
  if(!live&&rec)stop();
 },300);
+})();</script>
+<script>/* ข้อมูลว่าง (เช่น ล้างเบราว์เซอร์) -> เสนอนำเข้าไฟล์สำรอง */(function(){
+setTimeout(function(){
+ try{
+  if(runs.length||trash.length||document.getElementById("emptyBk"))return;
+  var b=document.createElement("div");b.id="emptyBk";
+  b.style.cssText="position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:10003;background:var(--card,#fff);color:var(--ink,#14232b);border:2px solid var(--acc,#0b6e8a);border-radius:14px;padding:12px;box-shadow:0 4px 16px #0004;font-size:14px";
+  b.innerHTML='<b>ไม่พบงานในเครื่องนี้</b><div style="margin:4px 0 8px">ถ้าเคยล้างข้อมูลเบราว์เซอร์ ให้นำเข้าไฟล์สำรอง (.png ที่ได้จาก “สำรองข้อมูลเป็นรูป”) กลับมาได้</div>';
+  var go=document.createElement("button");go.type="button";go.className="lnk on";go.textContent="📂 นำเข้าไฟล์สำรอง";
+  go.onclick=function(){b.remove();var f=document.getElementById("bkFile");if(f)f.click()};
+  var no=document.createElement("button");no.type="button";no.className="lnk";no.textContent="ปิด";no.onclick=function(){b.remove()};
+  var r=document.createElement("div");r.className="mb2";r.appendChild(go);r.appendChild(document.createTextNode(" "));r.appendChild(no);b.appendChild(r);
+  document.body.appendChild(b);
+ }catch(e){}
+},4500);
 })();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 <style id="toonCss">/* ธีมการ์ตูน */
