@@ -1844,6 +1844,26 @@ setTimeout(function(){
  }catch(e){}
 },4500);
 })();</script>
+<script>/* แตะที่ภาพเพื่อโฟกัสจุดนั้น */(function(){
+var wrap=document.getElementById("camWrap"),v=document.getElementById("camV"),st=document.getElementById("camSt"),hold=null,msgT=null;
+function say(t){if(!st)return;st.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){if(st.textContent===t)st.textContent=""},2500)}
+function ring(px,py,ok){var r=document.createElement("div");r.style.cssText="position:absolute;left:"+px+"px;top:"+py+"px;width:74px;height:74px;margin:-37px 0 0 -37px;border:2px solid "+(ok?"#ffd600":"#fff")+";border-radius:12px;pointer-events:none;box-shadow:0 0 0 1px #0006;transition:transform .35s ease-out,opacity .5s ease .9s;transform:scale(1.7);opacity:1";wrap.appendChild(r);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){r.style.transform="scale(1)";r.style.opacity="0"})});setTimeout(function(){r.remove()},1700)}
+wrap.addEventListener("click",function(e){
+ var tr=v.srcObject&&v.srcObject.getVideoTracks&&v.srcObject.getVideoTracks()[0];if(!tr)return;
+ var rc=v.getBoundingClientRect();if(!rc.width)return;
+ var px=e.clientX-rc.left,py=e.clientY-rc.top,x=Math.min(1,Math.max(0,px/rc.width)),y=Math.min(1,Math.max(0,py/rc.height));
+ var caps={};try{caps=tr.getCapabilities?tr.getCapabilities():{}}catch(_){}
+ var modes=caps.focusMode||[],can=modes.indexOf("single-shot")>-1||modes.indexOf("continuous")>-1||modes.indexOf("manual")>-1;
+ ring(px,py,can);
+ if(!can){say("กล้องนี้ไม่รองรับการโฟกัสด้วยการแตะ");return}
+ clearTimeout(hold);
+ var m=modes.indexOf("single-shot")>-1?"single-shot":"continuous";
+ tr.applyConstraints({advanced:[{pointsOfInterest:[{x:x,y:y}],focusMode:m}]}).catch(function(){return tr.applyConstraints({advanced:[{focusMode:m}]})}).then(function(){say("โฟกัสแล้ว");
+  if(modes.indexOf("continuous")>-1)hold=setTimeout(function(){try{tr.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(function(){})}catch(_){}},2500)
+ }).catch(function(){say("สั่งโฟกัสไม่สำเร็จ")});
+});
+})();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 <style id="toonCss">/* ธีมการ์ตูน */
 :root[data-theme="cartoon"]{--bg:#ffe9a8;--card:#fff;--ink:#1d1d3a;--mute:#5a5a7c;--line:#1d1d3a;--acc:#c2185b;--accink:#fff;--bad:#d62839}
