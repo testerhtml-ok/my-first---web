@@ -1,4 +1,4 @@
-const V="kgk-run-v1.0-r51",TILES="kgk-tiles-v1",PAGE="kgk-page";
+const V="kgk-run-v1.0-r52",TILES="kgk-tiles-v1",PAGE="kgk-page";
 const CORE=["./","index.html","manifest.webmanifest","icon-kgk-192.png","icon-kgk-512.png","icon-kgk-maskable-512.png",
 "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});

@@ -147,7 +147,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="wxTop" id="wxTop"><span class="wxs">กำลังโหลดสภาพอากาศ…</span></div>
 </div>
 
-<div id="saveErr" class="al w" role="alert" hidden>⚠️ บันทึกลงเครื่องไม่สำเร็จ ข้อมูลล่าสุดอาจหาย กรุณากด “สำรองข้อมูลเป็นรูป” ที่ท้ายหน้าสมุดงานก่อนปิดแอป</div><div id="nearBan" class="al w" hidden></div><div id="alerts" aria-live="polite"></div><nav class="tabs"><button class="lnk on" type="button" id="tab1">📒<span>สมุดงาน</span></button><button class="lnk" type="button" id="tab2">🏢<span>บริษัท</span></button><button class="lnk" type="button" id="tab3">🛰️<span>วิ่งออโต้</span></button><button class="lnk" type="button" id="tab4">🍱<span>เวรข้าว</span></button><button class="lnk" type="button" id="tab5">📦<span>ขนส่ง</span></button></nav>
+<div id="saveErr" class="al w" role="alert" hidden>⚠️ บันทึกลงเครื่องไม่สำเร็จ ข้อมูลล่าสุดอาจหาย กรุณากด “สำรองข้อมูลเป็นรูป” ที่ท้ายหน้าสมุดงานก่อนปิดแอป</div><div id="nearBan" class="al w" hidden></div><div id="alerts" aria-live="polite"></div><nav class="tabs"><button class="lnk on" type="button" id="tab1">📒<span>สมุดงาน</span></button><button class="lnk" type="button" id="tab2">🏢<span>บริษัท</span></button><button class="lnk" type="button" id="tab3">🛰️<span>วิ่งออโต้</span></button><button class="lnk" type="button" id="tab4">🍱<span>เวรข้าว</span></button><button class="lnk" type="button" id="tab5">📦<span>ขนส่ง</span></button><button class="lnk" type="button" id="tab7">📷<span>กล้อง</span></button></nav>
 <div id="pg1">
 <details class="hist" id="netBox" style="margin:6px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px"><summary style="font-weight:700;font-size:.85rem;cursor:pointer">📶 สถานะและความเร็วเน็ต</summary>
 <div class="stbar" id="stBar"><div id="stUse"></div><div id="stNet"></div></div>
@@ -306,6 +306,11 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="mh">สแกนรอบตัวเมื่อเปิดหน้านี้ · เหตุด่วนโทร <a href="tel:191">191</a> · <a id="polG" target="_blank" rel="noopener" href="https://www.google.com/maps/search/สถานีตำรวจ">ค้นใน Google Maps</a></div>
 <div class="mb2" id="polR"><span class="mh" style="margin:0 4px 0 0">รัศมี</span></div>
 <div id="polOut" style="font-size:.85rem"></div></section></div>
+<div id="pg7" style="display:none">
+<section class="hist" id="camBox"><div class="hh"><h2>กล้องจับคนและรถ</h2><button class="lnk on" type="button" id="camGo">📷 เปิดกล้อง</button></div>
+<div id="camWrap" hidden style="position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden"><video id="camV" playsinline muted autoplay style="width:100%;display:block"></video><canvas id="camC" style="position:absolute;left:0;top:0;width:100%;height:100%"></canvas></div>
+<div id="camN" style="font-weight:700;margin-top:6px"></div><div id="camSt" class="mh"></div>
+<div class="mh">ประมวลผลในเครื่อง ไม่บันทึกภาพและไม่ส่งภาพออกไป · ต้องมีอินเทอร์เน็ตตอนเปิดครั้งแรกเพื่อโหลดโมเดล · วางมือถือให้นิ่งจะบอก “เคลื่อนที่/หยุด” ได้แม่นขึ้น ไม่ได้วัดความเร็ว กม./ชม.</div></section></div>
 <div id="pg6" style="display:none">
 <section class="hist"><div class="hh"><h2>วันลาทั้งหมด</h2><span class="spdH" style="gap:4px"><button class="lnk" type="button" id="lvPY">‹</button><b id="lvY"></b><button class="lnk" type="button" id="lvNY">›</button></span></div>
 <div class="lvG"><div class="lvC"><div class="mh" style="margin:0">🏖️ ลาพักร้อน (18 วัน/ปี · สะสมเดือนละ 1.5 วัน)</div><div class="lvN" id="lvVac"></div><div class="sub" id="lvVac2"></div><div class="lvBar"><i id="lvVacB"></i></div></div>
@@ -317,10 +322,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="mh" style="margin-top:8px">ข้อมูลเก็บไว้ในเครื่องนี้ กดสำรองข้อมูลเป็นระยะเพื่อกันหาย</div>
 </section></div>
 <div id="pg3" style="display:none">
-<section class="hist" id="camBox"><div class="hh"><h2>กล้องจับคนและรถ</h2><button class="lnk on" type="button" id="camGo">📷 เปิดกล้อง</button></div>
-<div id="camWrap" hidden style="position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden"><video id="camV" playsinline muted autoplay style="width:100%;display:block"></video><canvas id="camC" style="position:absolute;left:0;top:0;width:100%;height:100%"></canvas></div>
-<div id="camN" style="font-weight:700;margin-top:6px"></div><div id="camSt" class="mh"></div>
-<div class="mh">ประมวลผลในเครื่อง ไม่บันทึกภาพและไม่ส่งภาพออกไป · ต้องมีอินเทอร์เน็ตตอนเปิดครั้งแรกเพื่อโหลดโมเดล · วางมือถือให้นิ่งจะบอก “เคลื่อนที่/หยุด” ได้แม่นขึ้น ไม่ได้วัดความเร็ว กม./ชม.</div></section>
+
 <section class="hist" id="sosBox"><div style="display:flex;gap:8px"><button type="button" class="lnk" id="sosBtn" style="flex:1;background:#c62828;color:#fff;border-color:#c62828;user-select:none;-webkit-user-select:none;touch-action:none">🆘 กดค้าง 2 วินาที</button><button type="button" class="lnk" id="pkSave" style="flex:1">🅿️ จำที่จอดรถ</button></div>
 <div id="pkOut" style="font-size:.85rem;margin-top:6px"></div>
 <label style="font-size:.85rem">เบอร์ผู้ติดต่อฉุกเฉิน<input type="tel" id="sosTel" placeholder="08X-XXX-XXXX"></label></section>
@@ -618,8 +620,8 @@ try{var iv=JSON.parse(localStorage.getItem("messenger-info")||"null");if(iv&&typ
 function saveInfo(){lsSet("messenger-info",JSON.stringify(info));if(dbx){try{dbx.doc("info/main").set(JSON.parse(JSON.stringify(info))).catch(function(){toast("ซิงก์ข้อมูลติดต่อไม่สำเร็จ")})}catch(e){}}}
 function copyTxt(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg||"คัดลอกแล้ว")},function(){toast(t)})}else toast(t)}
 function openUrl(u){var w=null;try{w=window.open(u,"_blank");if(w)w.opener=null}catch(e){}return !!w}
-function showPg(n){[1,2,3,4,5,6].forEach(function(k){$("pg"+k).style.display=k===n?"":"none";$("tab"+k).className="lnk"+(k===n?" on":"")});if(n===2)renderInfo();if(n===3){arRender();mvInit()}if(n===4)rcOpen();if(n===6)lvRender();if(n===5)csOpen();else csStopW();window.scrollTo(0,0)}
-$("tab1").onclick=function(){showPg(1)};$("tab2").onclick=function(){showPg(2)};$("tab3").onclick=function(){showPg(3)};$("tab4").onclick=function(){showPg(4)};
+function showPg(n){if(n!==7&&window.camStop)camStop();[1,2,3,4,5,6,7].forEach(function(k){$("pg"+k).style.display=k===n?"":"none";$("tab"+k).className="lnk"+(k===n?" on":"")});if(n===2)renderInfo();if(n===3){arRender();mvInit()}if(n===4)rcOpen();if(n===6)lvRender();if(n===5)csOpen();else csStopW();window.scrollTo(0,0)}
+$("tab1").onclick=function(){showPg(1)};$("tab2").onclick=function(){showPg(2)};$("tab3").onclick=function(){showPg(3)};$("tab4").onclick=function(){showPg(4)};$("tab7").onclick=function(){showPg(7)};
 var RCW=0,RCDM=["","นัด","เอ","อ๊อด","อัด","เลิฟ","ใครว่างก็ไปเอา"],RCDN=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
 function rcWkN(d,anc){return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-anc)/(7*864e5))}
 function rcFor(d){var w=d.getDay(),k=iso(d),hol=(HOL[k]||[])[0];if(w===0)return{dm:"หยุด",gm:"หยุด",off:1};var dm=RCDM[w],gm;if(w===6){var og=satOff(k);if(!og)og=((rcWkN(d,new Date(2026,11,12))%2)+2)%2===0?"B":"A";var wg=og==="A"?"B":"A";if(wg!=="B")dm="หยุด";gm=(wg==="A"?"หนุ่ย, ต้น":"กาย")+" (เสาร์กลุ่ม "+(wg==="A"?"B":"A")+" หยุด)"}else{var r=((rcWkN(d,new Date(2026,11,7))%2)+2)%2===0?"กาย":"หนุ่ย";gm="ต้น, "+r}return{dm:dm,gm:gm,hol:hol&&hol.n}}
@@ -986,7 +988,7 @@ $("mlR").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;ml.
 /* สแกนห้างตามเมื่อสแกนขนส่งใหม่ (หน่วงไว้ไม่ให้ชนกันที่เซิร์ฟเวอร์) */
 var _cs=window.csScan;if(typeof _cs==="function")window.csScan=function(la,ln){_cs(la,ln);if(ml.at||ml.t)setTimeout(function(){mlScan(la,ln)},2500)};
 /* ===== แจ้งเตือนสรุปอัปเดต ===== */
-var CL=[["3.0",["📷 กล้องจับคนและรถ วาดกรอบสี่เหลี่ยม บอกว่าเคลื่อนที่หรือหยุด (หน้าวิ่งออโต้)"]],
+var CL=[["3.0",["📷 แท็บใหม่ “กล้อง” จับคนและรถ วาดกรอบสี่เหลี่ยม บอกว่าเคลื่อนที่หรือหยุด"]],
 ["2.9",["🛟 ปุ่มดึงข้อมูลกลับ + สำเนาอัตโนมัติวันละชุด"]],
 ["2.8",["🗺️ แผนที่ที่เคยเปิดดู ใช้ได้ตอนเน็ตอ่อน","🔢 เติมเลขไมล์ให้อัตโนมัติ และเตือนเลขไมล์ผิด","⛽ เตือนจดค่าน้ำมัน","📝 ไฟล์ละเอียดมีเลขไมล์"]],
 ["2.7",["🆘 ปุ่ม SOS และ 🅿️ ที่จอดรถบนแผนที่","💾 สำรองรูปรวมใบลงเวลาและลายเซ็น"]],
@@ -1777,7 +1779,9 @@ nn.textContent="คน "+pc+" (เดิน "+pm+") · ยานพาหนะ 
 go.onclick=function(){if(on){stop();return}
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="เบราว์เซอร์นี้เปิดกล้องไม่ได้ (ต้องเปิดผ่าน https)";return}
 go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:640}},audio:false})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
+window.camStop=function(){if(on)stop()};
 document.addEventListener("visibilitychange",function(){if(document.hidden&&on)stop()});
 })();</script>
+<style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 </body>
 </html>
