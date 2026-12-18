@@ -1781,7 +1781,7 @@ var t=NAME[o.c]+(o.mv?" ▶ เคลื่อนที่":" ■ หยุด")
 nn.textContent="คน "+pc+" (เดิน "+pm+") · ยานพาหนะ "+vc+" (วิ่ง "+vm+")";st.textContent=list.length?"":"ไม่พบคนหรือรถในภาพ"}
 go.onclick=function(){if(on){stop();return}
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="เบราว์เซอร์นี้เปิดกล้องไม่ได้ (ต้องเปิดผ่าน https)";return}
-go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:640}},audio:false})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
+go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:false})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
 window.camStop=function(){if(on)stop()};
 document.addEventListener("visibilitychange",function(){if(document.hidden&&on)stop()});
 })();</script>
@@ -1815,8 +1815,8 @@ function start(){
  var type=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].filter(function(t){try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})[0]||"";
  chunks=[];
  try{
-  var cs=mix.captureStream(20);
-  rec=new MediaRecorder(cs,type?{mimeType:type,videoBitsPerSecond:2e6}:{videoBitsPerSecond:2e6});
+  var cs=mix.captureStream(30);
+  rec=new MediaRecorder(cs,type?{mimeType:type,videoBitsPerSecond:8e6}:{videoBitsPerSecond:8e6});
  }catch(e){rec=null;tt.textContent="เครื่องนี้อัดวิดีโอไม่ได้";return}
  var r=rec;
  r.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
