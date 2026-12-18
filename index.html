@@ -111,7 +111,7 @@ form select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);bo
 :root[data-theme="sepia"]{--bg:#f4ecd8;--card:#fbf3e3;--ink:#3b2f20;--mute:#7a6a52;--line:#e0d0ab;--acc:#9c6b30;--accink:#fff8ec;--bad:#a1302a}
 :root[data-theme="ocean"]{--bg:#0b1624;--card:#13233a;--ink:#e3edf7;--mute:#8fa3bd;--line:#223a56;--acc:#3d8bfd;--accink:#05101d;--bad:#ff8577}
 :root[data-theme="amoled"]{--bg:#000;--card:#0d0d0d;--ink:#f2f2f2;--mute:#9a9a9a;--line:#262626;--acc:#4cc0e0;--accink:#001015;--bad:#ff9b94}
-.thPick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;width:100%}.thPick.on{display:flex}
+.thPick{display:none;flex-wrap:wrap;gap:8px;margin-top:6px;width:100%}.thPick.on{display:flex}
 .thSw{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;font:inherit;background:none;border:1px solid var(--line);border-radius:12px;padding:6px 4px;cursor:pointer;color:var(--ink)}
 .thSw i{display:block;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
 .thSw span{font-size:11px;line-height:1.2;text-align:center}
@@ -959,9 +959,9 @@ var $=function(i){return document.getElementById(i)},D=document.documentElement,
 var THEMES=[["","ตามระบบ","#eef2f4","#0b6e8a"],["dark","มืด","#10191e","#4cc0e0"],["sun","แสงจ้า","#ffffff","#00506a"],["mint","มินท์","#eef9f3","#0f9d58"],["sepia","ซีเปีย","#f4ecd8","#9c6b30"],["ocean","มหาสมุทร","#0b1624","#3d8bfd"],["amoled","จอดำ","#000000","#4cc0e0"]];
 var TH=THEMES.map(function(t){return t[0]}),TL=THEMES.map(function(t){return t[1]}),ti=Math.max(0,TH.indexOf(LS("kgk-theme")||""));
 var thPick=$("thPick");
-THEMES.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="thSw";b.dataset.i=i;var ic=document.createElement("i");ic.style.background="linear-gradient(135deg,"+t[2]+" 50%,"+t[3]+" 50%)";var sp=document.createElement("span");sp.textContent=t[1];b.appendChild(ic);b.appendChild(sp);b.onclick=function(){ti=i;LS("kgk-theme",TH[ti]);setTh();thPick.classList.remove("on");thPick.hidden=true;$("thBtn").setAttribute("aria-expanded","false")};thPick.appendChild(b)});
+THEMES.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="thSw";b.dataset.i=i;var ic=document.createElement("i");ic.style.background="linear-gradient(135deg,"+t[2]+" 50%,"+t[3]+" 50%)";var sp=document.createElement("span");sp.textContent=t[1];b.appendChild(ic);b.appendChild(sp);b.onclick=function(){ti=i;LS("kgk-theme",TH[ti]);setTh();thPick.classList.remove("on");$("thBtn").setAttribute("aria-expanded","false")};thPick.appendChild(b)});
 function setTh(){if(TH[ti])D.setAttribute("data-theme",TH[ti]);else D.removeAttribute("data-theme");$("thBtn").textContent="🎨 ธีม: "+TL[ti];var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",THEMES[ti][3]);thPick.querySelectorAll(".thSw").forEach(function(b){b.classList.toggle("sel",+b.dataset.i===ti)})}
-$("thBtn").onclick=function(){var open=thPick.hidden;thPick.hidden=!open;thPick.classList.toggle("on",open);this.setAttribute("aria-expanded",open?"true":"false")};
+$("thBtn").onclick=function(){var open=thPick.classList.toggle("on");this.setAttribute("aria-expanded",open?"true":"false")};
 setTh();
 var DOCS=[["license","ใบขับขี่"],["act","พ.ร.บ."],["tax","ภาษีรถ"],["ins","ประกัน"]],dv={};try{dv=JSON.parse(LS("kgk-docs")||"{}")}catch(e){}
 $("docBtn").onclick=function(){DOCS.forEach(function(d){$("dc_"+d[0]).value=dv[d[0]]||""});$("docDlg").showModal()};
