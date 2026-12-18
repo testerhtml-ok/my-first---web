@@ -311,7 +311,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div id="camWrap" hidden style="position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden"><video id="camV" playsinline muted autoplay style="width:100%;display:block"></video><canvas id="camC" style="position:absolute;left:0;top:0;width:100%;height:100%"></canvas></div>
 <div id="camRecBar" class="mb2" hidden style="margin-top:8px"><button class="lnk" type="button" id="camRec">⏺ อัดวิดีโอ</button> <span id="camRecT" class="mh" style="margin-left:6px"></span></div><div id="camOut" hidden style="margin-top:8px"></div>
 <div id="camN" style="font-weight:700;margin-top:6px"></div><div id="camSt" class="mh"></div>
-<div class="mh">ประมวลผลในเครื่อง ไม่ส่งภาพออกไป (จะบันทึกวิดีโอลงเครื่องก็ต่อเมื่อกด “อัดวิดีโอ” เท่านั้น) · ต้องมีอินเทอร์เน็ตตอนเปิดครั้งแรกเพื่อโหลดโมเดล · วางมือถือให้นิ่งจะบอก “เคลื่อนที่/หยุด” ได้แม่นขึ้น ไม่ได้วัดความเร็ว กม./ชม.</div></section></div>
+<div class="mh">ประมวลผลในเครื่อง ไม่ส่งภาพออกไป (จะบันทึกวิดีโอลงเครื่องก็ต่อเมื่อกด “อัดวิดีโอ” เท่านั้น) · ต้องมีอินเทอร์เน็ตตอนเปิดครั้งแรกเพื่อโหลดโมเดล · วางมือถือให้นิ่งจะบอก “เคลื่อนที่/หยุด” ได้แม่นขึ้น ความเร็ว กม./ชม. เป็นค่าประมาณจากขนาดจริงเฉลี่ยของคน/รถ (ไม่ใช่เรดาร์ ไม่แม่นเท่าเครื่องวัดจริง) แม่นขึ้นเมื่อวัตถุวิ่งผ่านด้านข้างและมือถือนิ่ง</div></section></div>
 <div id="pg6" style="display:none">
 <section class="hist"><div class="hh"><h2>วันลาทั้งหมด</h2><span class="spdH" style="gap:4px"><button class="lnk" type="button" id="lvPY">‹</button><b id="lvY"></b><button class="lnk" type="button" id="lvNY">›</button></span></div>
 <div class="lvG"><div class="lvC"><div class="mh" style="margin:0">🏖️ ลาพักร้อน (18 วัน/ปี · สะสมเดือนละ 1.5 วัน)</div><div class="lvN" id="lvVac"></div><div class="sub" id="lvVac2"></div><div class="lvBar"><i id="lvVacB"></i></div></div>
@@ -1015,7 +1015,7 @@ function nv(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(v
 function showCL(since){var bd=$("newBd");bd.innerHTML="";var any=false;CL.forEach(function(c){if(since?!(nv(c[0],since)>0&&nv(c[0],cur)<=0):c[0]!==cur)return;any=true;var h=document.createElement("b");h.textContent="เวอร์ชัน "+c[0];bd.appendChild(h);var u=document.createElement("ul");u.style.margin="4px 0 10px";u.style.paddingLeft="20px";c[1].forEach(function(t){var l=document.createElement("li");l.textContent=t;u.appendChild(l)});bd.appendChild(u)});
 if(!any){bd.textContent="ยังไม่มีรายการอัปเดตใหม่"}$("newTt").textContent=since?"🆕 อัปเดตเป็นเวอร์ชัน "+cur+" แล้ว":"🆕 มีอะไรใหม่";$("newDlg").showModal()}
 $("newOk").onclick=function(){$("newDlg").close()};
-var seen=LS(VK);if(cur){if(seen&&seen!==cur)setTimeout(function(){showCL(seen)},800);LS(VK,cur)}
+var seen=LS(VK);if(cur){LS(VK,cur)}
 })();
 </script>
 <script>
@@ -1367,32 +1367,7 @@ window.addEventListener("appinstalled",function(){dp=null;toast("ติดตั
 if(!menu||sa)return;var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="📲 ติดตั้งแอป KGK ลงหน้าจอ";menu.appendChild(b);
 b.onclick=function(){if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}toast("กดเมนู ⋮ ของ Chrome แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มลงหน้าจอหลัก”")}
 })();</script>
-<style>#updBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#0b6e8c;color:#fff;font-weight:600;box-shadow:0 6px 20px #0004}#updBar[hidden]{display:none}#updBar button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:#0b6e8c}</style>
-<script>(function(){
-if(!("serviceWorker"in navigator))return;
-var menu=document.getElementById("moreBox"),had=!!navigator.serviceWorker.controller,bar=document.createElement("div");
-bar.id="updBar";bar.hidden=true;bar.innerHTML='<span>🔄 มีเวอร์ชันใหม่แล้ว</span><button type="button">โหลดใหม่</button>';document.body.appendChild(bar);
-function fresh(){return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("kgk-run")===0||k==="kgk-page"}).map(function(k){return caches.delete(k)}))}).catch(function(){})}
-function reloadNew(){fresh().then(function(){location.reload()})}
-var dlg=document.createElement("div");dlg.id="updAsk";dlg.hidden=true;dlg.innerHTML='<div class="box" role="dialog" aria-modal="true"><h3>ก่อนอัปเดตแอป</h3><p id="updTxt">ต้องการสำรองข้อมูลเป็นรูปไว้ก่อนไหม? (ข้อมูลของคุณไม่หายตอนอัปเดต แต่สำรองไว้ปลอดภัยกว่า)</p><div class="row"><button type="button" class="go" id="updBk">📷 สำรองก่อน แล้วอัปเดต</button><button type="button" id="updTx">📝 สำรองแบบละเอียด (อ่านได้)</button><button type="button" id="updNo">อัปเดตเลย ไม่ต้องสำรอง</button><button type="button" id="updCancel">ยกเลิก</button></div></div>';document.body.appendChild(dlg);
-var st=document.createElement("style");st.textContent="#updAsk{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px}#updAsk[hidden]{display:none}#updAsk .box{background:var(--card,#fff);color:var(--ink,#14232b);border-radius:16px;padding:18px;max-width:380px;width:100%}#updAsk h3{margin:0 0 8px;font-size:18px}#updAsk p{margin:0 0 14px;font-size:15px;line-height:1.5}#updAsk .row{display:grid;gap:8px}#updAsk button{padding:12px;border-radius:12px;border:2px solid var(--acc,#0b6e8c);background:transparent;color:var(--acc,#0b6e8c);font:inherit;font-weight:700}#updAsk button.go{background:var(--acc,#0b6e8c);color:#fff}";document.head.appendChild(st);
-var tm=null;function lb(){try{return typeof lsGet==="function"?lsGet("messenger-lastbackup"):localStorage.getItem("messenger-lastbackup")}catch(e){return null}}
-function close(){dlg.hidden=true;clearInterval(tm);var u=document.getElementById("updBk");u.disabled=false;u.textContent="📷 สำรองก่อน แล้วอัปเดต";document.getElementById("updTxt").textContent="ต้องการสำรองข้อมูลเป็นรูปไว้ก่อนไหม? (ข้อมูลของคุณไม่หายตอนอัปเดต แต่สำรองไว้ปลอดภัยกว่า)";document.getElementById("updNo").textContent="อัปเดตเลย ไม่ต้องสำรอง"}
-function ask(){dlg.hidden=false;var u=document.getElementById("updBk");
-u.onclick=function(){var before=lb(),be=document.getElementById("bkExp");if(!be){close();reloadNew();return}u.disabled=true;u.textContent="กำลังสำรอง…";document.getElementById("updTxt").textContent="กำลังสร้างรูปสำรอง เมื่อบันทึกไฟล์เสร็จแล้วจะอัปเดตให้เอง ถ้าไม่ขึ้นเอง กด “อัปเดตต่อ”";document.getElementById("updNo").textContent="อัปเดตต่อ";be.click();var n=0;tm=setInterval(function(){n++;if(lb()!==before){clearInterval(tm);setTimeout(function(){close();reloadNew()},1200)}else if(n>120)clearInterval(tm)},500)};
-document.getElementById("updTx").onclick=function(){var t=document.getElementById("bkTxt");if(!t)return;t.click();document.getElementById("updTxt").textContent="เมื่อบันทึกไฟล์ละเอียดเสร็จแล้ว กด “อัปเดตต่อ” (ไฟล์นี้ไว้อ่าน นำเข้ากลับไม่ได้ ถ้าต้องการกู้คืนให้สำรองเป็นรูปด้วย)";document.getElementById("updNo").textContent="อัปเดตต่อ"};
-document.getElementById("updNo").onclick=function(){close();reloadNew()};document.getElementById("updCancel").onclick=close}
-bar.querySelector("button").onclick=ask;
-function vnum(t){var p=String(t).split(".");return (+p[0]||0)*1000+(+p[1]||0)}
-function vchk(){if(navigator.onLine===false)return;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var n=/id="appVer">\S+ (\d+\.\d+)/.exec(t),c=/\d+\.\d+/.exec((document.getElementById("appVer")||{}).textContent||"");if(n&&c&&vnum(n[1])>vnum(c[0])){bar.querySelector("span").textContent="🔄 มีเวอร์ชัน "+n[1]+" แล้ว กรุณาอัปเดตแอป";bar.hidden=false}}).catch(function(){})}
-vchk();document.addEventListener("visibilitychange",function(){if(!document.hidden)vchk()});setInterval(vchk,30*60*1000);
-navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)bar.hidden=false;had=true});
-function chk(){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}
-document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,30*60*1000);
-if(!menu)return;
-var b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.textContent="🔄 อัปเดตแอป (โหลดไฟล์ใหม่)";b.style.display="none";menu.appendChild(b);
-b.onclick=function(){if(navigator.onLine===false){toast("ไม่มีอินเทอร์เน็ต อัปเดตไม่ได้");return}navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){});ask()}
-})();</script>
+<script>/* ตรวจไฟล์ใหม่เงียบๆ ในพื้นหลัง ไม่มีปุ่ม ไม่มีแจ้งเตือน */(function(){if(!("serviceWorker"in navigator))return;function chk(){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,30*60*1000);chk()})();</script>
 <style>.clk .clkBrand{flex:1 0 100%;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);line-height:1;margin-bottom:-2px}</style>
 <style>
 .ticket{padding:10px 14px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 10px!important}
@@ -1406,9 +1381,7 @@ b.onclick=function(){if(navigator.onLine===false){toast("ไม่มีอิ�
 #mainBtns .btn{grid-column:auto;min-width:0;margin:0;padding:10px 2px!important;font-size:13px!important;white-space:nowrap;text-align:center;border-radius:12px}
 </style>
 <script>(function(){var q=document.getElementById("bkQuick"),b=document.getElementById("bkExp");if(!q)return;q.onclick=function(){if(b)b.click()}})();</script>
-<style>#updTop{margin-left:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;font-weight:700}</style>
-<script>(function(){var v=document.getElementById("appVer"),m=document.getElementById("moreBox");if(!v)return;var b=document.createElement("button");b.type="button";b.id="updTop";b.textContent="🔄 อัปเดตแอป";v.appendChild(b);
-b.onclick=function(){var t=[].slice.call(m?m.querySelectorAll("button"):[]).filter(function(x){return/อัปเดตแอป/.test(x.textContent)})[0];if(t)t.click()}})();</script>
+
 <style>
 .mvBike .bkW{transform:none!important}.mvBike .bkS{transition:transform .5s linear}
 .mvHud{background:#fffffff0;color:#14232b;border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px #0003;margin:8px!important}
@@ -1514,24 +1487,7 @@ $("mvRec").onclick=function(){if(recBusy)return;
   var t0=0;(function step(ts){if(dead)return;if(ts&&!t0)t0=ts;var el=t0?ts-t0:0;draw(Math.min(1,el/dur));if(el<dur+1500)raf2=requestAnimationFrame(step);else rec.stop()})()})};
 }
 })();</script>
-<style>#updTop.has-new{position:relative}#updTop.has-new::after{content:"NEW";position:absolute;top:-9px;right:-8px;background:#d32f2f;color:#fff;font:700 11px/1 sans-serif;padding:4px 6px;border-radius:9px;pointer-events:none}</style>
-<script>(function(){
-var btn=document.getElementById("updTop");if(!btn)return;
-function ver(d){var e=d.getElementById("appVer"),m=e&&/\d+(\.\d+)+/.exec(e.textContent);return m?m[0]:""}
-var current=ver(document),busy=false;
-function check(){
-if(busy||!current||navigator.onLine===false)return;busy=true;
-var url=new URL(location.pathname+"?check="+Date.now(),location.href).href;
-fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
-var latest=ver(new DOMParser().parseFromString(t,"text/html"));
-if(latest)btn.classList.toggle("has-new",latest.localeCompare(current,undefined,{numeric:true})>0)
-}).catch(function(){}).then(function(){busy=false;
-if(window.caches)setTimeout(function(){caches.keys().then(function(ks){ks.forEach(function(k){caches.open(k).then(function(c){c.delete(url)})})}).catch(function(){})},3000)})}
-check();
-document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
-window.addEventListener("online",check);
-setInterval(check,30*60*1000);
-})();</script>
+
 <style>/* ช่องกรอกข้อมูลแบบกระชับ */form input:not([type=checkbox]):not([type=radio]),form select{padding:4px 10px;min-height:36px!important;border-radius:8px}form label{font-size:13px;margin:6px 0 2px}.kmtot{padding:6px 10px!important;font-size:14px}</style>
 <script>
 /* เงิน OT ตามเรตที่ตั้งไว้ */
@@ -1759,33 +1715,45 @@ var bt=document.getElementById("bkTxt");if(bt){var nb=document.createElement("bu
 setTimeout(function(){if(runs.length)return snapNow();list().then(function(a){var x=a.filter(function(y){return y.n>0})[0];if(!x)return;if(confirm("ไม่พบข้อมูลงานในเครื่อง แต่มีสำเนาอัตโนมัติ "+x.n+" งาน (ล่าสุด "+fmt(x.ts)+")\nต้องการดึงกลับไหม?")){try{toast("ดึงกลับแล้ว "+restore(x)+" งาน")}catch(e){toast("ดึงข้อมูลไม่สำเร็จ")}}})},2000);
 })();
 </script>
-<script>/* กล้องจับคนและรถ (coco-ssd ในเครื่อง) */(function(){
+<script>/* กล้องจับคนและรถ (coco-ssd ในเครื่อง) + ประมาณความเร็ว กม./ชม. */(function(){
 function $i(i){return document.getElementById(i)}
-var go=$i("camGo"),wrap=$i("camWrap"),v=$i("camV"),cv=$i("camC"),st=$i("camSt"),nn=$i("camN"),model=null,stream=null,tm=null,on=false,tracks=[],busy=false;
+var go=$i("camGo"),wrap=$i("camWrap"),v=$i("camV"),cv=$i("camC"),st=$i("camSt"),nn=$i("camN"),model=null,stream=null,tm=null,on=false,tracks=[],busy=false,camFps=0,dN=0,dT=0,dFps=0;
+var fp=document.createElement("div");fp.className="mh";nn.parentNode.insertBefore(fp,nn.nextSibling);
 var NAME={person:"คน",bicycle:"จักรยาน",car:"รถยนต์",motorcycle:"มอเตอร์ไซค์",bus:"รถบัส",truck:"รถบรรทุก"};
+/* ขนาดจริงเฉลี่ย (เมตร): h=ความสูงคน, l=ความยาวด้านข้าง, w=ความกว้างหน้า/หลัง, a=อัตราส่วน กว้าง/สูง ที่ถือว่าเห็นด้านข้าง */
+var SZ={person:{h:1.7},bicycle:{l:1.7,w:.6,a:.9},car:{l:4.5,w:1.8,a:1.8},motorcycle:{l:1.9,w:.8,a:.9},bus:{l:11,w:2.5,a:1.8},truck:{l:6.5,w:2.4,a:1.6}};
+function mpp(o,W,H){var z=SZ[o.c],e=4;if(o.x<e||o.y<e||o.x+o.w>W-e||o.y+o.h>H-e)return 0;if(o.c==="person")return o.h<o.w*1.2?0:z.h/o.h;return(o.w>=o.h*z.a?z.l:z.w)/o.w}
 function lib(src){return new Promise(function(ok,no){var x=document.createElement("script");x.src=src;x.onload=ok;x.onerror=function(){no(new Error(src))};document.head.appendChild(x)})}
 function load(){if(model)return Promise.resolve(model);st.textContent="กำลังโหลดโมเดล (ครั้งแรกอาจใช้เวลาสักครู่)…";
 var p=window.cocoSsd?Promise.resolve():lib("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js").then(function(){return lib("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")});
 return p.then(function(){return cocoSsd.load({base:"lite_mobilenet_v2"})}).then(function(m){model=m;return m})}
-function stop(){on=false;clearTimeout(tm);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null;wrap.hidden=true;go.textContent="📷 เปิดกล้อง";go.classList.add("on");nn.textContent="";tracks=[]}
-function step(){if(!on)return;if(busy||v.readyState<2){tm=setTimeout(step,120);return}busy=true;
-model.detect(v,12,0.5).then(function(pr){busy=false;if(!on)return;draw(pr)}).catch(function(){busy=false}).then(function(){if(on)tm=setTimeout(step,120)})}
+function stop(){on=false;clearTimeout(tm);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null;wrap.hidden=true;go.textContent="📷 เปิดกล้อง";go.classList.add("on");nn.textContent="";fp.textContent="";tracks=[]}
+function step(){if(!on)return;if(busy||v.readyState<2){tm=setTimeout(step,16);return}busy=true;
+model.detect(v,12,0.5).then(function(pr){busy=false;if(!on)return;draw(pr)}).catch(function(){busy=false}).then(function(){if(on)tm=setTimeout(step,16)})}
 function draw(pr){var W=v.videoWidth,H=v.videoHeight;if(!W)return;if(cv.width!==W){cv.width=W;cv.height=H}var g=cv.getContext("2d"),now=Date.now();g.clearRect(0,0,W,H);
+dN++;if(now-dT>=1000){dFps=Math.round(dN*1000/(now-dT));dN=0;dT=now;fp.textContent="กล้อง "+(camFps?Math.round(camFps):"?")+" fps · ตรวจจับ "+dFps+" ครั้ง/วินาที"}
 var list=pr.filter(function(p){return NAME[p.class]}).map(function(p){return{c:p.class,x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],s:p.score}});
 list.forEach(function(o){var cx=o.x+o.w/2,cy=o.y+o.h/2,best=null,bd=W*.15;tracks.forEach(function(t){if(t.used||t.c!==o.c)return;var d=Math.hypot(t.cx-cx,t.cy-cy);if(d<bd){bd=d;best=t}});
-if(!best){best={c:o.c,ref:{x:cx,y:cy,t:now},mv:0};tracks.push(best)}best.used=true;best.seen=now;best.cx=cx;best.cy=cy;
-if(now-best.ref.t>=500){if(Math.hypot(cx-best.ref.x,cy-best.ref.y)>W*.012)best.mv=now;best.ref={x:cx,y:cy,t:now}}o.mv=now-best.mv<1200&&best.mv>0});
+if(!best){best={c:o.c,ref:{x:cx,y:cy,t:now},mv:0,hist:[],kmh:null};tracks.push(best)}best.used=true;best.seen=now;best.cx=cx;best.cy=cy;
+if(now-best.ref.t>=500){if(Math.hypot(cx-best.ref.x,cy-best.ref.y)>W*.012)best.mv=now;best.ref={x:cx,y:cy,t:now}}
+o.mv=now-best.mv<1200&&best.mv>0;
+var m=mpp(o,W,H);best.hist.push({t:now,x:cx,y:cy,m:m});while(best.hist.length>2&&now-best.hist[0].t>1500)best.hist.shift();
+/* ความเร็ว = ระยะที่ศูนย์กลางกรอบเคลื่อนใน ~1 วินาที x ขนาดจริงต่อพิกเซล */
+var h0=null,i;for(i=0;i<best.hist.length-1;i++){if(now-best.hist[i].t<=1100){h0=best.hist[i];break}}
+if(h0&&now-h0.t>=500&&h0.m&&m){var dt=(now-h0.t)/1000,dpx=Math.hypot(cx-h0.x,cy-h0.y),k=dpx*((h0.m+m)/2)/dt*3.6;if(k>0&&k<250)best.kmh=best.kmh==null?k:best.kmh*.6+k*.4}else if(!m)best.kmh=null;
+o.k=o.mv&&best.kmh!=null?best.kmh:null});
 tracks=tracks.filter(function(t){var k=now-t.seen<1000;t.used=false;return k});
-var pc=0,pm=0,vc=0,vm=0;g.lineJoin="round";g.font="bold "+Math.max(14,W/32)+"px sans-serif";g.textBaseline="top";
-list.forEach(function(o){var ps=o.c==="person";if(ps){pc++;if(o.mv)pm++}else{vc++;if(o.mv)vm++}var col=ps?"#2e7d32":"#ef6c00";g.lineWidth=o.mv?5:2;g.strokeStyle=col;g.strokeRect(o.x,o.y,o.w,o.h);
-var t=NAME[o.c]+(o.mv?" ▶ เคลื่อนที่":" ■ หยุด"),tw=g.measureText(t).width+8,th=Math.max(14,W/32)+6;g.fillStyle=col;g.fillRect(o.x,Math.max(0,o.y-th),tw,th);g.fillStyle="#fff";g.fillText(t,o.x+4,Math.max(0,o.y-th)+3)});
-nn.textContent="คน "+pc+" (เดิน "+pm+") · ยานพาหนะ "+vc+" (วิ่ง "+vm+")";st.textContent=list.length?"":"ไม่พบคนหรือรถในภาพ"}
+var pc=0,pm=0,vc=0,vm=0,mx=0;g.lineJoin="round";g.font="bold "+Math.max(14,W/32)+"px sans-serif";g.textBaseline="top";
+list.forEach(function(o){var ps=o.c==="person";if(ps){pc++;if(o.mv)pm++}else{vc++;if(o.mv)vm++}if(o.k>mx)mx=o.k;var col=ps?"#2e7d32":"#ef6c00";g.lineWidth=o.mv?5:2;g.strokeStyle=col;g.strokeRect(o.x,o.y,o.w,o.h);
+var t=NAME[o.c]+(o.mv?" ▶ "+(o.k!=null?"~"+Math.round(o.k)+" กม./ชม.":"เคลื่อนที่"):" ■ หยุด"),tw=g.measureText(t).width+8,th=Math.max(14,W/32)+6;g.fillStyle=col;g.fillRect(o.x,Math.max(0,o.y-th),tw,th);g.fillStyle="#fff";g.fillText(t,o.x+4,Math.max(0,o.y-th)+3)});
+nn.textContent="คน "+pc+" (เดิน "+pm+") · ยานพาหนะ "+vc+" (วิ่ง "+vm+")"+(mx?" · เร็วสุด ~"+Math.round(mx)+" กม./ชม.":"");st.textContent=list.length?"":"ไม่พบคนหรือรถในภาพ"}
 go.onclick=function(){if(on){stop();return}
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="เบราว์เซอร์นี้เปิดกล้องไม่ได้ (ต้องเปิดผ่าน https)";return}
-go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:false})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
+go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}},audio:false})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;try{camFps=s.getVideoTracks()[0].getSettings().frameRate||0}catch(e){camFps=0}return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";dN=0;dT=Date.now();step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
 window.camStop=function(){if(on)stop()};
 document.addEventListener("visibilitychange",function(){if(document.hidden&&on)stop()});
-})();</script>
+})();
+</script>
 <script>/* อัดวิดีโอจากกล้องจับคนและรถ (รวมกรอบที่วาด + เวลา) */(function(){
 function $i(i){return document.getElementById(i)}
 var wrap=$i("camWrap"),v=$i("camV"),ov=$i("camC"),bar=$i("camRecBar"),btn=$i("camRec"),tt=$i("camRecT"),out=$i("camOut");
@@ -1816,8 +1784,8 @@ function start(){
  var type=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].filter(function(t){try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})[0]||"";
  chunks=[];
  try{
-  var cs=mix.captureStream(30);
-  rec=new MediaRecorder(cs,type?{mimeType:type,videoBitsPerSecond:8e6}:{videoBitsPerSecond:8e6});
+  var cs=mix.captureStream(60);
+  rec=new MediaRecorder(cs,type?{mimeType:type,videoBitsPerSecond:12e6}:{videoBitsPerSecond:12e6});
  }catch(e){rec=null;tt.textContent="เครื่องนี้อัดวิดีโอไม่ได้";return}
  var r=rec;
  r.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
