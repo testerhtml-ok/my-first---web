@@ -107,25 +107,6 @@ form select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);bo
 #alerts{margin:0 0 4px}.al{border:1px solid var(--line);border-left-width:5px;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:14px;background:var(--card);line-height:1.45}.al.w{border-color:#d97706}.al.b{border-color:var(--bad)}.al b{display:block}
 #docDlg,#newDlg{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:420px;width:92%;padding:16px}#docDlg::backdrop,#newDlg::backdrop{background:#0008}#docDlg label,#newDlg label{display:block;margin:10px 0 2px;font-weight:600;font-size:14px}#docDlg input{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#docDlg .r,#newDlg .r{display:flex;gap:8px;margin-top:14px}#docDlg .r,#newDlg .r button{flex:1}
 :root[data-theme="sun"]{--bg:#fff;--card:#fff;--ink:#000;--mute:#2b2b2b;--line:#222;--acc:#00506a;--accink:#fff;--bad:#a30000}:root[data-theme="sun"] body{font-weight:500}
-:root[data-theme="mint"]{--bg:#eef9f3;--card:#fff;--ink:#0e2b1e;--mute:#4f6b5c;--line:#c8e6d5;--acc:#0f9d58;--accink:#fff;--bad:#c0392b}
-:root[data-theme="sepia"]{--bg:#f4ecd8;--card:#fbf3e3;--ink:#3b2f20;--mute:#7a6a52;--line:#e0d0ab;--acc:#9c6b30;--accink:#fff8ec;--bad:#a1302a}
-:root[data-theme="ocean"]{--bg:#0b1624;--card:#13233a;--ink:#e3edf7;--mute:#8fa3bd;--line:#223a56;--acc:#3d8bfd;--accink:#05101d;--bad:#ff8577}
-:root[data-theme="amoled"]{--bg:#000;--card:#0d0d0d;--ink:#f2f2f2;--mute:#9a9a9a;--line:#262626;--acc:#4cc0e0;--accink:#001015;--bad:#ff9b94}
-.thPick{display:none;flex-wrap:wrap;gap:8px;margin-top:6px;width:100%}.thPick.on{display:flex}
-.thSw{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;font:inherit;background:none;border:1px solid var(--line);border-radius:12px;padding:6px 4px;cursor:pointer;color:var(--ink)}
-.thSw i{display:block;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
-.thSw span{font-size:11px;line-height:1.2;text-align:center}
-.thSw.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
-main{position:relative;z-index:1}
-:root[data-cartoon="on"] body{position:relative}
-:root[data-cartoon="on"] body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23888888'%3E%3Ccircle cx='20' cy='24' r='3'/%3E%3Cpath d='M58 32q8-10 16 0q6-6 10 2q-2 8-13 8h-10q-8 0-9-6q0-4 6-4Z'/%3E%3Cpath d='M100 92l3 7 7 .6-5 5 1.6 7L100 108l-6.6 3.6L95 104l-5-5 7-.6Z'/%3E%3Ccircle cx='28' cy='104' r='2'/%3E%3C/g%3E%3C/svg%3E") repeat;background-size:140px 140px}
-.head{position:relative}
-.cartoonMascot{display:none;position:absolute;right:-2px;top:-10px;width:64px;height:auto;pointer-events:none}
-:root[data-cartoon="on"] .cartoonMascot{display:block;animation:cartoonBob 2.6s ease-in-out infinite}
-@keyframes cartoonBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-:root[data-cartoon="on"] .hist .hh h2::before{content:"🗒️ "}
-:root[data-cartoon="on"] .sh b::before{content:"🧾 "}
-#cartoonBtn{transition:background .2s}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c6e8a">
@@ -162,9 +143,9 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <main>
 <div class="clk"><span class="clkBrand">Messenger</span><b id="clkT">--:--:--</b><span id="clkD"></span></div>
 <div class="head">
-<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 3.2 · อัปเดต 18 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn" aria-expanded="false">🎨 ธีม: ตามระบบ</button><div class="thPick" id="thPick" hidden></div></div><div id="whoOn" class="whoOn" hidden></div></div>
+<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 3.3 · อัปเดต 17 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
 <div class="wxTop" id="wxTop"><span class="wxs">กำลังโหลดสภาพอากาศ…</span></div>
-<img class="cartoonMascot" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cellipse cx='60' cy='90' rx='38' ry='6' fill='%23000000' opacity='0.15'/%3E%3Ccircle cx='34' cy='76' r='13' fill='%232b2b2b'/%3E%3Ccircle cx='34' cy='76' r='5' fill='%23cccccc'/%3E%3Ccircle cx='88' cy='76' r='13' fill='%232b2b2b'/%3E%3Ccircle cx='88' cy='76' r='5' fill='%23cccccc'/%3E%3Cpath d='M30 76 Q30 54 54 54 L82 54 Q92 54 92 66 L92 76 Z' fill='%23ff8a3d'/%3E%3Crect x='76' y='36' width='20' height='18' rx='4' fill='%23d64545'/%3E%3Crect x='46' y='48' width='24' height='8' rx='4' fill='%23333333'/%3E%3Cpath d='M54 54 L48 34' stroke='%23333333' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='55' cy='36' r='11' fill='%23ffd1a9'/%3E%3Cpath d='M44 36 Q55 18 66 36 Z' fill='%231565c0'/%3E%3Ccircle cx='59' cy='36' r='3' fill='%230d1b2a'/%3E%3Cpath d='M48 46 Q55 58 60 46' fill='none' stroke='%231565c0' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E"></div>
+</div>
 
 <div id="saveErr" class="al w" role="alert" hidden>⚠️ บันทึกลงเครื่องไม่สำเร็จ ข้อมูลล่าสุดอาจหาย กรุณากด “สำรองข้อมูลเป็นรูป” ที่ท้ายหน้าสมุดงานก่อนปิดแอป</div><div id="nearBan" class="al w" hidden></div><div id="alerts" aria-live="polite"></div><nav class="tabs"><button class="lnk on" type="button" id="tab1">📒<span>สมุดงาน</span></button><button class="lnk" type="button" id="tab2">🏢<span>บริษัท</span></button><button class="lnk" type="button" id="tab3">🛰️<span>วิ่งออโต้</span></button><button class="lnk" type="button" id="tab4">🍱<span>เวรข้าว</span></button><button class="lnk" type="button" id="tab5">📦<span>ขนส่ง</span></button><button class="lnk" type="button" id="tab7">📷<span>กล้อง</span></button></nav>
 <div id="pg1">
@@ -956,13 +937,9 @@ load();render();startSync();
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},D=document.documentElement,LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-var THEMES=[["","ตามระบบ","#eef2f4","#0b6e8a"],["dark","มืด","#10191e","#4cc0e0"],["sun","แสงจ้า","#ffffff","#00506a"],["mint","มินท์","#eef9f3","#0f9d58"],["sepia","ซีเปีย","#f4ecd8","#9c6b30"],["ocean","มหาสมุทร","#0b1624","#3d8bfd"],["amoled","จอดำ","#000000","#4cc0e0"]];
-var TH=THEMES.map(function(t){return t[0]}),TL=THEMES.map(function(t){return t[1]}),ti=Math.max(0,TH.indexOf(LS("kgk-theme")||""));
-var thPick=$("thPick");
-THEMES.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="thSw";b.dataset.i=i;var ic=document.createElement("i");ic.style.background="linear-gradient(135deg,"+t[2]+" 50%,"+t[3]+" 50%)";var sp=document.createElement("span");sp.textContent=t[1];b.appendChild(ic);b.appendChild(sp);b.onclick=function(){ti=i;LS("kgk-theme",TH[ti]);setTh();thPick.classList.remove("on");$("thBtn").setAttribute("aria-expanded","false")};thPick.appendChild(b)});
-function setTh(){if(TH[ti])D.setAttribute("data-theme",TH[ti]);else D.removeAttribute("data-theme");$("thBtn").textContent="🎨 ธีม: "+TL[ti];var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",THEMES[ti][3]);thPick.querySelectorAll(".thSw").forEach(function(b){b.classList.toggle("sel",+b.dataset.i===ti)})}
-$("thBtn").onclick=function(){var open=thPick.classList.toggle("on");this.setAttribute("aria-expanded",open?"true":"false")};
-setTh();
+var TH=["","dark","sun","cartoon"],TL=["ตามระบบ","มืด","แสงจ้า","การ์ตูน"],ti=Math.max(0,TH.indexOf(LS("kgk-theme")||""));
+function setTh(){if(TH[ti]==="cartoon"&&!document.getElementById("toonFont")){var f=document.createElement("link");f.id="toonFont";f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap";document.head.appendChild(f)}if(TH[ti])D.setAttribute("data-theme",TH[ti]);else D.removeAttribute("data-theme");$("thBtn").textContent=["🌓","🌙","☀️","🎨"][ti];$("thBtn").title=$("thBtn").ariaLabel="สี: "+TL[ti]}
+$("thBtn").onclick=function(){ti=(ti+1)%4;LS("kgk-theme",TH[ti]);setTh();toast("🌓 สี: "+TL[ti])};setTh();
 var DOCS=[["license","ใบขับขี่"],["act","พ.ร.บ."],["tax","ภาษีรถ"],["ins","ประกัน"]],dv={};try{dv=JSON.parse(LS("kgk-docs")||"{}")}catch(e){}
 $("docBtn").onclick=function(){DOCS.forEach(function(d){$("dc_"+d[0]).value=dv[d[0]]||""});$("docDlg").showModal()};
 $("dcCancel").onclick=function(){$("docDlg").close()};
@@ -1011,7 +988,8 @@ $("mlR").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;ml.
 /* สแกนห้างตามเมื่อสแกนขนส่งใหม่ (หน่วงไว้ไม่ให้ชนกันที่เซิร์ฟเวอร์) */
 var _cs=window.csScan;if(typeof _cs==="function")window.csScan=function(la,ln){_cs(la,ln);if(ml.at||ml.t)setTimeout(function(){mlScan(la,ln)},2500)};
 /* ===== แจ้งเตือนสรุปอัปเดต ===== */
-var CL=[["3.2",["🎨 เลือกธีมสีได้ 7 แบบจากเมนู ⚙️ (เดิมกดแล้วไม่ขึ้น แก้ไขแล้ว)","🖍️ โหมดการ์ตูน: มัสกอต ไอคอนเล็กๆ และลายพื้นหลัง เปิด/ปิดได้จากปุ่มข้าง SOS","🔄 แก้ปัญหาอัปเดตแอปแล้วยังเห็นหน้าเดิม"]],["3.0",["📷 แท็บใหม่ “กล้อง” จับคนและรถ วาดกรอบสี่เหลี่ยม บอกว่าเคลื่อนที่หรือหยุด"]],
+var CL=[["3.3",["🎨 ธีมการ์ตูน เปลี่ยนได้ที่ ตั้งค่า → 🌓 สี"]],
+["3.0",["📷 แท็บใหม่ “กล้อง” จับคนและรถ วาดกรอบสี่เหลี่ยม บอกว่าเคลื่อนที่หรือหยุด"]],
 ["2.9",["🛟 ปุ่มดึงข้อมูลกลับ + สำเนาอัตโนมัติวันละชุด"]],
 ["2.8",["🗺️ แผนที่ที่เคยเปิดดู ใช้ได้ตอนเน็ตอ่อน","🔢 เติมเลขไมล์ให้อัตโนมัติ และเตือนเลขไมล์ผิด","⛽ เตือนจดค่าน้ำมัน","📝 ไฟล์ละเอียดมีเลขไมล์"]],
 ["2.7",["🆘 ปุ่ม SOS และ 🅿️ ที่จอดรถบนแผนที่","💾 สำรองรูปรวมใบลงเวลาและลายเซ็น"]],
@@ -1727,14 +1705,8 @@ var row=document.querySelector(".row1");/* เหลือปุ่ม SOS ว�
 $i("sosBox").hidden=true;var hz=$i("hzBtn");
 if(row&&hz){var ttl=row.parentNode,sb=$i("sosBtn");ttl.style.position="relative";ttl.appendChild(sb);sb.textContent="SOS";sb.setAttribute("aria-label","SOS กดค้าง 2 วินาที");
 sb.style.cssText="position:absolute;width:54px;height:54px;border-radius:50%;padding:0;margin:0;background:#c62828;color:#fff;border:3px solid #fff;box-shadow:0 2px 8px #0004;font-weight:700;font-size:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;z-index:2";
-var cb=document.createElement("button");cb.type="button";cb.id="cartoonBtn";cb.textContent="🖍️";cb.setAttribute("aria-label","สลับโหมดการ์ตูน");cb.setAttribute("aria-pressed","false");
-cb.style.cssText="position:absolute;width:40px;height:40px;border-radius:50%;padding:0;margin:0;background:#8e5bd8;color:#fff;border:3px solid #fff;box-shadow:0 2px 8px #0004;font-size:18px;line-height:1;cursor:pointer;z-index:2";
-ttl.appendChild(cb);
-var CTK="kgk-cartoon",CD=document.documentElement,cartoonOn=false;try{cartoonOn=localStorage.getItem(CTK)==="1"}catch(e){}
-function applyCartoon(){if(cartoonOn){CD.setAttribute("data-cartoon","on");cb.style.background="#ffb300";cb.setAttribute("aria-pressed","true")}else{CD.removeAttribute("data-cartoon");cb.style.background="#8e5bd8";cb.setAttribute("aria-pressed","false")}}
-cb.onclick=function(){cartoonOn=!cartoonOn;try{localStorage.setItem(CTK,cartoonOn?"1":"0")}catch(e){}applyCartoon()};
-applyCartoon();
-var place=function(){sb.style.left=(hz.offsetLeft+(hz.offsetWidth-54)/2)+"px";sb.style.top=(hz.offsetTop-58)+"px";cb.style.left=(parseFloat(sb.style.left)-48)+"px";cb.style.top=(parseFloat(sb.style.top)+7)+"px"};place();setInterval(place,1000);addEventListener("resize",place)}
+var tb=$i("thBtn");if(tb){ttl.appendChild(tb);tb.className="";tb.style.cssText="position:absolute;width:46px;height:46px;border-radius:50%;padding:0;margin:0;background:var(--card);color:var(--ink);border:3px solid #fff;box-shadow:0 2px 8px #0004;font-size:21px;line-height:1;z-index:2"}
+var place=function(){if(tb){tb.style.left=(hz.offsetLeft+(hz.offsetWidth-54)/2-52)+"px";tb.style.top=(hz.offsetTop-54)+"px"}sb.style.left=(hz.offsetLeft+(hz.offsetWidth-54)/2)+"px";sb.style.top=(hz.offsetTop-58)+"px"};place();setInterval(place,1000);addEventListener("resize",place)}
 var tel=$i("sosTel"),btn=$i("sosBtn"),t=null;tel.value=get("kgk-sostel");tel.oninput=function(){set("kgk-sostel",tel.value)};
 function panel(msg){var old=$i("sosPop");if(old)old.remove();var w=document.createElement("div");w.id="sosPop";w.style.cssText="position:fixed;inset:0;z-index:10003;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px";var b=document.createElement("div");b.style.cssText="background:var(--card,#fff);color:var(--ink,#14232b);border-radius:14px;padding:16px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;text-align:center";
 var m=document.createElement("div");m.textContent=msg;m.style.wordBreak="break-word";b.appendChild(m);
@@ -1813,5 +1785,23 @@ window.camStop=function(){if(on)stop()};
 document.addEventListener("visibilitychange",function(){if(document.hidden&&on)stop()});
 })();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
+<style id="toonCss">/* ธีมการ์ตูน */
+:root[data-theme="cartoon"]{--bg:#ffe9a8;--card:#fff;--ink:#1d1d3a;--mute:#5a5a7c;--line:#1d1d3a;--acc:#c2185b;--accink:#fff;--bad:#d62839}
+:root[data-theme="cartoon"] body{font-family:"Mali","Noto Sans Thai",system-ui,sans-serif;font-weight:500;background:#ffe9a8 radial-gradient(#ffc94d 2px,transparent 2.5px) 0 0/22px 22px}
+:root[data-theme="cartoon"] .hist,:root[data-theme="cartoon"] details.hist,:root[data-theme="cartoon"] .clk,:root[data-theme="cartoon"] .wxTop,:root[data-theme="cartoon"] .ticket,:root[data-theme="cartoon"] .al,:root[data-theme="cartoon"] .card{border:3px solid #1d1d3a!important;border-radius:20px!important;box-shadow:4px 4px 0 #1d1d3a!important;background:#fff}
+:root[data-theme="cartoon"] .clk{background:#8fd8ff}
+:root[data-theme="cartoon"] .wxTop{background:#c9f2c7}
+:root[data-theme="cartoon"] .al{background:#ffd2e1}
+:root[data-theme="cartoon"] .lnk,:root[data-theme="cartoon"] button{font-family:inherit;font-weight:700;border:3px solid #1d1d3a!important;border-radius:16px!important;box-shadow:3px 3px 0 #1d1d3a;background:#fff;color:#1d1d3a!important;transition:transform .08s,box-shadow .08s}
+:root[data-theme="cartoon"] .lnk:active,:root[data-theme="cartoon"] button:active{transform:translate(3px,3px);box-shadow:0 0 0 #1d1d3a}
+:root[data-theme="cartoon"] .lnk.on{background:#c2185b!important;color:#fff!important}
+:root[data-theme="cartoon"] .tabs>.lnk{border-width:2.5px!important;box-shadow:2px 2px 0 #1d1d3a;border-radius:14px!important}
+:root[data-theme="cartoon"] .tabs>.lnk.on{background:#ffd23f!important;color:#1d1d3a!important}
+:root[data-theme="cartoon"] #sosBtn{background:#e5283c!important;color:#fff!important;border:4px solid #1d1d3a!important}
+:root[data-theme="cartoon"] input,:root[data-theme="cartoon"] select,:root[data-theme="cartoon"] textarea{font-family:inherit;border:3px solid #1d1d3a!important;border-radius:14px!important;background:#fff;color:#1d1d3a}
+:root[data-theme="cartoon"] h1,:root[data-theme="cartoon"] h2{letter-spacing:.2px;text-shadow:2px 2px 0 #ffd23f}
+:root[data-theme="cartoon"] dialog{border:4px solid #1d1d3a!important;border-radius:24px!important;box-shadow:6px 6px 0 #1d1d3a}
+:root[data-theme="cartoon"] .mh{color:#5a5a7c}
+</style>
 </body>
 </html>
