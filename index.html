@@ -143,7 +143,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <main>
 <div class="clk"><span class="clkBrand">Messenger</span><b id="clkT">--:--:--</b><span id="clkD"></span></div>
 <div class="head">
-<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 2.9 · อัปเดต 17 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
+<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 3.0 · อัปเดต 17 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
 <div class="wxTop" id="wxTop"><span class="wxs">กำลังโหลดสภาพอากาศ…</span></div>
 </div>
 
@@ -317,6 +317,11 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="mh" style="margin-top:8px">ข้อมูลเก็บไว้ในเครื่องนี้ กดสำรองข้อมูลเป็นระยะเพื่อกันหาย</div>
 </section></div>
 <div id="pg3" style="display:none">
+<section class="hist" id="gpsBox"><div class="hh"><h2>มาตรความเร็ว</h2><button class="lnk on" type="button" id="gpsGo">▶ เปิด</button></div>
+<div style="display:flex;align-items:baseline;gap:8px"><b id="gpsNow" style="font-size:56px;line-height:1">--</b><span>กม./ชม.</span><span id="gpsSt" class="mh" style="margin-left:auto"></span></div>
+<div style="display:flex;gap:16px;margin:6px 0;font-size:.9rem"><span>สูงสุด <b id="gpsMax">0</b></span><span>เฉลี่ยตอนเคลื่อนที่ <b id="gpsAvg">0</b></span><button class="lnk" type="button" id="gpsRs">รีเซ็ต</button></div>
+<label style="font-size:.9rem">เตือนเมื่อเกิน (กม./ชม.) <input type="number" id="gpsLim" min="20" max="200" inputmode="numeric" style="width:90px"></label>
+<div class="mh">ใช้ GPS ของเครื่อง ต้องเปิดแอปและเปิดจอค้างไว้ ค่าอาจคลาดเคลื่อนเมื่อสัญญาณอ่อน ใช้เป็นตัวช่วย ไม่ใช่ตัวอ้างอิงตามกฎหมาย</div></section>
 <section class="hist" id="sosBox"><div style="display:flex;gap:8px"><button type="button" class="lnk" id="sosBtn" style="flex:1;background:#c62828;color:#fff;border-color:#c62828;user-select:none;-webkit-user-select:none;touch-action:none">🆘 กดค้าง 2 วินาที</button><button type="button" class="lnk" id="pkSave" style="flex:1">🅿️ จำที่จอดรถ</button></div>
 <div id="pkOut" style="font-size:.85rem;margin-top:6px"></div>
 <label style="font-size:.85rem">เบอร์ผู้ติดต่อฉุกเฉิน<input type="tel" id="sosTel" placeholder="08X-XXX-XXXX"></label></section>
@@ -982,7 +987,8 @@ $("mlR").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;ml.
 /* สแกนห้างตามเมื่อสแกนขนส่งใหม่ (หน่วงไว้ไม่ให้ชนกันที่เซิร์ฟเวอร์) */
 var _cs=window.csScan;if(typeof _cs==="function")window.csScan=function(la,ln){_cs(la,ln);if(ml.at||ml.t)setTimeout(function(){mlScan(la,ln)},2500)};
 /* ===== แจ้งเตือนสรุปอัปเดต ===== */
-var CL=[["2.9",["🛟 ปุ่มดึงข้อมูลกลับ + สำเนาอัตโนมัติวันละชุด"]],
+var CL=[["3.0",["🚦 มาตรความเร็วจาก GPS เตือนเมื่อเกินที่ตั้งไว้ (หน้าวิ่งออโต้)"]],
+["2.9",["🛟 ปุ่มดึงข้อมูลกลับ + สำเนาอัตโนมัติวันละชุด"]],
 ["2.8",["🗺️ แผนที่ที่เคยเปิดดู ใช้ได้ตอนเน็ตอ่อน","🔢 เติมเลขไมล์ให้อัตโนมัติ และเตือนเลขไมล์ผิด","⛽ เตือนจดค่าน้ำมัน","📝 ไฟล์ละเอียดมีเลขไมล์"]],
 ["2.7",["🆘 ปุ่ม SOS และ 🅿️ ที่จอดรถบนแผนที่","💾 สำรองรูปรวมใบลงเวลาและลายเซ็น"]],
 ["2.6",["🕘 ใบลงเวลา เซ็นบนจอได้ ในหน้า ลา/โอที","✍️ ตัวอย่างแบบฟอร์ม KGK กรอกครบ ระบุคนเซ็น"]],
@@ -1748,5 +1754,28 @@ var bt=document.getElementById("bkTxt");if(bt){var nb=document.createElement("bu
 setTimeout(function(){if(runs.length)return snapNow();list().then(function(a){var x=a.filter(function(y){return y.n>0})[0];if(!x)return;if(confirm("ไม่พบข้อมูลงานในเครื่อง แต่มีสำเนาอัตโนมัติ "+x.n+" งาน (ล่าสุด "+fmt(x.ts)+")\nต้องการดึงกลับไหม?")){try{toast("ดึงกลับแล้ว "+restore(x)+" งาน")}catch(e){toast("ดึงข้อมูลไม่สำเร็จ")}}})},2000);
 })();
 </script>
+<script>/* มาตรความเร็วจาก GPS */(function(){
+function $i(i){return document.getElementById(i)}
+var go=$i("gpsGo"),now=$i("gpsNow"),st=$i("gpsSt"),lim=$i("gpsLim"),wid=null,last=null,mx=0,dist=0,mt=0,ac=null,lastAlert=0,wl=null;
+try{lim.value=localStorage.getItem("kgk-spdlim")||80}catch(e){lim.value=80}
+lim.onchange=function(){var v=Math.max(20,Math.min(200,+lim.value||80));lim.value=v;try{localStorage.setItem("kgk-spdlim",v)}catch(e){}};
+function dist2(a,b,c,d){var R=Math.PI/180,x=Math.sin((c-a)*R/2),y=Math.sin((d-b)*R/2);return 12742000*Math.asin(Math.sqrt(x*x+Math.cos(a*R)*Math.cos(c*R)*y*y))}
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume();[0,.25,.5].forEach(function(t){var o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.frequency.value=1000;g.gain.setValueAtTime(.4,a);g.gain.exponentialRampToValueAtTime(.001,a+.2);o.connect(g);g.connect(ac.destination);o.start(a);o.stop(a+.2)})}catch(e){}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}
+function paint(v){now.textContent=v==null?"--":Math.round(v);var over=v!=null&&v>+lim.value;now.style.color=over?"#c62828":"";$i("gpsMax").textContent=Math.round(mx);$i("gpsAvg").textContent=mt>0?Math.round(dist/mt*3.6):0;
+if(over&&Date.now()-lastAlert>15000){lastAlert=Date.now();beep();st.textContent="⚠️ เกินที่ตั้งไว้"}else if(!over)st.textContent=v==null?"รอสัญญาณ…":"🟢 ปกติ"}
+function pos(p){var c=p.coords;if(c.accuracy>60){st.textContent="สัญญาณอ่อน";return}var v=null;
+if(typeof c.speed==="number"&&isFinite(c.speed)&&c.speed>=0)v=c.speed*3.6;
+else if(last){var dt=(p.timestamp-last.t)/1000;if(dt>=1&&dt<20)v=dist2(last.y,last.x,c.latitude,c.longitude)/dt*3.6;else if(dt>=20)v=null}
+if(last&&v!=null){var d=(p.timestamp-last.t)/1000;if(v>=3&&d>0&&d<20){dist+=v/3.6*d;mt+=d}}
+last={y:c.latitude,x:c.longitude,t:p.timestamp};if(v!=null){if(v<3)v=0;if(v>mx&&v<300)mx=v}paint(v)}
+function stop(){if(wid!=null)navigator.geolocation.clearWatch(wid);wid=null;if(wl){try{wl.release()}catch(e){}wl=null}go.textContent="▶ เปิด";go.classList.add("on");now.textContent="--";now.style.color="";st.textContent=""}
+go.onclick=function(){if(wid!=null){stop();return}if(!navigator.geolocation){st.textContent="เครื่องนี้ไม่รองรับ GPS";return}
+try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}last=null;st.textContent="รอสัญญาณ…";go.textContent="■ ปิด";go.classList.remove("on");
+wid=navigator.geolocation.watchPosition(pos,function(e){stop();st.textContent="หาตำแหน่งไม่ได้ กรุณาเปิด GPS และอนุญาตตำแหน่ง (รหัส "+(e&&e.code)+")"},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(x){wl=x}).catch(function(){})}catch(e){}};
+$i("gpsRs").onclick=function(){mx=0;dist=0;mt=0;paint(null)};
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&wid!=null&&!wl&&navigator.wakeLock)navigator.wakeLock.request("screen").then(function(x){wl=x}).catch(function(){})});
+window.__spd={pos:pos};
+})();</script>
 </body>
 </html>
