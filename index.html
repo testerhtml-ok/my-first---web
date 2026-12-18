@@ -317,11 +317,10 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="mh" style="margin-top:8px">ข้อมูลเก็บไว้ในเครื่องนี้ กดสำรองข้อมูลเป็นระยะเพื่อกันหาย</div>
 </section></div>
 <div id="pg3" style="display:none">
-<section class="hist" id="gpsBox"><div class="hh"><h2>มาตรความเร็ว</h2><button class="lnk on" type="button" id="gpsGo">▶ เปิด</button></div>
-<div style="display:flex;align-items:baseline;gap:8px"><b id="gpsNow" style="font-size:56px;line-height:1">--</b><span>กม./ชม.</span><span id="gpsSt" class="mh" style="margin-left:auto"></span></div>
-<div style="display:flex;gap:16px;margin:6px 0;font-size:.9rem"><span>สูงสุด <b id="gpsMax">0</b></span><span>เฉลี่ยตอนเคลื่อนที่ <b id="gpsAvg">0</b></span><button class="lnk" type="button" id="gpsRs">รีเซ็ต</button></div>
-<label style="font-size:.9rem">เตือนเมื่อเกิน (กม./ชม.) <input type="number" id="gpsLim" min="20" max="200" inputmode="numeric" style="width:90px"></label>
-<div class="mh">ใช้ GPS ของเครื่อง ต้องเปิดแอปและเปิดจอค้างไว้ ค่าอาจคลาดเคลื่อนเมื่อสัญญาณอ่อน ใช้เป็นตัวช่วย ไม่ใช่ตัวอ้างอิงตามกฎหมาย</div></section>
+<section class="hist" id="camBox"><div class="hh"><h2>กล้องจับคนและรถ</h2><button class="lnk on" type="button" id="camGo">📷 เปิดกล้อง</button></div>
+<div id="camWrap" hidden style="position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden"><video id="camV" playsinline muted autoplay style="width:100%;display:block"></video><canvas id="camC" style="position:absolute;left:0;top:0;width:100%;height:100%"></canvas></div>
+<div id="camN" style="font-weight:700;margin-top:6px"></div><div id="camSt" class="mh"></div>
+<div class="mh">ประมวลผลในเครื่อง ไม่บันทึกภาพและไม่ส่งภาพออกไป · ต้องมีอินเทอร์เน็ตตอนเปิดครั้งแรกเพื่อโหลดโมเดล · วางมือถือให้นิ่งจะบอก “เคลื่อนที่/หยุด” ได้แม่นขึ้น ไม่ได้วัดความเร็ว กม./ชม.</div></section>
 <section class="hist" id="sosBox"><div style="display:flex;gap:8px"><button type="button" class="lnk" id="sosBtn" style="flex:1;background:#c62828;color:#fff;border-color:#c62828;user-select:none;-webkit-user-select:none;touch-action:none">🆘 กดค้าง 2 วินาที</button><button type="button" class="lnk" id="pkSave" style="flex:1">🅿️ จำที่จอดรถ</button></div>
 <div id="pkOut" style="font-size:.85rem;margin-top:6px"></div>
 <label style="font-size:.85rem">เบอร์ผู้ติดต่อฉุกเฉิน<input type="tel" id="sosTel" placeholder="08X-XXX-XXXX"></label></section>
@@ -987,7 +986,7 @@ $("mlR").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;ml.
 /* สแกนห้างตามเมื่อสแกนขนส่งใหม่ (หน่วงไว้ไม่ให้ชนกันที่เซิร์ฟเวอร์) */
 var _cs=window.csScan;if(typeof _cs==="function")window.csScan=function(la,ln){_cs(la,ln);if(ml.at||ml.t)setTimeout(function(){mlScan(la,ln)},2500)};
 /* ===== แจ้งเตือนสรุปอัปเดต ===== */
-var CL=[["3.0",["🚦 มาตรความเร็วจาก GPS เตือนเมื่อเกินที่ตั้งไว้ (หน้าวิ่งออโต้)"]],
+var CL=[["3.0",["📷 กล้องจับคนและรถ วาดกรอบสี่เหลี่ยม บอกว่าเคลื่อนที่หรือหยุด (หน้าวิ่งออโต้)"]],
 ["2.9",["🛟 ปุ่มดึงข้อมูลกลับ + สำเนาอัตโนมัติวันละชุด"]],
 ["2.8",["🗺️ แผนที่ที่เคยเปิดดู ใช้ได้ตอนเน็ตอ่อน","🔢 เติมเลขไมล์ให้อัตโนมัติ และเตือนเลขไมล์ผิด","⛽ เตือนจดค่าน้ำมัน","📝 ไฟล์ละเอียดมีเลขไมล์"]],
 ["2.7",["🆘 ปุ่ม SOS และ 🅿️ ที่จอดรถบนแผนที่","💾 สำรองรูปรวมใบลงเวลาและลายเซ็น"]],
@@ -1754,28 +1753,31 @@ var bt=document.getElementById("bkTxt");if(bt){var nb=document.createElement("bu
 setTimeout(function(){if(runs.length)return snapNow();list().then(function(a){var x=a.filter(function(y){return y.n>0})[0];if(!x)return;if(confirm("ไม่พบข้อมูลงานในเครื่อง แต่มีสำเนาอัตโนมัติ "+x.n+" งาน (ล่าสุด "+fmt(x.ts)+")\nต้องการดึงกลับไหม?")){try{toast("ดึงกลับแล้ว "+restore(x)+" งาน")}catch(e){toast("ดึงข้อมูลไม่สำเร็จ")}}})},2000);
 })();
 </script>
-<script>/* มาตรความเร็วจาก GPS */(function(){
+<script>/* กล้องจับคนและรถ (coco-ssd ในเครื่อง) */(function(){
 function $i(i){return document.getElementById(i)}
-var go=$i("gpsGo"),now=$i("gpsNow"),st=$i("gpsSt"),lim=$i("gpsLim"),wid=null,last=null,mx=0,dist=0,mt=0,ac=null,lastAlert=0,wl=null;
-try{lim.value=localStorage.getItem("kgk-spdlim")||80}catch(e){lim.value=80}
-lim.onchange=function(){var v=Math.max(20,Math.min(200,+lim.value||80));lim.value=v;try{localStorage.setItem("kgk-spdlim",v)}catch(e){}};
-function dist2(a,b,c,d){var R=Math.PI/180,x=Math.sin((c-a)*R/2),y=Math.sin((d-b)*R/2);return 12742000*Math.asin(Math.sqrt(x*x+Math.cos(a*R)*Math.cos(c*R)*y*y))}
-function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume();[0,.25,.5].forEach(function(t){var o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.frequency.value=1000;g.gain.setValueAtTime(.4,a);g.gain.exponentialRampToValueAtTime(.001,a+.2);o.connect(g);g.connect(ac.destination);o.start(a);o.stop(a+.2)})}catch(e){}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}
-function paint(v){now.textContent=v==null?"--":Math.round(v);var over=v!=null&&v>+lim.value;now.style.color=over?"#c62828":"";$i("gpsMax").textContent=Math.round(mx);$i("gpsAvg").textContent=mt>0?Math.round(dist/mt*3.6):0;
-if(over&&Date.now()-lastAlert>15000){lastAlert=Date.now();beep();st.textContent="⚠️ เกินที่ตั้งไว้"}else if(!over)st.textContent=v==null?"รอสัญญาณ…":"🟢 ปกติ"}
-function pos(p){var c=p.coords;if(c.accuracy>60){st.textContent="สัญญาณอ่อน";return}var v=null;
-if(typeof c.speed==="number"&&isFinite(c.speed)&&c.speed>=0)v=c.speed*3.6;
-else if(last){var dt=(p.timestamp-last.t)/1000;if(dt>=1&&dt<20)v=dist2(last.y,last.x,c.latitude,c.longitude)/dt*3.6;else if(dt>=20)v=null}
-if(last&&v!=null){var d=(p.timestamp-last.t)/1000;if(v>=3&&d>0&&d<20){dist+=v/3.6*d;mt+=d}}
-last={y:c.latitude,x:c.longitude,t:p.timestamp};if(v!=null){if(v<3)v=0;if(v>mx&&v<300)mx=v}paint(v)}
-function stop(){if(wid!=null)navigator.geolocation.clearWatch(wid);wid=null;if(wl){try{wl.release()}catch(e){}wl=null}go.textContent="▶ เปิด";go.classList.add("on");now.textContent="--";now.style.color="";st.textContent=""}
-go.onclick=function(){if(wid!=null){stop();return}if(!navigator.geolocation){st.textContent="เครื่องนี้ไม่รองรับ GPS";return}
-try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}last=null;st.textContent="รอสัญญาณ…";go.textContent="■ ปิด";go.classList.remove("on");
-wid=navigator.geolocation.watchPosition(pos,function(e){stop();st.textContent="หาตำแหน่งไม่ได้ กรุณาเปิด GPS และอนุญาตตำแหน่ง (รหัส "+(e&&e.code)+")"},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
-try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(x){wl=x}).catch(function(){})}catch(e){}};
-$i("gpsRs").onclick=function(){mx=0;dist=0;mt=0;paint(null)};
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&wid!=null&&!wl&&navigator.wakeLock)navigator.wakeLock.request("screen").then(function(x){wl=x}).catch(function(){})});
-window.__spd={pos:pos};
+var go=$i("camGo"),wrap=$i("camWrap"),v=$i("camV"),cv=$i("camC"),st=$i("camSt"),nn=$i("camN"),model=null,stream=null,tm=null,on=false,tracks=[],busy=false;
+var NAME={person:"คน",bicycle:"จักรยาน",car:"รถยนต์",motorcycle:"มอเตอร์ไซค์",bus:"รถบัส",truck:"รถบรรทุก"};
+function lib(src){return new Promise(function(ok,no){var x=document.createElement("script");x.src=src;x.onload=ok;x.onerror=function(){no(new Error(src))};document.head.appendChild(x)})}
+function load(){if(model)return Promise.resolve(model);st.textContent="กำลังโหลดโมเดล (ครั้งแรกอาจใช้เวลาสักครู่)…";
+var p=window.cocoSsd?Promise.resolve():lib("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js").then(function(){return lib("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")});
+return p.then(function(){return cocoSsd.load({base:"lite_mobilenet_v2"})}).then(function(m){model=m;return m})}
+function stop(){on=false;clearTimeout(tm);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null;wrap.hidden=true;go.textContent="📷 เปิดกล้อง";go.classList.add("on");nn.textContent="";tracks=[]}
+function step(){if(!on)return;if(busy||v.readyState<2){tm=setTimeout(step,120);return}busy=true;
+model.detect(v,12,0.5).then(function(pr){busy=false;if(!on)return;draw(pr)}).catch(function(){busy=false}).then(function(){if(on)tm=setTimeout(step,120)})}
+function draw(pr){var W=v.videoWidth,H=v.videoHeight;if(!W)return;if(cv.width!==W){cv.width=W;cv.height=H}var g=cv.getContext("2d"),now=Date.now();g.clearRect(0,0,W,H);
+var list=pr.filter(function(p){return NAME[p.class]}).map(function(p){return{c:p.class,x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],s:p.score}});
+list.forEach(function(o){var cx=o.x+o.w/2,cy=o.y+o.h/2,best=null,bd=W*.15;tracks.forEach(function(t){if(t.used||t.c!==o.c)return;var d=Math.hypot(t.cx-cx,t.cy-cy);if(d<bd){bd=d;best=t}});
+if(!best){best={c:o.c,ref:{x:cx,y:cy,t:now},mv:0};tracks.push(best)}best.used=true;best.seen=now;best.cx=cx;best.cy=cy;
+if(now-best.ref.t>=500){if(Math.hypot(cx-best.ref.x,cy-best.ref.y)>W*.012)best.mv=now;best.ref={x:cx,y:cy,t:now}}o.mv=now-best.mv<1200&&best.mv>0});
+tracks=tracks.filter(function(t){var k=now-t.seen<1000;t.used=false;return k});
+var pc=0,pm=0,vc=0,vm=0;g.lineJoin="round";g.font="bold "+Math.max(14,W/32)+"px sans-serif";g.textBaseline="top";
+list.forEach(function(o){var ps=o.c==="person";if(ps){pc++;if(o.mv)pm++}else{vc++;if(o.mv)vm++}var col=ps?"#2e7d32":"#ef6c00";g.lineWidth=o.mv?5:2;g.strokeStyle=col;g.strokeRect(o.x,o.y,o.w,o.h);
+var t=NAME[o.c]+(o.mv?" ▶ เคลื่อนที่":" ■ หยุด"),tw=g.measureText(t).width+8,th=Math.max(14,W/32)+6;g.fillStyle=col;g.fillRect(o.x,Math.max(0,o.y-th),tw,th);g.fillStyle="#fff";g.fillText(t,o.x+4,Math.max(0,o.y-th)+3)});
+nn.textContent="คน "+pc+" (เดิน "+pm+") · ยานพาหนะ "+vc+" (วิ่ง "+vm+")";st.textContent=list.length?"":"ไม่พบคนหรือรถในภาพ"}
+go.onclick=function(){if(on){stop();return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="เบราว์เซอร์นี้เปิดกล้องไม่ได้ (ต้องเปิดผ่าน https)";return}
+go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:640}},audio:false})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
+document.addEventListener("visibilitychange",function(){if(document.hidden&&on)stop()});
 })();</script>
 </body>
 </html>
