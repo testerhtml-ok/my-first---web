@@ -1,8 +1,10 @@
-const V="kgk-run-v1.0-r52",TILES="kgk-tiles-v1",PAGE="kgk-page";
+const V="kgk-run-v1.0-r53",TILES="kgk-tiles-v1",PAGE="kgk-page";
 const CORE=["./","index.html","manifest.webmanifest","icon-kgk-192.png","icon-kgk-512.png","icon-kgk-maskable-512.png",
 "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n!==TILES&&n!==PAGE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+/* เดิมเคยกันไม่ให้ลบแคชหน้าเว็บ (PAGE) ตอนอัปเดตเวอร์ชัน ทำให้ขึ้นเวอร์ชันใหม่แล้วแต่ยังเห็นไฟล์เก่าค้างอยู่
+   ตอนนี้ล้าง PAGE ทิ้งทุกครั้งที่มีเวอร์ชันใหม่มา activate ด้วย เพื่อบังคับให้ดึงไฟล์ล่าสุดจากเน็ตรอบถัดไป */
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n!==TILES).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 const STATIC=/^(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
 async function trim(name,max){const c=await caches.open(name),k=await c.keys();if(k.length>max)await c.delete(k[0])}
 self.addEventListener("fetch",e=>{
