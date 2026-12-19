@@ -726,7 +726,47 @@ function gpsAsk(c){if($("gpsDlg"))return;var d=document.createElement("dialog");
 function mvSetDst(la,ln,nm){mv.dst=[la,ln];if(mv.dstM)mv.dstM.setLatLng(mv.dst);else mv.dstM=L.circleMarker(mv.dst,{radius:9,color:"#fff",weight:3,fillColor:"#1b1b1b",fillOpacity:1}).addTo(mv.map);mv.dstM.unbindTooltip().bindTooltip(nm.length>40?nm.slice(0,40)+"…":nm,{permanent:true,direction:"left",className:"mvTag",offset:[-10,0]});mvRoute(true)}
 function mvRoute(fit){if(!mv.dst)return;if(!mv.me){$("mvInfo").textContent="กำลังหาตำแหน่งคุณ…";mvLocate();return}mv.lastR=Date.now();fetch("https://router.project-osrm.org/route/v1/driving/"+mv.me[1]+","+mv.me[0]+";"+mv.dst[1]+","+mv.dst[0]+"?overview=full&geometries=geojson").then(function(r){return r.json()}).then(function(j){var r=j.routes&&j.routes[0];if(!r)throw 0;var ll=r.geometry.coordinates.map(function(c){return[c[1],c[0]]});if(mv.rt)mv.rt.setLatLngs(ll);else mv.rt=L.polyline(ll,{color:"#1b5e3f",weight:7,opacity:.9}).addTo(mv.map);mv.rt.bringToBack();if(fit)mv.map.fitBounds(mv.rt.getBounds(),{padding:[30,30]});var min=Math.round(r.duration/60*1.3);$("mvInfo").innerHTML='ระยะทาง <b>'+(r.distance/1000).toFixed(1)+'</b> กม. · ประมาณ <b>'+(min>=60?Math.floor(min/60)+" ชม. "+min%60:min)+'</b> นาที <a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+mv.dst[0]+","+mv.dst[1]+'&travelmode=driving">นำทาง Google Maps</a>'},function(){$("mvInfo").textContent="คำนวณเส้นทางไม่ได้ ลองใหม่อีกครั้ง"})}
 $("mvGo").onclick=function(){var q=$("mvQ").value.trim();if(!q)return;$("mvInfo").textContent="กำลังค้นหา…";mvLoad().then(function(){return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=th&accept-language=th&q="+encodeURIComponent(q))}).then(function(r){return r.json()}).then(function(a){if(!a||!a[0]){$("mvInfo").textContent="ไม่พบสถานที่นี้ ลองพิมพ์ให้ละเอียดขึ้น";return}mvSetDst(+a[0].lat,+a[0].lon,q)},function(){$("mvInfo").textContent="ค้นหาไม่สำเร็จ"})};
-$("mvQ").onkeydown=function(e){if(e.key==="Enter")$("mvGo").onclick()};$("mvMe").onclick=function(){mvLocate(true)};($("mvWaze")||{}).onclick=function(){var go=function(la,ln){window.open("https://waze.com/ul?ll="+la+"%2C"+ln+"&zoom=15&navigate=no","_blank","noopener")};if(mv.me){go(mv.me[0],mv.me[1]);return}if(!navigator.geolocation){window.open("https://www.waze.com/live-map/","_blank","noopener");return}toast("กำลังหาตำแหน่ง…");navigator.geolocation.getCurrentPosition(function(p){mv.me=[p.coords.latitude,p.coords.longitude];go(mv.me[0],mv.me[1])},function(){window.open("https://www.waze.com/live-map/","_blank","noopener")},{timeout:10000,maximumAge:60000})};
+$("mvQ").onkeydown=function(e){if(e.key==="Enter")$("mvGo").onclick()};
+/* พิมพ์แล้วเด้งรายชื่อสถานที่ให้เลือก (Photon / OpenStreetMap) */
+(function(){
+var q=$("mvQ"),row=q.parentNode,box=document.createElement("div"),tm=null,seq=0,ctl=null,last="";
+row.style.position="relative";
+box.id="mvSug";box.hidden=true;
+box.style.cssText="position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:1200;background:var(--card,#fff);color:var(--ink,#14232b);border:1px solid var(--line,#0003);border-radius:12px;box-shadow:0 6px 20px #0003;max-height:46vh;overflow:auto";
+row.appendChild(box);
+function hide(){box.hidden=true}
+function pick(it){q.value=it.title;last=it.title;hide();q.blur();$("mvInfo").textContent="กำลังหาเส้นทาง…";mvLoad().then(function(){mvSetDst(it.lat,it.lon,it.title)})}
+function render(list){
+ box.innerHTML="";
+ if(!list.length){hide();return}
+ list.forEach(function(it,i){
+  var d=document.createElement("div");d.style.cssText="padding:10px 12px;cursor:pointer"+(i?";border-top:1px solid var(--line,#0002)":"");
+  var t=document.createElement("div");t.style.cssText="font-weight:700;font-size:15px";t.textContent="📍 "+it.title;d.appendChild(t);
+  if(it.sub){var m=document.createElement("div");m.style.cssText="font-size:12.5px;opacity:.7;margin-top:2px";m.textContent=it.sub;d.appendChild(m)}
+  d.onclick=function(){pick(it)};box.appendChild(d)});
+ box.hidden=false}
+function lookup(text){
+ var my=++seq;if(ctl){try{ctl.abort()}catch(e){}}ctl=window.AbortController?new AbortController():null;
+ var u="https://photon.komoot.io/api/?limit=8&bbox=97.3,5.5,105.7,20.5&q="+encodeURIComponent(text);
+ if(typeof mv!=="undefined"&&mv&&mv.me)u+="&lat="+mv.me[0]+"&lon="+mv.me[1];
+ fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){
+  if(my!==seq||q.value.trim()!==text)return;
+  var seen={},out=[];
+  (j.features||[]).forEach(function(f){
+   var p=f.properties||{},c=(f.geometry||{}).coordinates;if(!c||(p.countrycode&&p.countrycode!=="TH"))return;
+   var road=p.street?((p.housenumber?p.housenumber+" ":"")+p.street):"",title=p.name||road;if(!title)return;
+   var sub=[],add=function(x){if(x&&x!==title&&sub.indexOf(x)<0)sub.push(x)};
+   if(p.name)add(road);add(p.district);add(p.city||p.county);add(p.state);
+   var key=title+"|"+sub.join(",");if(seen[key])return;seen[key]=1;
+   out.push({title:title,sub:sub.join(" · "),lat:c[1],lon:c[0]})});
+  render(out.slice(0,6))}).catch(function(){})}
+q.addEventListener("input",function(){var t=q.value.trim();clearTimeout(tm);if(t.length<2){seq++;hide();return}if(t===last)return;tm=setTimeout(function(){last=t;lookup(t)},300)});
+q.addEventListener("focus",function(){if(box.childNodes.length&&q.value.trim().length>=2)box.hidden=false});
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){clearTimeout(tm);seq++;hide()}});
+document.addEventListener("pointerdown",function(e){if(!box.contains(e.target)&&e.target!==q)hide()});
+$("mvGo").addEventListener("click",hide);
+})();
+$("mvMe").onclick=function(){mvLocate(true)};($("mvWaze")||{}).onclick=function(){var go=function(la,ln){window.open("https://waze.com/ul?ll="+la+"%2C"+ln+"&zoom=15&navigate=no","_blank","noopener")};if(mv.me){go(mv.me[0],mv.me[1]);return}if(!navigator.geolocation){window.open("https://www.waze.com/live-map/","_blank","noopener");return}toast("กำลังหาตำแหน่ง…");navigator.geolocation.getCurrentPosition(function(p){mv.me=[p.coords.latitude,p.coords.longitude];go(mv.me[0],mv.me[1])},function(){window.open("https://www.waze.com/live-map/","_blank","noopener")},{timeout:10000,maximumAge:60000})};
 var WXC={0:["☀️","ท้องฟ้าแจ่มใส"],1:["🌤️","มีเมฆเล็กน้อย"],2:["⛅","มีเมฆบางส่วน"],3:["☁️","เมฆมาก"],45:["🌫️","หมอก"],48:["🌫️","หมอก"],51:["🌦️","ฝนปรอยๆ"],53:["🌦️","ฝนปรอยๆ"],55:["🌦️","ฝนปรอย"],61:["🌧️","ฝนเล็กน้อย"],63:["🌧️","ฝนปานกลาง"],65:["🌧️","ฝนหนัก"],80:["🌦️","ฝนตกเป็นช่วงๆ"],81:["🌧️","ฝนตกเป็นช่วงๆ"],82:["⛈️","ฝนตกหนักเป็นช่วงๆ"],95:["⛈️","พายุฝนฟ้าคะนอง"],96:["⛈️","พายุฝนฟ้าคะนอง"],99:["⛈️","พายุฝนฟ้าคะนอง"]},wxLoc=null;
 function wxGet(){var go=function(la,ln,src){fetch("https://api.open-meteo.com/v1/forecast?latitude="+la.toFixed(3)+"&longitude="+ln.toFixed(3)+"&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&hourly=precipitation_probability&forecast_hours=3&timezone=Asia%2FBangkok").then(function(r){return r.json()}).then(function(j){var c=j.current,w=WXC[c.weather_code]||["🌡️","—"],ic=(c.is_day===0&&c.weather_code<=1)?"🌙":w[0],pp=j.hourly&&j.hourly.precipitation_probability?Math.max.apply(null,j.hourly.precipitation_probability.filter(function(x){return x!=null}).concat([0])):null,t=new Date();$("wxTop").innerHTML='<div class="wxT">'+ic+" "+Math.round(c.temperature_2m)+"°</div><div>"+w[1]+"</div><div>"+(pp!=null?"☔ ฝน "+pp+"% · ":"")+"💧"+c.relative_humidity_2m+"%</div>"+(pp>=60?'<div class="wxU">พกร่มด้วย</div>':"")+'<div class="wxs">รู้สึก '+Math.round(c.apparent_temperature)+"° · "+src+" "+("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2)+"</div>"},function(){$("wxTop").innerHTML='<span class="wxs">โหลดสภาพอากาศไม่ได้</span>'})};
 if(mv&&mv.me){go(mv.me[0],mv.me[1],"ตำแหน่งคุณ");return}if(wxLoc){go(wxLoc[0],wxLoc[1],"ตำแหน่งคุณ");return}if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){wxLoc=[p.coords.latitude,p.coords.longitude];go(wxLoc[0],wxLoc[1],"ตำแหน่งคุณ")},function(){go(13.7276,100.5148,"บางรัก")},{timeout:8000,maximumAge:600000});else go(13.7276,100.5148,"บางรัก")}
