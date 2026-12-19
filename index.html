@@ -732,7 +732,7 @@ $("mvQ").onkeydown=function(e){if(e.key==="Enter")$("mvGo").onclick()};
 var q=$("mvQ"),row=q.parentNode,box=document.createElement("div"),tm=null,seq=0,ctl=null,last="";
 row.style.position="relative";
 box.id="mvSug";box.hidden=true;
-box.style.cssText="position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:1200;background:var(--card,#fff);color:var(--ink,#14232b);border:1px solid var(--line,#0003);border-radius:12px;box-shadow:0 6px 20px #0003;max-height:46vh;overflow:auto";
+box.style.cssText="position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:1200;background:var(--card,#fff);color:var(--ink,#14232b);border:1px solid var(--line,#0003);border-radius:12px;box-shadow:0 6px 20px #0003;max-height:58vh;overflow:auto;-webkit-overflow-scrolling:touch";
 row.appendChild(box);
 function hide(){box.hidden=true}
 function pick(it){q.value=it.title;last=it.title;hide();q.blur();$("mvInfo").textContent="กำลังหาเส้นทาง…";mvLoad().then(function(){mvSetDst(it.lat,it.lon,it.title)})}
@@ -747,7 +747,7 @@ function render(list){
  box.hidden=false}
 function lookup(text){
  var my=++seq;if(ctl){try{ctl.abort()}catch(e){}}ctl=window.AbortController?new AbortController():null;
- var u="https://photon.komoot.io/api/?limit=8&bbox=97.3,5.5,105.7,20.5&q="+encodeURIComponent(text);
+ var u="https://photon.komoot.io/api/?limit=25&bbox=97.3,5.5,105.7,20.5&q="+encodeURIComponent(text);
  if(typeof mv!=="undefined"&&mv&&mv.me)u+="&lat="+mv.me[0]+"&lon="+mv.me[1];
  fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){
   if(my!==seq||q.value.trim()!==text)return;
@@ -759,9 +759,9 @@ function lookup(text){
    if(p.name)add(road);add(p.district);add(p.city||p.county);add(p.state);
    var key=title+"|"+sub.join(",");if(seen[key])return;seen[key]=1;
    out.push({title:title,sub:sub.join(" · "),lat:c[1],lon:c[0]})});
-  render(out.slice(0,6))}).catch(function(){})}
-q.addEventListener("input",function(){var t=q.value.trim();clearTimeout(tm);if(t.length<2){seq++;hide();return}if(t===last)return;tm=setTimeout(function(){last=t;lookup(t)},300)});
-q.addEventListener("focus",function(){if(box.childNodes.length&&q.value.trim().length>=2)box.hidden=false});
+  render(out.slice(0,15))}).catch(function(){})}
+q.addEventListener("input",function(){var t=q.value.trim();clearTimeout(tm);if(t.length<1){seq++;hide();return}if(t===last)return;last=t;lookup(t)});
+q.addEventListener("focus",function(){if(box.childNodes.length&&q.value.trim().length>=1)box.hidden=false});
 q.addEventListener("keydown",function(e){if(e.key==="Enter"){clearTimeout(tm);seq++;hide()}});
 document.addEventListener("pointerdown",function(e){if(!box.contains(e.target)&&e.target!==q)hide()});
 $("mvGo").addEventListener("click",hide);
