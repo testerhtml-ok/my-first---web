@@ -1728,7 +1728,7 @@ function lib(src){return new Promise(function(ok,no){var x=document.createElemen
 var sr=$i("camRes"),sm=$i("camMd");try{var a1=localStorage.getItem("kgk-camres"),a2=localStorage.getItem("kgk-cammd");if(a1==="720"||a1==="1080")sr.value=a1;if(a2==="lite_mobilenet_v2"||a2==="mobilenet_v2")sm.value=a2}catch(e){}
 sr.onchange=function(){try{localStorage.setItem("kgk-camres",sr.value)}catch(e){}};sm.onchange=function(){try{localStorage.setItem("kgk-cammd",sm.value)}catch(e){}};
 function lensId(){try{return localStorage.getItem("kgk-lens")||null}catch(e){return null}}
-function vc(id){var c={width:{ideal:sr.value==="1080"?1920:1280},height:{ideal:sr.value==="1080"?1080:720},frameRate:{ideal:60}};if(id)c.deviceId={exact:id};else c.facingMode={ideal:"environment"};return c}
+function vc(id){var c={width:{ideal:sr.value==="1080"?1920:1280},height:{ideal:sr.value==="1080"?1080:720},frameRate:{ideal:60},zoom:true};if(id)c.deviceId={exact:id};else c.facingMode={ideal:"environment"};return c}
 function load(){var mk=sm.value;if(models[mk]){model=models[mk];return Promise.resolve(model)}st.textContent="กำลังโหลดโมเดล (ครั้งแรกอาจใช้เวลาสักครู่)…";
 var p=window.cocoSsd?Promise.resolve():lib("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js").then(function(){return lib("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")});
 return p.then(function(){return cocoSsd.load({base:mk})}).then(function(m){models[mk]=m;model=m;return m})}
@@ -1941,11 +1941,16 @@ lb.onclick=function(){var t=trk();if(!t||!navigator.mediaDevices.enumerateDevice
   var cur="";try{cur=t.getSettings().deviceId}catch(e){}
   var i=0;cams.forEach(function(d,k){if(d.deviceId===cur)i=k});var n=(i+1)%cams.length;
   say("กำลังเปลี่ยนเป็นเลนส์ "+(n+1)+"/"+cams.length+"…");
-  return window.camOpenLens(cams[n].deviceId).then(function(){say("เลนส์ "+(n+1)+"/"+cams.length+" · กดซ้ำเพื่อสลับเลนส์ถัดไป (แอปจำเลนส์ที่เลือกไว้)");mark()}).catch(function(e){say(e&&e.message==="fallback"?"เปิดเลนส์นั้นไม่ได้ กลับเลนส์เดิมแล้ว":"เปลี่ยนเลนส์ไม่สำเร็จ")})
+  return window.camOpenLens(cams[n].deviceId).then(function(){say("เลนส์ "+(n+1)+"/"+cams.length+" · กดซ้ำเพื่อสลับเลนส์ถัดไป (แอปจำเลนส์ที่เลือกไว้)");mark();setTimeout(info,500)}).catch(function(e){say(e&&e.message==="fallback"?"เปิดเลนส์นั้นไม่ได้ กลับเลนส์เดิมแล้ว":"เปลี่ยนเลนส์ไม่สำเร็จ")})
  }).catch(function(){say("เปลี่ยนเลนส์ไม่สำเร็จ")})};
 zb.appendChild(lb);
+var zi=document.createElement("div");zi.className="mh";zi.style.marginTop="4px";zb.appendChild(zi);
+function info(){var t=trk(),c={},z="";try{c=t.getCapabilities()||{}}catch(e){}
+ z=c.zoom?("ซูมที่สั่งได้: x"+c.zoom.min.toFixed(1)+" – x"+c.zoom.max.toFixed(1)):"ซูมที่สั่งได้: ไม่เปิดให้เว็บใช้";
+ if(!navigator.mediaDevices.enumerateDevices){zi.textContent=z;return}
+ navigator.mediaDevices.enumerateDevices().then(function(ds){var n=ds.filter(function(d){return d.kind==="videoinput"&&!/front|user|selfie|หน้า/i.test(d.label)}).length;zi.textContent=z+" · กล้องหลังที่เว็บเห็น: "+n+" ตัว"+((c.zoom&&c.zoom.min>0.65&&n<2)?" → เครื่องนี้เว็บเข้าถึงเลนส์ x0.6 ไม่ได้":"")}).catch(function(){zi.textContent=z})}
 var last=false;
-setInterval(function(){var live=!wrap.hidden&&!!v.srcObject;zb.hidden=!live;if(live&&!last)setTimeout(mark,600);last=live},300);
+setInterval(function(){var live=!wrap.hidden&&!!v.srcObject;zb.hidden=!live;if(live&&!last)setTimeout(function(){mark();info()},800);last=live},300);
 })();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 <style id="toonCss">/* ธีมการ์ตูน */
