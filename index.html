@@ -308,6 +308,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div id="polOut" style="font-size:.85rem"></div></section></div>
 <div id="pg7" style="display:none">
 <section class="hist" id="camBox"><div class="hh"><h2>กล้องจับคนและรถ</h2><button class="lnk on" type="button" id="camGo">📷 เปิดกล้อง</button></div>
+<div class="mb2" style="margin:8px 0 0"><button class="lnk" type="button" id="camFileBtn">📂 วิเคราะห์ไฟล์วิดีโอ (เช่น อัดจากแอปกล้อง x0.6)</button><input type="file" id="camFile" accept="video/*" hidden></div>
 <div class="mb2" style="margin:8px 0 6px"><select id="camRes" aria-label="ความละเอียด" style="font:inherit;padding:8px 6px;border-radius:12px;border:1px solid #0003;background:inherit;color:inherit"><option value="720">ภาพ 720p</option><option value="1080">ภาพ 1080p (ชัดสุด)</option></select> <select id="camMd" aria-label="ตัวตรวจจับ" style="font:inherit;padding:8px 6px;border-radius:12px;border:1px solid #0003;background:inherit;color:inherit"><option value="lite_mobilenet_v2">ตรวจจับ: เร็ว</option><option value="mobilenet_v2">ตรวจจับ: แม่น</option></select><div class="mh" style="margin-top:4px">มีผลตอนเปิดกล้องครั้งถัดไป · โหมดชัด/แม่นกินแบตและทำให้เครื่องร้อนกว่า</div></div>
 <div id="camWrap" hidden style="position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden"><video id="camV" playsinline muted autoplay style="width:100%;display:block"></video><canvas id="camC" style="position:absolute;left:0;top:0;width:100%;height:100%"></canvas></div>
 <div id="camRecBar" class="mb2" hidden style="margin-top:8px"><button class="lnk" type="button" id="camRec">⏺ อัดวิดีโอ</button> <select id="camQ" aria-label="เฟรมเรต" style="font:inherit;padding:8px 6px;border-radius:12px;border:1px solid #0003;background:inherit;color:inherit"><option value="60">60 fps</option><option value="30">30 fps (เสถียร)</option></select> <span id="camRecT" class="mh" style="margin-left:6px"></span></div><div id="camOut" hidden style="margin-top:8px"></div>
@@ -1718,7 +1719,7 @@ setTimeout(function(){if(runs.length)return snapNow();list().then(function(a){va
 </script>
 <script>/* กล้องจับคนและรถ (coco-ssd ในเครื่อง) + ประมาณความเร็ว กม./ชม. */(function(){
 function $i(i){return document.getElementById(i)}
-var go=$i("camGo"),wrap=$i("camWrap"),v=$i("camV"),cv=$i("camC"),st=$i("camSt"),nn=$i("camN"),model=null,models={},stream=null,tm=null,on=false,tracks=[],busy=false,camFps=0,dN=0,dT=0,dFps=0;
+var go=$i("camGo"),wrap=$i("camWrap"),v=$i("camV"),cv=$i("camC"),st=$i("camSt"),nn=$i("camN"),model=null,models={},fileMode=false,fileUrl=null,stream=null,tm=null,on=false,tracks=[],busy=false,camFps=0,dN=0,dT=0,dFps=0;
 var fp=document.createElement("div");fp.className="mh";nn.parentNode.insertBefore(fp,nn.nextSibling);
 var NAME={person:"คน",bicycle:"จักรยาน",car:"รถยนต์",motorcycle:"มอเตอร์ไซค์",bus:"รถบัส",truck:"รถบรรทุก"};
 /* ขนาดจริงเฉลี่ย (เมตร): h=ความสูงคน, l=ความยาวด้านข้าง, w=ความกว้างหน้า/หลัง, a=อัตราส่วน กว้าง/สูง ที่ถือว่าเห็นด้านข้าง */
@@ -1732,11 +1733,11 @@ function vc(id){var c={width:{ideal:sr.value==="1080"?1920:1280},height:{ideal:s
 function load(){var mk=sm.value;if(models[mk]){model=models[mk];return Promise.resolve(model)}st.textContent="กำลังโหลดโมเดล (ครั้งแรกอาจใช้เวลาสักครู่)…";
 var p=window.cocoSsd?Promise.resolve():lib("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js").then(function(){return lib("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")});
 return p.then(function(){return cocoSsd.load({base:mk})}).then(function(m){models[mk]=m;model=m;return m})}
-function stop(){on=false;clearTimeout(tm);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null;wrap.hidden=true;go.textContent="📷 เปิดกล้อง";go.classList.add("on");nn.textContent="";fp.textContent="";tracks=[]}
+function stop(){on=false;clearTimeout(tm);if(fileMode){fileMode=false;v.onerror=null;v.pause();if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=null}v.removeAttribute("src");v.load()}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null;wrap.hidden=true;go.textContent="📷 เปิดกล้อง";go.classList.add("on");nn.textContent="";fp.textContent="";tracks=[]}
 function step(){if(!on)return;if(busy||v.readyState<2){tm=setTimeout(step,16);return}busy=true;
 model.detect(v,12,0.5).then(function(pr){busy=false;if(!on)return;draw(pr)}).catch(function(){busy=false}).then(function(){if(on)tm=setTimeout(step,16)})}
-function draw(pr){var W=v.videoWidth,H=v.videoHeight;if(!W)return;if(cv.width!==W){cv.width=W;cv.height=H}var g=cv.getContext("2d"),now=Date.now();g.clearRect(0,0,W,H);
-dN++;if(now-dT>=1000){dFps=Math.round(dN*1000/(now-dT));dN=0;dT=now;fp.textContent="กล้อง "+(camFps?Math.round(camFps):"?")+" fps · ตรวจจับ "+dFps+" ครั้ง/วินาที"}
+function draw(pr){var W=v.videoWidth,H=v.videoHeight;if(!W)return;if(cv.width!==W){cv.width=W;cv.height=H}var g=cv.getContext("2d"),wn=Date.now(),now=fileMode?Math.round(v.currentTime*1000):wn;g.clearRect(0,0,W,H);
+dN++;if(wn-dT>=1000){dFps=Math.round(dN*1000/(wn-dT));dN=0;dT=wn;fp.textContent=(fileMode?"ไฟล์วิดีโอ":"กล้อง "+(camFps?Math.round(camFps):"?")+" fps")+" · ตรวจจับ "+dFps+" ครั้ง/วินาที"}
 var list=pr.filter(function(p){return NAME[p.class]}).map(function(p){return{c:p.class,x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],s:p.score}});
 list.forEach(function(o){var cx=o.x+o.w/2,cy=o.y+o.h/2,best=null,bd=W*.15;tracks.forEach(function(t){if(t.used||t.c!==o.c)return;var d=Math.hypot(t.cx-cx,t.cy-cy);if(d<bd){bd=d;best=t}});
 if(!best){best={c:o.c,ref:{x:cx,y:cy,t:now},mv:0,hist:[],kmh:null};tracks.push(best)}best.used=true;best.seen=now;best.cx=cx;best.cy=cy;
@@ -1756,6 +1757,14 @@ go.onclick=function(){if(on){stop();return}
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="เบราว์เซอร์นี้เปิดกล้องไม่ได้ (ต้องเปิดผ่าน https)";return}
 go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:vc(lensId()),audio:false}).catch(function(e){if(e&&e.name==="NotAllowedError")throw e;return navigator.mediaDevices.getUserMedia({video:vc(null),audio:false})})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;try{camFps=s.getVideoTracks()[0].getSettings().frameRate||0}catch(e){camFps=0}return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";dN=0;dT=Date.now();step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
 window.camStop=function(){if(on)stop()};
+var fb=$i("camFileBtn"),fi=$i("camFile");
+function openFile(f){if(!f)return;if(on)stop();go.disabled=true;st.textContent="กำลังโหลดโมเดลและไฟล์…";
+ load().then(function(){fileUrl=URL.createObjectURL(f);fileMode=true;v.srcObject=null;v.muted=true;v.playsInline=true;wrap.hidden=false;
+  return new Promise(function(ok,no){v.onloadeddata=ok;v.onerror=no;v.src=fileUrl})}).then(function(){v.onerror=null;return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดวิดีโอ";go.classList.remove("on");st.textContent="";tracks=[];dN=0;dT=Date.now();step()
+ }).catch(function(){go.disabled=false;stop();st.textContent="เปิดไฟล์นี้ไม่ได้ (ลองอัดเป็น H.264 หรือปิด High Efficiency/HEVC ในแอปกล้อง)"})}
+fb.onclick=function(){fi.value="";fi.click()};fi.onchange=function(){openFile(fi.files&&fi.files[0])};
+wrap.addEventListener("click",function(){if(!fileMode||!on)return;if(v.ended){v.currentTime=0;v.play()}else if(v.paused)v.play();else v.pause()});
+v.addEventListener("seeked",function(){tracks=[]});
 window.camOpenLens=function(id){if(!on)return Promise.reject(new Error("off"));if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;function use(ns){stream=ns;v.srcObject=ns;try{camFps=ns.getVideoTracks()[0].getSettings().frameRate||0}catch(e){camFps=0}return v.play()}
 return navigator.mediaDevices.getUserMedia({video:vc(id),audio:false}).then(function(ns){try{localStorage.setItem("kgk-lens",id)}catch(e){}return use(ns)}).catch(function(){return navigator.mediaDevices.getUserMedia({video:vc(null),audio:false}).then(use).then(function(){throw new Error("fallback")})})};
 document.addEventListener("visibilitychange",function(){if(document.hidden&&on)stop()});
@@ -1816,7 +1825,7 @@ function pickType(){
 }
 function start(){
  if(!window.MediaRecorder){tt.textContent="เครื่องนี้อัดวิดีโอไม่ได้";return}
- if(!v.srcObject||!v.videoWidth){tt.textContent="รอให้กล้องพร้อมก่อน";return}
+ if((!v.srcObject&&!v.currentSrc)||!v.videoWidth){tt.textContent="รอให้กล้องพร้อมก่อน";return}
  clearOut();
  wantFps=+sel.value||60;
  mix=document.createElement("canvas");mix.width=v.videoWidth;mix.height=v.videoHeight;
@@ -1879,7 +1888,7 @@ function show(blob,mt,ms,W,H,fr,want,crashed){
 }
 btn.onclick=function(){if(rec)stop();else start()};
 setInterval(function(){
- var live=!wrap.hidden&&!!v.srcObject;
+ var live=!wrap.hidden&&(!!v.srcObject||!!v.currentSrc);
  bar.hidden=!live;
  if(!live&&rec)stop();
 },300);
@@ -1901,7 +1910,7 @@ setTimeout(function(){
 })();</script>
 <script>/* แตะที่ภาพเพื่อโฟกัสจุดนั้น */(function(){
 var wrap=document.getElementById("camWrap"),v=document.getElementById("camV"),st=document.getElementById("camSt"),hold=null,msgT=null;
-function say(t){if(!st)return;st.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){if(st.textContent===t)st.textContent=""},2500)}
+function say(t){if(window.camMsg)window.camMsg(t)}
 function ring(px,py,ok){var r=document.createElement("div");r.style.cssText="position:absolute;left:"+px+"px;top:"+py+"px;width:74px;height:74px;margin:-37px 0 0 -37px;border:2px solid "+(ok?"#ffd600":"#fff")+";border-radius:12px;pointer-events:none;box-shadow:0 0 0 1px #0006;transition:transform .35s ease-out,opacity .5s ease .9s;transform:scale(1.7);opacity:1";wrap.appendChild(r);
  requestAnimationFrame(function(){requestAnimationFrame(function(){r.style.transform="scale(1)";r.style.opacity="0"})});setTimeout(function(){r.remove()},1700)}
 wrap.addEventListener("click",function(e){
@@ -1924,7 +1933,9 @@ function $i(i){return document.getElementById(i)}
 var wrap=$i("camWrap"),v=$i("camV"),st=$i("camSt"),rb=$i("camRecBar"),msgT=null,btns=[];
 if(!rb)return;
 var zb=document.createElement("div");zb.className="mb2";zb.hidden=true;zb.style.marginTop="8px";rb.parentNode.insertBefore(zb,rb);
-function say(t){st.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){if(st.textContent===t)st.textContent=""},4000)}
+var mo=document.createElement("div");mo.style.cssText="position:absolute;left:8px;right:8px;top:8px;z-index:5;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.78);color:#fff;font-weight:600;font-size:14px;pointer-events:none;display:none";wrap.appendChild(mo);
+function say(t){mo.textContent=t;mo.style.display="block";clearTimeout(msgT);msgT=setTimeout(function(){mo.style.display="none"},5000)}
+window.camMsg=say;
 function trk(){return v.srcObject&&v.srcObject.getVideoTracks&&v.srcObject.getVideoTracks()[0]}
 function mark(){var t=trk(),z=1;try{z=t.getSettings().zoom||1}catch(e){}btns.forEach(function(b){b.classList.toggle("on",Math.abs(b._z-z)<0.06)})}
 [0.6,1,2].forEach(function(z){var b=document.createElement("button");b.type="button";b.className="lnk";b.textContent="x"+z;b._z=z;
