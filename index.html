@@ -2007,6 +2007,25 @@ function info(){var t=trk(),c={},z="";try{c=t.getCapabilities()||{}}catch(e){}
 var last=false;
 setInterval(function(){var live=!wrap.hidden&&!!v.srcObject;zb.hidden=!live;if(live&&!last)setTimeout(function(){mark();info()},800);last=live},300);
 })();</script>
+<script>/* เตือนเมื่อข้อมูลยังไม่ได้รับการป้องกันจากการ "ล้างข้อมูลการท่องเว็บ" */(function(){
+if(!navigator.storage||!navigator.storage.persisted)return;
+var KEY="kgk-persist-snooze";
+function snoozed(){try{var t=+localStorage.getItem(KEY)||0;return Date.now()-t<7*864e5}catch(e){return false}}
+function show(){
+ if(document.getElementById("persistBan")||snoozed())return;
+ var b=document.createElement("div");b.id="persistBan";
+ b.style.cssText="position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:10002;background:#fff8e1;color:#4e3b00;border:2px solid #f5a623;border-radius:14px;padding:12px;box-shadow:0 4px 16px #0004;font-size:14px;line-height:1.45";
+ b.innerHTML='<b>🔒 ข้อมูลในแอปยังไม่ได้รับการป้องกัน</b><div style="margin:6px 0 8px">ถ้ากด “ล้างข้อมูลการท่องเว็บ” งานในแอปจะหายหมด<br>วิธีช่วยป้องกัน:<br>1. ติดตั้งแอปลงหน้าจอหลัก (Chrome ⋮ → ติดตั้งแอป / เพิ่มลงหน้าจอหลัก) แล้วเปิดจากไอคอนนั้นทุกครั้ง<br>2. ตอนล้างข้อมูล ให้เอาติ๊ก “คุกกี้และข้อมูลไซต์” ออก<br>3. สำรองไฟล์ไว้เสมอ เป็นวิธีเดียวที่กู้คืนได้แน่นอน</div>';
+ var row=document.createElement("div");row.className="mb2";
+ function mk(t,cls,f){var x=document.createElement("button");x.type="button";x.className=cls;x.textContent=t;x.onclick=f;row.appendChild(x);row.appendChild(document.createTextNode(" "))}
+ mk("💾 สำรองไฟล์ตอนนี้","lnk on",function(){var e=document.getElementById("bkExp");if(e)e.click();else if(window.toast)toast("เปิดเมนูตั้งค่า แล้วกด สำรองข้อมูลเป็นรูป")});
+ mk("ลองป้องกันอีกครั้ง","lnk",function(){navigator.storage.persist().then(function(g){if(g){b.remove();if(window.toast)toast("🔒 ป้องกันข้อมูลแล้ว")}else if(window.toast)toast("เบราว์เซอร์ยังไม่ยอม ลองติดตั้งแอปก่อน")}).catch(function(){})});
+ mk("ปิด (เตือนอีก 7 วัน)","lnk",function(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}b.remove()});
+ b.appendChild(row);document.body.appendChild(b)}
+setTimeout(function(){
+ navigator.storage.persisted().then(function(p){if(p)return;return navigator.storage.persist().then(function(g){if(!g)show()})}).catch(function(){})
+},7000);
+})();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 <style id="toonCss">/* ธีมการ์ตูน */
 :root[data-theme="cartoon"]{--bg:#ffe9a8;--card:#fff;--ink:#1d1d3a;--mute:#5a5a7c;--line:#1d1d3a;--acc:#c2185b;--accink:#fff;--bad:#d62839}
