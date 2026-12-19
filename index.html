@@ -2049,14 +2049,16 @@ function payload(){var sl=null;try{sl=JSON.parse(localStorage.getItem("kgk-slip"
 function applyObj(o){var a=o.runs||[],n=0;a.forEach(function(r){if(r&&r.id&&r.d&&!runs.some(function(x){return x.id===r.id})){runs.push(r);n++}});restoreExtra(o);save();render();return n}
 var box=document.createElement("details");box.id="clBox";
 box.style.cssText="margin:12px 0;padding:10px 12px;border:1px solid var(--line,#0003);border-radius:12px";
-box.innerHTML='<summary style="font-weight:700;cursor:pointer">☁️ สำรองขึ้นคลาวด์อัตโนมัติ (กันข้อมูลหายตอนล้างเบราว์เซอร์)</summary>'+
+box.innerHTML='<summary style="font-weight:700;cursor:pointer;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">☁️ สำรองคลาวด์อัตโนมัติ</summary>'+
 '<div class="mh" style="margin:8px 0">แอปจะส่งสำเนาที่เข้ารหัสด้วยรหัสของคุณไปเก็บนอกเบราว์เซอร์ทุกครั้งที่ข้อมูลเปลี่ยน ถ้าข้อมูลหาย ใส่ลิงก์และรหัสเดิมแล้วกดปุ่มเดียวกัน ข้อมูลจะกลับมา (ไม่รวมรูปถ่ายแนบ) <b>ถ้าลืมรหัส กู้ข้อมูลไม่ได้</b></div>'+
 '<div id="clUrlRow"><input id="clUrl" class="rcIn" style="width:100%;box-sizing:border-box;margin-bottom:8px" placeholder="ลิงก์ฐานข้อมูล https://xxxx-default-rtdb.…firebasedatabase.app" autocomplete="off" autocapitalize="off"></div>'+
 '<input id="clPass" class="rcIn" type="password" style="width:100%;box-sizing:border-box" placeholder="รหัสสำรอง (อย่างน้อย 6 ตัว จำให้ได้)" autocomplete="off">'+
 '<div class="mb2" style="margin-top:8px"><button class="lnk on" type="button" id="clOn">☁️ เปิดสำรอง / กู้ข้อมูล</button> <button class="lnk" type="button" id="clOff" style="display:none">ปิด</button></div>'+
 '<div class="mh" id="clSt"></div>'+
 '<details style="margin-top:8px"><summary class="mh" style="cursor:pointer">วิธีสร้างที่เก็บฟรี (Firebase) ใช้เวลาประมาณ 5 นาที</summary><div class="mh" style="line-height:1.55;margin-top:6px">1. เข้า console.firebase.google.com ด้วยบัญชี Google แล้วกด Add project (ปิด Analytics ได้)<br>2. เมนู Build → Realtime Database → Create Database → เลือก Singapore → เริ่มแบบ test mode<br>3. แท็บ Rules ลบของเดิมแล้ววางข้อความนี้ แล้วกด Publish:<br><code style="user-select:all;display:block;padding:6px;border-radius:8px;background:#0001;word-break:break-all">{"rules":{"kgk":{"$id":{".read":true,".write":true}}}}</code>4. คัดลอกลิงก์ฐานข้อมูลที่ขึ้นต้น https:// มาวางด้านบน แล้วตั้งรหัสสำรอง</div></details>';
-var host=anchor.parentNode;host.parentNode.insertBefore(box,host.nextSibling);
+var mb=document.getElementById("moreBox");
+if(mb){box.style.gridColumn="1/-1";mb.appendChild(box)}
+else{var host=anchor.parentNode;host.parentNode.insertBefore(box,host.nextSibling)}
 function $q(i){return document.getElementById(i)}
 var elU=$q("clUrl"),elP=$q("clPass"),elS=$q("clSt"),bOn=$q("clOn"),bOff=$q("clOff");
 if(CLOUD_URL)$q("clUrlRow").style.display="none";
