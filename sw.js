@@ -1,4 +1,4 @@
-const V="kgk-run-v1.0-r55",TILES="kgk-tiles-v1",PAGE="kgk-page";
+const V="kgk-run-v1.0-r56",TILES="kgk-tiles-v1",PAGE="kgk-page";
 const CORE=["./","index.html","manifest.webmanifest","icon-kgk-192.png","icon-kgk-512.png","icon-kgk-maskable-512.png",
 "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
@@ -18,5 +18,5 @@ self.addEventListener("fetch",e=>{
  if(/tile\.openstreetmap\.org$/.test(u.hostname)){
   e.respondWith(caches.open(TILES).then(c=>c.match(r).then(m=>m||fetch(r).then(x=>{if(x.ok){c.put(r,x.clone());trim(TILES,1500)}return x}).catch(()=>m))))}
 });
-self.addEventListener("notificationclick",e=>{if(e.notification.tag!=="kgk-log")return;e.notification.close();
+self.addEventListener("notificationclick",e=>{e.notification.close();
  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>{const c=l.find(x=>x.url.startsWith(self.registration.scope));return c?c.focus():self.clients.openWindow("./")}))});

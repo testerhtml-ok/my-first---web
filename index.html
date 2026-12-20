@@ -143,7 +143,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <main>
 <div class="clk"><span class="clkBrand">Messenger</span><b id="clkT">--:--:--</b><span id="clkD"></span></div>
 <div class="head">
-<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 3.3 · อัปเดต 17 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button><button class="lnk lvTop" type="button" id="addScan">📷 สแกน</button><button class="lnk lvTop" type="button" id="addText">📝 สแกนข้อความ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
+<div class="ttl"><div class="row1"><h1>สมุดวิ่งงานแมสเซนเจอร์</h1><button class="lnk" type="button" id="moreBtn" aria-label="ตั้งค่าและเมนูเพิ่มเติม" aria-expanded="false">⚙️</button></div><div class="ver" id="appVer">เวอร์ชัน 3.4 · อัปเดต 21 ธ.ค. 2569</div><div id="moreBox" hidden><div class="fsTop" id="fsBtns" aria-label="ขนาดตัวหนังสือ"><span>ตัวหนังสือ</span><button class="lnk" type="button" data-z="0.8">เล็กมาก</button><button class="lnk" type="button" data-z="0.9">เล็ก</button><button class="lnk" type="button" data-z="1">ปกติ</button><button class="lnk" type="button" data-z="1.15">ใหญ่</button><button class="lnk" type="button" data-z="1.3">ใหญ่มาก</button></div><button class="lnk lvTop" type="button" id="tab6">🗓️ วันลาทั้งหมด <span id="lvBadge"></span></button><button class="lnk lvTop" type="button" id="docBtn">📄 เอกสารรถ</button><button class="lnk lvTop" type="button" id="dndBtn"></button><button class="lnk lvTop" type="button" id="thBtn">🌓 สี: ตามระบบ</button><button class="lnk lvTop" type="button" id="addScan">📷 สแกน</button><button class="lnk lvTop" type="button" id="addText">📝 สแกนข้อความ</button></div><div id="whoOn" class="whoOn" hidden></div></div>
 <div class="wxTop" id="wxTop"><span class="wxs">กำลังโหลดสภาพอากาศ…</span></div>
 </div>
 
@@ -218,6 +218,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <section class="hist"><div class="hh"><h2>ประวัติการลบ</h2><button class="lnk" id="clearTrash">ล้างประวัติ</button></div><div id="trashList"></div></section>
 <section class="hist"><div class="hh"><h2>ประวัติย้อนหลัง</h2><button class="lnk" type="button" id="histTog">ซ่อน</button></div><div id="histBody"><input type="search" id="q" placeholder="ค้นหา สถานที่ เซลล์ ทะเบียน หมายเหตุ" aria-label="ค้นหาประวัติ"><div id="pastList"></div></div></section>
 <section class="hist"><div class="hh"><h2>สรุปรายเดือน</h2><button class="lnk" type="button" id="monTog">ซ่อน</button></div><div id="monBody"><input type="month" id="mon" aria-label="เลือกเดือน"><div id="monBox"></div><div class="mb2"><button class="lnk" type="button" id="expCsv">ส่งออก CSV (Excel)</button></div></div></section>
+<details class="hist" id="stBox"><summary class="stSum">📊 สถิติและกราฟ</summary><div id="stBody"></div></details>
 <section class="hist"><div class="hh"><h2>สำรองข้อมูล</h2></div><div class="mb2"><button class="lnk" type="button" id="bkExp">สำรองข้อมูลเป็นรูป</button><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bkPh" checked style="width:auto"> รวมรูปถ่าย</label><button class="lnk" type="button" id="bkImp">นำเข้าไฟล์สำรอง</button><input type="file" id="bkFile" accept=".png,image/png,.json,application/json" hidden></div><div class="mh">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ ควรสำรองเป็นระยะ · เก็บรูปต้นฉบับไว้ อย่าส่งผ่านแชทที่บีบอัดรูป · ปุ่ม “📝 ละเอียด” เหนือสมุดงานจะสร้างไฟล์ข้อความอ่านได้ทันที แจกแจงทุกงานเป็นข้อๆ (ไปไหน กี่กม.) แต่ใช้กู้คืนข้อมูลกลับเข้าแอปไม่ได้ ให้ใช้ไฟล์รูปสำหรับกู้คืน</div></section><section class="hist"><div class="hh"><h2>จัดการรูปถ่าย</h2></div><div class="mb2"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="phAuto" style="width:auto"> ลบรูปที่เก่ากว่า</label><select id="phDays"><option value="30">30 วัน</option><option value="60">60 วัน</option><option value="90">90 วัน</option></select><button class="lnk" type="button" id="phNow">ลบรูปเก่าตอนนี้</button></div><div class="mh">ลบเฉพาะรูปถ่ายประกอบงาน ข้อมูลงาน สถานที่ ไมล์ และค่าน้ำมันยังอยู่ครบ ตั้งให้ลบเองได้วันละครั้งตอนเปิดแอป</div></section>
 
 <section class="hist" hidden style="display:none"><div class="hh"><h2>การซิงก์ข้ามเครื่อง</h2></div><div class="mb2"><button class="lnk" type="button" id="shareLink">แชร์ลิงก์</button><button class="lnk" type="button" id="copyLink">คัดลอกลิงก์</button></div><div id="syncSt" class="mh"></div><div class="mh">ปุ่มด้านบนส่งแค่ลิงก์ ยังไม่ให้สิทธิ์ ต้องไปที่ปุ่มแชร์ของหน้านี้ใน Claude แล้วเชิญอีเมลบัญชีนั้นเป็นผู้แก้ไขด้วย จึงจะซิงก์ข้อมูลได้ ทุกคนที่ได้สิทธิ์จะเห็นและแก้ข้อมูลชุดเดียวกัน</div></section>
@@ -992,7 +993,7 @@ var rain=null,bat=null,hidAt=0,remT=null,batToast=false;
 function docAl(o){var t=new Date();t.setHours(0,0,0,0);DOCS.forEach(function(d){if(!dv[d[0]])return;var n=Math.round((new Date(dv[d[0]]+"T00:00:00")-t)/864e5);if(n>30)return;
 o.push([n<=7?"b":"w",d[1]+(n<0?" หมดอายุแล้ว "+(-n)+" วัน":n===0?" หมดอายุวันนี้":" จะหมดอายุในอีก "+n+" วัน"),n<=7?"ต่ออายุด่วน":"เริ่มเตรียมเอกสารได้เลย"])})}
 function render(){var o=[],a=window.ar,run=a&&a.on;
-if(rain!=null&&rain>=60)o.push(["w","☔ ฝนมีโอกาส "+rain+"% ในอีก 3 ชม. เตรียมเสื้อกันฝน","เก็บของที่กลัวเปียกใส่ถุงกันน้ำก่อนออก"]);
+if(rain!=null&&rain>=60&&!window.__rainPlus)o.push(["w","☔ ฝนมีโอกาส "+rain+"% ในอีก 3 ชม. เตรียมเสื้อกันฝน","เก็บของที่กลัวเปียกใส่ถุงกันน้ำก่อนออก"]);
 if(a&&a.end&&rain!=null&&rain>=40)o.push(["w","🎒 สิ้นสุดงานแล้ว ฝนยังมีโอกาส "+rain+"%","เก็บของกันเปียกให้เรียบร้อยก่อนเดินทางกลับ"]);
 if(bat&&!bat.charging&&bat.level<=.2)o.push(["b","🔋 แบตเหลือ "+Math.round(bat.level*100)+"%","GPS ใช้แบตมาก แนะนำเปิดโหมดประหยัดแบตเตอรี่ หรือเสียบชาร์จ"+(run?" (บันทึกจะยังทำงานต่อ)":"")]);
 docAl(o);
@@ -2092,6 +2093,140 @@ bOn.onclick=async function(){
  bOn.disabled=false};
 bOff.onclick=function(){cfg={on:false,url:cfg.url,pass:""};sv();elP.value="";status()};
 status();if(cfg.on){timer();setTimeout(function(){up(false)},4000)}
+})();</script>
+<style id="statCss">#stBox{margin-top:22px}
+#stBox .stSum{font-size:17px;font-weight:700;cursor:pointer;padding:4px 0}
+#stBody .seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#stBody .seg .lnk{flex:1 1 auto;padding:6px 10px;font-size:13px;text-align:center}
+#stBody svg{width:100%;height:auto;display:block}
+#stBody .stT{fill:var(--mute);font-size:10px}
+#stBody .stV{fill:var(--ink);font-size:10px;font-weight:700}
+#stBody .stH{font-size:15px;font-weight:700;margin:18px 0 4px}
+#stBody .stG{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr;gap:6px 8px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+#stBody .stG b{font-size:12px;color:var(--mute)}
+#stBody .stR{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+#stBody .stN{flex:0 0 40%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stBody .stB2{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+#stBody .stB2 i{display:block;height:100%;background:var(--acc);border-radius:99px}
+#stBody .stRec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7}
+#rainPlus:empty{display:none}body.dnd #rainPlus{display:none!important}
+#rainPlus .rpb{display:flex;gap:6px;margin-top:8px}
+#rainPlus .rpc{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+#rainPlus .rpc b{display:block;color:var(--ink);font-size:12px}
+#rainPlus .rpt{height:30px;display:flex;align-items:flex-end}
+#rainPlus .rpt i{display:block;width:100%;background:var(--acc);border-radius:3px}</style>
+<script>/* สถิติและกราฟ */(function(){
+var box=document.getElementById("stBox"),body=document.getElementById("stBody");
+if(!box||!body)return;
+var S={m:"km",r:"30"},KS=["km","n","fuel","ot"],
+MT={km:{t:"กม.",f:function(r){return+r.km||0}},
+n:{t:"งาน",f:function(r){return typeof plc==="function"?plc(r):1}},
+fuel:{t:"ค่าน้ำมัน",f:function(r){return+r.fuel||0}},
+ot:{t:"OT (ชม.)",f:function(r){return+r.ot||0}}},
+DN=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."],
+MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+function p2(n){return(n<10?"0":"")+n}
+function num(v){v=+v||0;return v>=100?String(Math.round(v)):String(Math.round(v*10)/10)}
+function nf(v){return(Math.round((+v||0)*10)/10).toLocaleString("th-TH")}
+function thd(k){var q=k.split("-");return q[2]+"/"+q[1]+"/"+String(+q[0]+543).slice(2)}
+function agg(){var D={};(runs||[]).forEach(function(r){if(!r||!/^\d{4}-\d\d-\d\d$/.test(r.d||""))return;var o=D[r.d]=D[r.d]||{km:0,n:0,fuel:0,ot:0};KS.forEach(function(k){o[k]+=MT[k].f(r)})});return D}
+function bars(it,lab){
+ var W=340,H=156,pt=18,pb=22,pl=2,iw=W-pl*2,ih=H-pt-pb,n=it.length,bw=iw/n,w=Math.max(3,bw*.66),mx=1,mi=-1,s;
+ it.forEach(function(x,j){if(x.v>mx)mx=x.v;if(x.v>0&&(mi<0||x.v>it[mi].v))mi=j});
+ s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(lab)+'">';
+ s+='<line x1="0" x2="'+W+'" y1="'+(pt+ih)+'" y2="'+(pt+ih)+'" stroke="var(--line)"/>';
+ it.forEach(function(x,j){var h=x.v>0?Math.max(2,ih*x.v/mx):0,cx=pl+bw*j+bw/2,y=pt+ih-h;
+  if(h)s+='<rect x="'+(cx-w/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="var(--acc)" opacity="'+(j===mi?1:.62)+'"/>';
+  if(x.v>0&&(n<=14||j===mi))s+='<text class="stV" x="'+cx.toFixed(1)+'" y="'+(y-4).toFixed(1)+'" text-anchor="middle">'+num(x.v)+'</text>';
+  if(x.show!==false)s+='<text class="stT" x="'+cx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(x.l)+'</text>'});
+ return s+'</svg>'}
+function series(D,m){var a=[],t=new Date(),y=t.getFullYear(),mo=t.getMonth(),dd=t.getDate(),i,d,k;
+ if(S.r==="12"){for(i=11;i>=0;i--){d=new Date(y,mo-i,1);k=d.getFullYear()+"-"+p2(d.getMonth()+1);(function(k,d){var v=0;Object.keys(D).forEach(function(x){if(x.slice(0,7)===k)v+=D[x][m]});a.push({l:MS[d.getMonth()],v:v})})(k,d)}}
+ else{var N=+S.r;for(i=N-1;i>=0;i--){d=new Date(y,mo,dd-i);k=iso(d);var j=N-1-i;a.push({l:String(d.getDate()),v:D[k]?D[k][m]:0,show:N<=14||j%5===0||i===0})}}
+ return a}
+function sumM(D,pre,mx){var o={km:0,n:0,fuel:0,ot:0,d:0};Object.keys(D).forEach(function(k){if(k.slice(0,7)===pre&&+k.slice(8)<=mx){KS.forEach(function(x){o[x]+=D[k][x]});o.d++}});return o}
+function chg(a,b){if(b>0){var p=Math.round((a-b)/b*100);return p===0?"เท่าเดิม":(p>0?"▲ +":"▼ −")+Math.abs(p)+"%"}return a>0?"ใหม่":"–"}
+function cmp(D){var t=new Date(),y=t.getFullYear(),mo=t.getMonth(),N=t.getDate(),lm=new Date(y,mo-1,1),Nl=Math.min(N,new Date(y,mo,0).getDate()),
+ a=sumM(D,y+"-"+p2(mo+1),N),b=sumM(D,lm.getFullYear()+"-"+p2(lm.getMonth()+1),Nl),h='<div class="stG"><span></span><b>เดือนนี้</b><b>เดือนก่อน</b><b>เปลี่ยน</b>';
+ [["วันที่วิ่ง","d"],["กม.","km"],["งาน","n"],["ค่าน้ำมัน","fuel"],["OT (ชม.)","ot"]].forEach(function(r){h+='<span>'+r[0]+'</span><span>'+nf(a[r[1]])+'</span><span>'+nf(b[r[1]])+'</span><span>'+chg(a[r[1]],b[r[1]])+'</span>'});
+ return h+'</div><div class="mh">เทียบวันที่ 1–'+N+' ของเดือนนี้ กับวันที่ 1–'+Nl+' ของเดือนก่อน</div>'}
+function wk(D,m){var s=[0,0,0,0,0,0,0],c=[0,0,0,0,0,0,0];Object.keys(D).forEach(function(k){var q=k.split("-"),w=new Date(+q[0],+q[1]-1,+q[2]).getDay();s[w]+=D[k][m];c[w]++});
+ return[1,2,3,4,5,6,0].map(function(i){return{l:DN[i],v:c[i]?s[i]/c[i]:0}})}
+function top(){var c={};(runs||[]).forEach(function(r){var ps=r.places||[r.place];if(!Array.isArray(ps))ps=[ps];ps.forEach(function(p){if(!p)return;(typeof arw==="function"?arw(p):String(p)).split(" → ").forEach(function(x){x=x.trim();if(x)c[x]=(c[x]||0)+1})})});
+ return Object.keys(c).map(function(k){return[k,c[k]]}).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)}).slice(0,5)}
+function draw(){
+ var D=agg(),ks=Object.keys(D),m=S.m,h="",se,tot=0,act=0,ttl;
+ if(!ks.length){body.innerHTML='<div class="empty">ยังไม่มีข้อมูลให้ทำสถิติ<br>บันทึกงานในสมุดก่อน แล้วกราฟจะขึ้นที่นี่</div>';return}
+ h+='<div class="seg">'+KS.map(function(k){return'<button type="button" class="lnk'+(S.m===k?" on":"")+'" data-sm="'+k+'">'+MT[k].t+'</button>'}).join("")+'</div>';
+ h+='<div class="seg">'+[["14","14 วัน"],["30","30 วัน"],["12","12 เดือน"]].map(function(r){return'<button type="button" class="lnk'+(S.r===r[0]?" on":"")+'" data-sr="'+r[0]+'">'+r[1]+'</button>'}).join("")+'</div>';
+ se=series(D,m);se.forEach(function(x){tot+=x.v;if(x.v>0)act++});
+ ttl=MT[m].t+(S.r==="12"?" รายเดือน (12 เดือนล่าสุด)":" รายวัน ("+S.r+" วันล่าสุด)");
+ h+='<div class="stH">'+esc(ttl)+'</div>';
+ h+=tot>0?bars(se,ttl)+'<div class="mh">รวม <b>'+nf(tot)+'</b> · เฉลี่ย <b>'+nf(tot/act)+'</b> ต่อ'+(S.r==="12"?"เดือน":"วัน")+'ที่มีงาน ('+act+' '+(S.r==="12"?"เดือน":"วัน")+')</div>':'<div class="empty">ช่วงนี้ยังไม่มีข้อมูล</div>';
+ h+='<div class="stH">เดือนนี้เทียบเดือนก่อน</div>'+cmp(D);
+ var wv=wk(D,m),wmx=0,wi=-1;wv.forEach(function(x,i){if(x.v>wmx){wmx=x.v;wi=i}});
+ h+='<div class="stH">เฉลี่ยตามวันในสัปดาห์ ('+esc(MT[m].t)+' ต่อวันที่วิ่ง)</div>'+bars(wv,"ค่าเฉลี่ยตามวันในสัปดาห์")+(wi>=0?'<div class="mh">วัน'+["จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์","อาทิตย์"][wi]+'เฉลี่ยสูงสุด '+nf(wmx)+'</div>':"");
+ var tp=top();
+ if(tp.length){var mx=tp[0][1];h+='<div class="stH">สถานที่ที่ไปบ่อย</div>'+tp.map(function(x){return'<div class="stR"><span class="stN">'+esc(x[0])+'</span><span class="stB2"><i style="width:'+Math.max(4,Math.round(x[1]/mx*100))+'%"></i></span><b>'+x[1]+'</b></div>'}).join("")}
+ var bn=null,bk=null,sn=0,sk=0;ks.forEach(function(k){if(!bn||D[k].n>D[bn].n)bn=k;if(!bk||D[k].km>D[bk].km)bk=k;sn+=D[k].n;sk+=D[k].km});
+ h+='<div class="stH">สถิติสูงสุด</div><div class="stRec">🏆 งานเยอะสุด: '+D[bn].n+' งาน ('+thd(bn)+')<br>🛣️ วิ่งไกลสุด: '+nf(D[bk].km)+' กม. ('+thd(bk)+')<br>📅 เฉลี่ย '+nf(sk/ks.length)+' กม. และ '+nf(sn/ks.length)+' งาน ต่อวันที่วิ่ง จาก '+ks.length+' วัน</div>';
+ body.innerHTML=h}
+body.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-sm],[data-sr]");if(!a)return;if(a.hasAttribute("data-sm"))S.m=a.getAttribute("data-sm");else S.r=a.getAttribute("data-sr");draw()});
+box.addEventListener("toggle",function(){if(box.open)draw()});
+var lst=document.getElementById("list");
+if(lst&&window.MutationObserver)new MutationObserver(function(){if(box.open)draw()}).observe(lst,{childList:true});
+})();</script>
+<script>/* เตือนฝนล่วงหน้า 6 ชม. + แจ้งเตือนนอกแอป */(function(){
+var K="kgk-rain-th",KL="kgk-rain-last",TS=[0,40,60,80];
+function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ps(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var th=+gs(K)||0,last=0,busy=false;
+var al=document.getElementById("alerts");if(!al)return;
+var c=document.createElement("div");c.id="rainPlus";c.setAttribute("aria-live","polite");al.parentNode.insertBefore(c,al.nextSibling);
+function where(cb){var w=null;try{w=window.wxLoc||(typeof mv!=="undefined"&&mv&&mv.me)||null}catch(e){}
+ if(w)return cb(w[0],w[1]);
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){cb(p.coords.latitude,p.coords.longitude)},function(){cb(13.7276,100.5148)},{timeout:8000,maximumAge:600000});else cb(13.7276,100.5148)}
+function push(msg){
+ if(!th||(typeof dndOn==="function"&&dndOn()))return;
+ if(!("Notification"in window)||Notification.permission!=="granted")return;
+ if(Date.now()-(+gs(KL)||0)<3*3600e3)return;
+ ps(KL,String(Date.now()));
+ var o={body:msg,tag:"kgk-rain",icon:"icon-kgk-192.png"};
+ if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){return r.showNotification("☔ เตรียมเสื้อกันฝน",o)}).catch(function(){try{new Notification("☔ เตรียมเสื้อกันฝน",o)}catch(e){}});
+ else try{new Notification("☔ เตรียมเสื้อกันฝน",o)}catch(e){}}
+function show(a,hh){
+ var pk=Math.max.apply(null,a),pi=a.indexOf(pk),trig=th||60,f=-1,i;
+ for(i=0;i<a.length;i++)if(a[i]>=trig){f=i;break}
+ if(pk<30){c.innerHTML="";window.__rainPlus=true;return}
+ var t,tip=pk>=60?"เก็บของที่กลัวเปียกใส่ถุงกันน้ำก่อนออก":"อาจมีฝนบางช่วง พกเสื้อกันฝนไว้เผื่อ";
+ if(f===0)t="ตอนนี้ฝนมีโอกาส "+a[0]+"%";
+ else if(f>0)t="ฝนน่าจะเริ่มราว "+hh[f]+" น. (โอกาส "+a[f]+"%)";
+ else t="ฝนมีโอกาสสูงสุด "+pk+"% ช่วง "+hh[pi]+" น.";
+ c.innerHTML='<div class="al w"><b>'+(pk>=60?"☔ ":"🌦️ ")+t+'</b>'+tip+'<div class="rpb">'+a.map(function(p,j){return'<div class="rpc"><b>'+p+'%</b><div class="rpt"><i style="height:'+Math.max(3,Math.round(p*.3))+'px;opacity:'+(p>=trig?1:.5)+'"></i></div>'+hh[j].slice(0,2)+'.00</div>'}).join("")+'</div></div>';
+ window.__rainPlus=true;
+ if(pk>=th&&th)push(t+" "+tip)}
+function load(force){
+ if(busy||(!force&&Date.now()-last<10*60000))return;busy=true;
+ where(function(la,ln){
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+la.toFixed(3)+"&longitude="+ln.toFixed(3)+"&hourly=precipitation_probability&forecast_hours=6&timezone=Asia%2FBangkok",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+   var a=(j.hourly.precipitation_probability||[]).map(function(x){return x==null?0:x}),hh=(j.hourly.time||[]).map(function(x){return String(x).slice(11,16)});
+   if(a.length&&a.length===hh.length){last=Date.now();show(a,hh)}
+  }).catch(function(){}).then(function(){busy=false})})}
+var menu=document.getElementById("moreBox"),b=null;
+function lab(){b.textContent="🌧️ แจ้งเตือนฝน: "+(th?"เมื่อโอกาส ≥ "+th+"%":"ปิด")}
+if(menu){b=document.createElement("button");b.type="button";b.className="lnk lvTop";b.id="rainBtn";menu.appendChild(b);lab();
+ b.onclick=function(){
+  var nx=TS[(TS.indexOf(th)+1)%TS.length];
+  if(nx&&!("Notification"in window)){toast("เครื่องนี้ไม่รองรับการแจ้งเตือน แต่ยังเห็นการ์ดเตือนฝนในแอปได้");return}
+  if(nx&&window.KGK_IOS&&!window.KGK_STANDALONE)toast("บน iPhone ต้องเพิ่มลงหน้าจอโฮมก่อน จึงจะได้รับแจ้งเตือนฝนนอกแอป");
+  th=nx;ps(K,String(th));lab();
+  if(th&&Notification.permission==="default")Notification.requestPermission().then(function(p){if(p!=="granted")toast("ยังไม่ได้อนุญาตแจ้งเตือน เปิดได้ในตั้งค่าเบราว์เซอร์")});
+  else if(th&&Notification.permission==="denied")toast("การแจ้งเตือนถูกบล็อก เปิดได้ในตั้งค่าเบราว์เซอร์");
+  else toast(th?"จะแจ้งเตือนเมื่อฝนมีโอกาส ≥ "+th+"% ใน 6 ชม. (เปิดแอปไว้ในพื้นหลัง)":"ปิดแจ้งเตือนฝนแล้ว");
+  ps(KL,"0");load(true)}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)load(false)});
+setInterval(function(){load(false)},15*60000);
+setTimeout(function(){load(true)},4000);
 })();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 <style id="toonCss">/* ธีมการ์ตูน */
