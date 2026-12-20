@@ -2228,6 +2228,25 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)load
 setInterval(function(){load(false)},15*60000);
 setTimeout(function(){load(true)},4000);
 })();</script>
+<script>/* พิมพ์ช่องสถานที่แล้วเติมชื่อที่เคยใช้ให้ทันที */(function(){
+function go(a,e){
+ if(!a||!a.classList||!a.classList.contains("pl"))return;
+ if(e&&(e.isComposing||e.inputType==="historyUndo"||(e.inputType&&e.inputType.indexOf("delete")===0)))return;
+ var v=a.value;if(a.selectionStart!==v.length||a.selectionEnd!==v.length||typeof allPlaces!=="function")return;
+ var parts=v.split("→"),q=parts[parts.length-1].replace(/^\s+/,"");if(!q)return;
+ var used=parts.slice(0,-1).map(function(x){return x.trim()}),lq=q.toLowerCase();
+ var best=allPlaces().filter(function(p){return used.indexOf(p)<0&&p.length>q.length&&p.toLowerCase().indexOf(lq)===0})[0];
+ if(!best)return;
+ var nv=v+best.slice(q.length);a.value=nv;try{a.setSelectionRange(v.length,nv.length)}catch(x){}}
+document.addEventListener("input",function(e){go(e.target,e)});
+document.addEventListener("compositionend",function(e){setTimeout(function(){go(e.target,null)},0)});
+/* พิมพ์เว้นวรรคขณะมีส่วนที่เติมให้ = ยอมรับชื่อที่เติม แล้วขึ้นสถานที่ถัดไป */
+document.addEventListener("beforeinput",function(e){
+ var a=e.target;if(!a||!a.classList||!a.classList.contains("pl")||e.inputType!=="insertText"||e.data!==" ")return;
+ if(a.selectionStart===a.selectionEnd||a.selectionEnd!==a.value.length)return;
+ e.preventDefault();a.value=a.value+" → ";a.setSelectionRange(a.value.length,a.value.length);
+ a.dispatchEvent(new Event("input",{bubbles:true}))});
+})();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 <style id="toonCss">/* ธีมการ์ตูน */
 :root[data-theme="cartoon"]{--bg:#ffe9a8;--card:#fff;--ink:#1d1d3a;--mute:#5a5a7c;--line:#1d1d3a;--acc:#c2185b;--accink:#fff;--bad:#d62839}
