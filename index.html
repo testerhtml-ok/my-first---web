@@ -2228,39 +2228,52 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)load
 setInterval(function(){load(false)},15*60000);
 setTimeout(function(){load(true)},4000);
 })();</script>
-<script>/* พิมพ์ช่องสถานที่ แสดงชื่อที่เหลือเป็นตัวจางต่อท้ายทันที (ไม่แก้ค่าในช่อง จึงใช้ได้กับคีย์บอร์ดไทยทุกแบบ) */(function(){
-var G=null,PRE=null,TAIL=null;
+<style id="msCss">#mapSug{display:none;flex-direction:column;margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+#mapSug .msr{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;padding:10px 12px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;border-radius:0}
+#mapSug .msr:first-child{border-top:0}
+#mapSug .mst{min-width:0;display:flex;flex-direction:column}
+#mapSug .mst b{font-weight:600;overflow-wrap:anywhere}
+#mapSug .mst small{color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+#mapSug .msm{padding:6px 12px;font-size:12px;color:var(--mute)}
+:root[data-theme="cartoon"] #mapSug .msr{box-shadow:none!important;border:0!important;border-top:2px solid #1d1d3a!important;border-radius:0!important}
+:root[data-theme="cartoon"] #mapSug .msr:first-child{border-top:0!important}</style>
+<script>/* ค้นหาสถานที่จากแผนที่ (Photon/OpenStreetMap) ขณะพิมพ์ช่องสถานที่ */(function(){
+var BOX=null,tm=null,ac=null,cache={};
 function isPl(a){return a&&a.classList&&a.classList.contains("pl")}
-function mk(){if(G)return;G=document.createElement("div");G.id="taGhost";G.setAttribute("aria-hidden","true");
- G.style.cssText="position:absolute;white-space:pre;overflow:hidden;z-index:2;display:none;pointer-events:none;box-sizing:border-box";
- PRE=document.createElement("span");PRE.style.visibility="hidden";
- TAIL=document.createElement("span");TAIL.style.cssText="color:var(--acc);opacity:.75;pointer-events:auto;cursor:pointer";
- G.appendChild(PRE);G.appendChild(TAIL);
- TAIL.addEventListener("pointerdown",function(e){e.preventDefault()});
- TAIL.addEventListener("click",function(){if(cur)accept(cur)})}
-var cur=null;
-function hide(a){if(G)G.style.display="none";if(a)a.__gh=null;cur=null}
-function best(a){
- var v=a.value,parts=v.split("→"),q=parts[parts.length-1].replace(/^\s+/,"");if(!q||typeof allPlaces!=="function")return null;
- var used=parts.slice(0,-1).map(function(x){return x.trim()}),lq=q.toLowerCase();
- var b=allPlaces().filter(function(p){return used.indexOf(p)<0&&p.length>q.length&&p.toLowerCase().indexOf(lq)===0})[0];
- return b?{v:v,q:q,tail:b.slice(q.length)}:null}
-function show(a){
- mk();var g=best(a);if(!g||a.scrollWidth>a.clientWidth+1||document.activeElement!==a){hide(a);return}
- var host=a.parentNode;if(!host)return;if(getComputedStyle(host).position==="static")host.style.position="relative";
- if(G.parentNode!==host)host.appendChild(G);
- var cs=getComputedStyle(a),h=a.clientHeight,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
- G.style.left=(a.offsetLeft+a.clientLeft)+"px";G.style.top=(a.offsetTop+a.clientTop)+"px";G.style.width=a.clientWidth+"px";G.style.height=h+"px";
- G.style.font=cs.font;G.style.letterSpacing=cs.letterSpacing;G.style.paddingLeft=cs.paddingLeft;G.style.paddingRight=cs.paddingRight;G.style.lineHeight=Math.max(10,h-pt-pb)+"px";G.style.paddingTop=pt+"px";G.style.paddingBottom=pb+"px";
- PRE.textContent=a.value;TAIL.textContent=g.tail;G.style.display="block";a.__gh=g;cur=a}
-function accept(a){var g=a.__gh;if(!g)return;hide(a);a.value=g.v+g.tail;try{a.setSelectionRange(a.value.length,a.value.length)}catch(e){}a.dispatchEvent(new Event("input",{bubbles:true}));a.focus()}
-/* เว้นวรรคขณะมีชื่อต่อท้ายอยู่ = รับชื่อเต็ม แล้วขึ้นสถานที่ถัดไป (ทำก่อนตัวแปลงเว้นวรรคเดิมทำงาน) */
-document.addEventListener("input",function(e){var a=e.target;if(!isPl(a)||!a.__gh)return;var v=a.value;
- if(/\s$/.test(v)&&v.replace(/\s+$/,"")===a.__gh.v)a.value=a.__gh.v+a.__gh.tail+" "},true);
-document.addEventListener("input",function(e){if(isPl(e.target))show(e.target)});
-document.addEventListener("focusin",function(e){if(isPl(e.target))show(e.target)});
-document.addEventListener("focusout",function(e){if(isPl(e.target))setTimeout(function(){if(document.activeElement!==e.target)hide(e.target)},150)});
-window.addEventListener("resize",function(){if(cur)show(cur)});
+function loc(){var w=null;try{w=window.wxLoc||(typeof mv!=="undefined"&&mv&&mv.me)||null}catch(e){}return w||[13.7563,100.5018]}
+function seg(a){var p=a.value.split("→");return p[p.length-1].replace(/\u2800/g," ").trim()}
+function hide(){if(BOX){BOX.style.display="none";BOX.innerHTML=""}}
+function box(a){if(!BOX){BOX=document.createElement("div");BOX.id="mapSug";BOX.setAttribute("role","listbox")}
+ if(BOX.previousSibling!==a)a.parentNode.insertBefore(BOX,a.nextSibling);return BOX}
+function note(b,t){var m=document.createElement("div");m.className="msm";m.textContent=t;b.appendChild(m)}
+function render(a,items,msg){var b=box(a);b.innerHTML="";b.style.display="flex";if(msg)note(b,msg);
+ items.forEach(function(it){var r=document.createElement("button");r.type="button";r.className="msr";
+  r.innerHTML='<span class="msi">📍</span><span class="mst"><b>'+esc(it.t)+'</b>'+(it.s?'<small>'+esc(it.s)+'</small>':"")+'</span>';
+  r.addEventListener("pointerdown",function(e){e.preventDefault()});r.addEventListener("mousedown",function(e){e.preventDefault()});
+  r.addEventListener("click",function(){pick(a,it)});b.appendChild(r)});
+ if(items.length)note(b,"ข้อมูลแผนที่ © OpenStreetMap")}
+function parse(j){var out=[],seen={};((j&&j.features)||[]).forEach(function(f){var p=f.properties||{},c=f.geometry&&f.geometry.coordinates;if(!c)return;
+ var st=[p.street,p.housenumber].filter(Boolean).join(" "),t=p.name||st;if(!t)return;
+ var sub=[p.name?st:"",p.district||p.locality,p.city||p.county,p.state].filter(function(x){return x&&x!==t});
+ sub=sub.filter(function(x,i){return sub.indexOf(x)===i});var k=t+"|"+sub.join(",");if(seen[k])return;seen[k]=1;
+ out.push({t:t,s:sub.join(" · "),la:c[1],ln:c[0]})});return out.slice(0,6)}
+function search(a){var q=seg(a);if(q.length<2||!navigator.onLine){hide();return}
+ if(cache[q]){cache[q].length?render(a,cache[q]):hide();return}
+ if(!BOX||BOX.style.display==="none")render(a,[],"กำลังค้นหา…");
+ if(ac)ac.abort();ac=window.AbortController?new AbortController():null;var me=ac,l=loc();
+ fetch("https://photon.komoot.io/api/?limit=8&bbox=97.3,5.5,105.7,20.5&lat="+l[0].toFixed(3)+"&lon="+l[1].toFixed(3)+"&q="+encodeURIComponent(q),me?{signal:me.signal}:{})
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(j){var it=parse(j);cache[q]=it;if(document.activeElement===a&&seg(a)===q){it.length?render(a,it):hide()}})
+ .catch(function(e){if(!(e&&e.name==="AbortError")&&document.activeElement===a&&seg(a)===q)hide()})}
+function pick(a,it){var d=a.parentNode,ps=a.value.split("→").map(function(x){return x.trim()});
+ ps[ps.length-1]=typeof arOne==="function"?arOne(it.t):it.t;ps=ps.filter(Boolean);a.value=ps.join(" → ");
+ if(ps.length===1){d.dataset.ll=JSON.stringify([+(+it.la).toFixed(6),+(+it.ln).toFixed(6)]);d.dataset.llName=a.value}else{delete d.dataset.ll;delete d.dataset.llName}
+ hide();a.__skip=true;a.dispatchEvent(new Event("input",{bubbles:true}));try{a.setSelectionRange(a.value.length,a.value.length)}catch(e){}a.focus()}
+document.addEventListener("input",function(e){var a=e.target;if(!isPl(a))return;if(a.__skip){a.__skip=false;return}
+ var d=a.parentNode;if(d&&d.dataset&&d.dataset.ll&&a.value!==d.dataset.llName){delete d.dataset.ll;delete d.dataset.llName}
+ clearTimeout(tm);if(seg(a).length<2){hide();return}
+ if(cache[seg(a)]){search(a);return}tm=setTimeout(function(){search(a)},350)});
+document.addEventListener("focusout",function(e){if(isPl(e.target))setTimeout(function(){if(document.activeElement!==e.target)hide()},250)});
 })();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 <style id="toonCss">/* ธีมการ์ตูน */
