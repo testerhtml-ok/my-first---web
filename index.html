@@ -2228,24 +2228,39 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)load
 setInterval(function(){load(false)},15*60000);
 setTimeout(function(){load(true)},4000);
 })();</script>
-<script>/* พิมพ์ช่องสถานที่แล้วเติมชื่อที่เคยใช้ให้ทันที */(function(){
-function go(a,e){
- if(!a||!a.classList||!a.classList.contains("pl"))return;
- if(e&&(e.isComposing||e.inputType==="historyUndo"||(e.inputType&&e.inputType.indexOf("delete")===0)))return;
- var v=a.value;if(a.selectionStart!==v.length||a.selectionEnd!==v.length||typeof allPlaces!=="function")return;
- var parts=v.split("→"),q=parts[parts.length-1].replace(/^\s+/,"");if(!q)return;
+<script>/* พิมพ์ช่องสถานที่ แสดงชื่อที่เหลือเป็นตัวจางต่อท้ายทันที (ไม่แก้ค่าในช่อง จึงใช้ได้กับคีย์บอร์ดไทยทุกแบบ) */(function(){
+var G=null,PRE=null,TAIL=null;
+function isPl(a){return a&&a.classList&&a.classList.contains("pl")}
+function mk(){if(G)return;G=document.createElement("div");G.id="taGhost";G.setAttribute("aria-hidden","true");
+ G.style.cssText="position:absolute;white-space:pre;overflow:hidden;z-index:2;display:none;pointer-events:none;box-sizing:border-box";
+ PRE=document.createElement("span");PRE.style.visibility="hidden";
+ TAIL=document.createElement("span");TAIL.style.cssText="color:var(--acc);opacity:.75;pointer-events:auto;cursor:pointer";
+ G.appendChild(PRE);G.appendChild(TAIL);
+ TAIL.addEventListener("pointerdown",function(e){e.preventDefault()});
+ TAIL.addEventListener("click",function(){if(cur)accept(cur)})}
+var cur=null;
+function hide(a){if(G)G.style.display="none";if(a)a.__gh=null;cur=null}
+function best(a){
+ var v=a.value,parts=v.split("→"),q=parts[parts.length-1].replace(/^\s+/,"");if(!q||typeof allPlaces!=="function")return null;
  var used=parts.slice(0,-1).map(function(x){return x.trim()}),lq=q.toLowerCase();
- var best=allPlaces().filter(function(p){return used.indexOf(p)<0&&p.length>q.length&&p.toLowerCase().indexOf(lq)===0})[0];
- if(!best)return;
- var nv=v+best.slice(q.length);a.value=nv;try{a.setSelectionRange(v.length,nv.length)}catch(x){}}
-document.addEventListener("input",function(e){go(e.target,e)});
-document.addEventListener("compositionend",function(e){setTimeout(function(){go(e.target,null)},0)});
-/* พิมพ์เว้นวรรคขณะมีส่วนที่เติมให้ = ยอมรับชื่อที่เติม แล้วขึ้นสถานที่ถัดไป */
-document.addEventListener("beforeinput",function(e){
- var a=e.target;if(!a||!a.classList||!a.classList.contains("pl")||e.inputType!=="insertText"||e.data!==" ")return;
- if(a.selectionStart===a.selectionEnd||a.selectionEnd!==a.value.length)return;
- e.preventDefault();a.value=a.value+" → ";a.setSelectionRange(a.value.length,a.value.length);
- a.dispatchEvent(new Event("input",{bubbles:true}))});
+ var b=allPlaces().filter(function(p){return used.indexOf(p)<0&&p.length>q.length&&p.toLowerCase().indexOf(lq)===0})[0];
+ return b?{v:v,q:q,tail:b.slice(q.length)}:null}
+function show(a){
+ mk();var g=best(a);if(!g||a.scrollWidth>a.clientWidth+1||document.activeElement!==a){hide(a);return}
+ var host=a.parentNode;if(!host)return;if(getComputedStyle(host).position==="static")host.style.position="relative";
+ if(G.parentNode!==host)host.appendChild(G);
+ var cs=getComputedStyle(a),h=a.clientHeight,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+ G.style.left=(a.offsetLeft+a.clientLeft)+"px";G.style.top=(a.offsetTop+a.clientTop)+"px";G.style.width=a.clientWidth+"px";G.style.height=h+"px";
+ G.style.font=cs.font;G.style.letterSpacing=cs.letterSpacing;G.style.paddingLeft=cs.paddingLeft;G.style.paddingRight=cs.paddingRight;G.style.lineHeight=Math.max(10,h-pt-pb)+"px";G.style.paddingTop=pt+"px";G.style.paddingBottom=pb+"px";
+ PRE.textContent=a.value;TAIL.textContent=g.tail;G.style.display="block";a.__gh=g;cur=a}
+function accept(a){var g=a.__gh;if(!g)return;hide(a);a.value=g.v+g.tail;try{a.setSelectionRange(a.value.length,a.value.length)}catch(e){}a.dispatchEvent(new Event("input",{bubbles:true}));a.focus()}
+/* เว้นวรรคขณะมีชื่อต่อท้ายอยู่ = รับชื่อเต็ม แล้วขึ้นสถานที่ถัดไป (ทำก่อนตัวแปลงเว้นวรรคเดิมทำงาน) */
+document.addEventListener("input",function(e){var a=e.target;if(!isPl(a)||!a.__gh)return;var v=a.value;
+ if(/\s$/.test(v)&&v.replace(/\s+$/,"")===a.__gh.v)a.value=a.__gh.v+a.__gh.tail+" "},true);
+document.addEventListener("input",function(e){if(isPl(e.target))show(e.target)});
+document.addEventListener("focusin",function(e){if(isPl(e.target))show(e.target)});
+document.addEventListener("focusout",function(e){if(isPl(e.target))setTimeout(function(){if(document.activeElement!==e.target)hide(e.target)},150)});
+window.addEventListener("resize",function(){if(cur)show(cur)});
 })();</script>
 <style>nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}nav.tabs>.lnk span{font-size:10px}</style>
 <style id="toonCss">/* ธีมการ์ตูน */
