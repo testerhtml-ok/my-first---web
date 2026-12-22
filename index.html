@@ -2400,5 +2400,9 @@ if(btn)btn.addEventListener("click",function(){document.getElementById("addScan"
 body:not(.menuOpen) #quickRow,body:not(.menuOpen) .head>.ttl{max-height:0!important;opacity:0;visibility:hidden;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}
 @media (prefers-reduced-motion:reduce){#quickRow,.head>.ttl{transition:none}}</style>
 <script>addEventListener("load",function(){var q=document.getElementById("quickRow");if(!q||document.getElementById("menuBar"))return;var bar=document.createElement("div");bar.id="menuBar";var b=document.createElement("button");b.type="button";b.id="menuBtn";b.setAttribute("aria-expanded","false");b.textContent="☰ เมนูเพิ่มเติม ▾";b.onclick=function(){var o=document.body.classList.toggle("menuOpen");b.textContent=o?"✕ ปิดเมนู ▴":"☰ เมนูเพิ่มเติม ▾";b.setAttribute("aria-expanded",o)};bar.appendChild(b);var sos=document.getElementById("sosBtn");if(sos)bar.appendChild(sos);q.parentNode.insertBefore(bar,q);var w=document.getElementById("whoOn");if(w)q.parentNode.insertBefore(w,q)});</script>
+<style>#mainBtns{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;align-items:stretch}
+#mainBtns>button{grid-column:auto!important;grid-row:auto!important;justify-self:stretch!important;width:100%!important;min-width:0!important;min-height:50px;margin:0!important;padding:4px 1px!important;font-size:clamp(9.5px,2.7vw,13px)!important;line-height:1.3!important;border-radius:10px!important;white-space:normal!important;text-align:center}</style>
+<style>#mainBtns{display:flex!important;flex-wrap:nowrap!important;gap:3px!important}
+#mainBtns>button{flex:1 1 auto!important;width:auto!important;min-height:44px;padding:4px 2px!important;font-size:clamp(9px,2.45vw,13px)!important;white-space:nowrap!important;letter-spacing:-.1px}</style>
 </body>
 </html>
