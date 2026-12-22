@@ -1,4 +1,4 @@
-const V="kgk-run-v1.0-r56",TILES="kgk-tiles-v1",PAGE="kgk-page";
+const V="kgk-run-v1.0-r57",TILES="kgk-tiles-v1",PAGE="kgk-page";
 const CORE=["./","index.html","manifest.webmanifest","icon-kgk-192.png","icon-kgk-512.png","icon-kgk-maskable-512.png",
 "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
@@ -9,10 +9,10 @@ self.addEventListener("fetch",e=>{
  const r=e.request;if(r.method!=="GET"||r.cache==="no-store")return;const u=new URL(r.url);
  /* คำขอเช็กเวอร์ชัน (?v=) ไม่ต้องเก็บลงแคช */
  if(r.mode!=="navigate"&&u.origin===location.origin&&u.searchParams.has("v")&&/(\/|\.html)$/.test(u.pathname))return;
- /* เปิดแอปครั้งไหนก็โหลดไฟล์ล่าสุดจากเน็ตก่อน (รอไม่เกิน 3 วินาที) ถ้าเน็ตช้า/ออฟไลน์ใช้สำเนาในเครื่อง จึงได้เวอร์ชันใหม่เองโดยไม่ต้องมีปุ่มอัปเดต */
+ /* เปิดแอปให้ตอบจากแคชทันที (ไม่ต้องรอเน็ต) แล้วค่อยอัปเดตไฟล์ล่าสุดเก็บลงแคชในเบื้องหลังสำหรับครั้งถัดไป ถ้ายังไม่มีแคช (เปิดครั้งแรก/ออฟไลน์) ค่อยรอเน็ต */
  if(r.mode==="navigate"){const cached=()=>caches.open(PAGE).then(c=>c.match("index.html")).then(m=>m||caches.match("index.html")||caches.match("./"));
-  const net=fetch(r.url,{cache:"no-cache"}).then(x=>{if(x.ok){const y=x.clone();caches.open(PAGE).then(c=>c.put("index.html",y))}return x});
-  e.respondWith(Promise.race([net.catch(()=>cached()),new Promise(res=>setTimeout(()=>res(null),3000))]).then(x=>x||cached().then(m=>m||net)));return}
+  const net=fetch(r.url,{cache:"no-cache"}).then(x=>{if(x.ok){const y=x.clone();caches.open(PAGE).then(c=>c.put("index.html",y))}return x}).catch(()=>null);
+  e.respondWith(cached().then(m=>{if(m){net;return m}return net.then(x=>x||cached())}));return}
  if(u.origin===location.origin||STATIC.test(u.hostname)){
   e.respondWith(caches.open(V).then(c=>c.match(r).then(m=>{const f=fetch(r).then(x=>{if(x&&(x.ok||x.type==="opaque"))c.put(r,x.clone());return x}).catch(()=>m);return m||f})));return}
  if(/tile\.openstreetmap\.org$/.test(u.hostname)){
