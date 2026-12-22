@@ -2385,5 +2385,12 @@ if(btn)btn.addEventListener("click",function(){document.getElementById("addScan"
 })();</script>
 <style>#addScan::after,#addText::after,#addPrice::after,#thBtn::after,#sosBtn::after{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;font-size:10px;font-weight:700;line-height:12px;white-space:nowrap;color:var(--ink);text-shadow:none;pointer-events:none}#addScan::after{content:"สแกน"}#addText::after{content:"ข้อความ"}#addPrice::after{content:"เช็คราคา"}#thBtn::after{content:"สีจอ"}#sosBtn::after{content:"ฉุกเฉิน"}</style>
 <style>main>.clk{justify-content:center;text-align:center;row-gap:0;column-gap:10px;padding:7px 12px}main>.clk b{font-size:24px}main>.clk span{font-size:12px}.clk h1{flex:1 0 100%;margin:0;font-size:clamp(14px,4.4vw,18px);line-height:1.35}.clk .ver{flex:1 0 100%;margin:0 0 4px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:10px;opacity:.65}.head>.ttl{padding-top:52px}</style>
+<style>#quickRow{display:flex;justify-content:center;gap:6px;width:100%;margin:0 0 8px}
+#quickRow>button{position:static!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:0 1 52px;width:52px!important;min-width:0!important;height:46px!important;margin:0!important;padding:4px 2px!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(11,110,138,.10)!important;font-size:17px!important;line-height:1.1!important}
+#quickRow>button::after{position:static!important;transform:none!important;margin:0!important;color:var(--acc)!important;font-size:9px!important}
+#quickRow>#sosBtn{background:#c62828!important;border-color:#c62828!important;color:#fff!important;font-size:14px!important}
+#quickRow>#sosBtn::after{color:#fff!important}
+.head>.ttl{padding-top:0!important}</style>
+<script>addEventListener("load",function(){var t=document.querySelector(".head>.ttl");if(!t||document.getElementById("quickRow"))return;var r=document.createElement("div");r.id="quickRow";["addPrice","addText","addScan","thBtn","sosBtn"].forEach(function(id){var e=document.getElementById(id);if(e)r.appendChild(e)});var h=t.parentNode;h.parentNode.insertBefore(r,h)});</script>
 </body>
 </html>
