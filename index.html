@@ -1573,21 +1573,22 @@ function alarm(t){ban.textContent="⚠️ "+t;ban.hidden=false;clearTimeout(ban.
 function bearing(a,b,c,d){var r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return(Math.atan2(y,x)/r+360)%360}
 function time(t){return new Date(String(t).replace(" ","T")+"+07:00").getTime()}
 var CP=/ด่านตรวจ|ด่านตำรวจ|จุดตรวจ|ตั้งด่าน|ด่านจราจร|เจ้าหน้าที่ขนส่ง|checkpoint/i;
+var JAM=/รถติด|จราจรติดขัด|การจราจรหนาแน่น|ติดขัด|ท้ายแถว|รถหนาแน่น|รถสะสม|traffic jam|congest/i;
 var FIRE=/ไฟไหม้|เพลิง|ไฟลุก|ควันไฟ|ไฟป่า|\bfire\b/i;
-function live(){var now=Date.now();return feed.filter(function(e){return e.icon!=="information"&&!(time(e.start)>now)&&!(time(e.stop)<now)}).map(function(e){return{id:"f"+e.eid,n:e.title,la:+e.latitude,ln:+e.longitude,fire:FIRE.test(String(e.title||"")+" "+String(e.icon||"")+" "+String(e.description||"")),cp:CP.test(String(e.title||"")+" "+String(e.description||""))}})}
+function live(){var now=Date.now();return feed.filter(function(e){return (e.icon!=="information"||JAM.test(String(e.title||"")+" "+String(e.description||"")))&&!(time(e.start)>now)&&!(time(e.stop)<now)}).map(function(e){return{id:"f"+e.eid,n:e.title,jam:JAM.test(String(e.title||"")+" "+String(e.description||"")),la:+e.latitude,ln:+e.longitude,fire:FIRE.test(String(e.title||"")+" "+String(e.icon||"")+" "+String(e.description||"")),cp:CP.test(String(e.title||"")+" "+String(e.description||""))}})}
 function check(){if(!pos)return;var all=live().concat(mine().map(function(m){return{id:"m"+m.id,n:m.n+" (ปักเอง)",la:m.la,ln:m.ln,fire:FIRE.test(String(m.n||"")),cp:CP.test(String(m.n||""))}}));
 var near=all.map(function(h){h.d=csKm(pos[0],pos[1],h.la,h.ln)*1000;h.ahead=head===null||Math.abs((bearing(pos[0],pos[1],h.la,h.ln)-head+540)%360-180)<=60;return h}).filter(function(h){return h.d<=rad}).sort(function(a,b){return a.d-b.d});
-$$("#hzList").innerHTML=near.slice(0,15).map(function(h){return '<div class="hzI">'+(h.fire?"🔥 ":h.cp?"👮 ":"")+(h.ahead&&head!==null?"⬆️ ":"")+esc(h.n)+' · '+(h.d>=1000?(Math.round(h.d/100)/10)+" กม.":Math.round(h.d)+" ม.")+'</div>'}).join("");
+$$("#hzList").innerHTML=near.slice(0,15).map(function(h){return '<div class="hzI">'+(h.fire?"🔥 ":h.jam?"🚗 ":h.cp?"👮 ":"")+(h.ahead&&head!==null?"⬆️ ":"")+esc(h.n)+' · '+(h.d>=1000?(Math.round(h.d/100)/10)+" กม.":Math.round(h.d)+" ม.")+'</div>'}).join("");
 $$("#hzSt").textContent=(on?"กำลังเฝ้าระวัง":"หยุดแล้ว")+" · พบ "+near.length+" จุดในระยะ"+(feedErr?" · ดึงข่าวจราจรไม่ได้ (เตือนได้เฉพาะจุดที่ปักเอง"+(feed.length?"และข่าวรอบก่อน":"")+")":feedAt?" · ข่าวจราจรเมื่อ "+new Date(feedAt).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}):"");
-var now=Date.now(),due=near.filter(function(h){return h.fire?!(now-told[h.id]<18e5):((!h.cp||h.d<=3000)&&h.ahead&&(head!==null||h.d<=1000)&&!(now-told[h.id]<9e5))}).sort(function(a,b){return(b.fire?1:0)-(a.fire?1:0)||a.d-b.d});
-if(on&&due.length){due.forEach(function(h){told[h.id]=now});var h=due[0];alarm((h.fire?"เตือนไฟไหม้ ห่างจากคุณ ":h.cp?(/เจ้าหน้าที่ขนส่ง/.test(h.n)?"ตรวจพบเจ้าหน้าที่ขนส่ง (จากจุดที่เคยรายงาน) อีก ":"ข้างหน้ามีด่านตรวจ อีก "):(head===null?"ใกล้คุณ ":"ข้างหน้า "))+fd(h.d)+" "+h.n+(h.cp?" เตรียมใบขับขี่และเอกสารรถ ":"")+(due.length>1?" และอีก "+(due.length-1)+" จุด":""))}}
+var now=Date.now(),due=near.filter(function(h){return !h.jam&&h.fire?!(now-told[h.id]<18e5):((!h.cp||h.d<=3000)&&h.ahead&&(head!==null||h.d<=1000)&&!(now-told[h.id]<9e5))}).sort(function(a,b){return(b.fire?1:0)-(a.fire?1:0)||(b.jam?1:0)-(a.jam?1:0)||a.d-b.d});
+if(on&&due.length){due.forEach(function(h){told[h.id]=now});var h=due[0];alarm((h.fire?"เตือนไฟไหม้ ห่างจากคุณ ":h.jam?(head===null?"ใกล้คุณมีรถติด ":"ข้างหน้ามีรถติด อีก "):h.cp?(/เจ้าหน้าที่ขนส่ง/.test(h.n)?"ตรวจพบเจ้าหน้าที่ขนส่ง (จากจุดที่เคยรายงาน) อีก ":"ข้างหน้ามีด่านตรวจ อีก "):(head===null?"ใกล้คุณ ":"ข้างหน้า "))+fd(h.d)+" "+h.n+(h.cp?" เตรียมใบขับขี่และเอกสารรถ ":"")+(due.length>1?" และอีก "+(due.length-1)+" จุด":""))}}
 function load(){fetch("https://event.longdo.com/feed/json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){feed=j;feedAt=Date.now();feedErr=false;check()}).catch(function(){feedErr=true;check()})}
 function weather(){if(!pos||Date.now()-rainAt<9e5)return;rainAt=Date.now();fetch("https://api.open-meteo.com/v1/forecast?latitude="+pos[0]+"&longitude="+pos[1]+"&hourly=precipitation_probability&forecast_hours=3").then(function(r){return r.json()}).then(function(j){var p=Math.max.apply(null,j.hourly.precipitation_probability);rain="🌧️ โอกาสฝนใน 3 ชม. นี้ "+p+"%";$$("#hzRain").textContent=rain;if(on&&p>=60&&Date.now()-rainTold>36e5){rainTold=Date.now();alarm("ระวังฝน โอกาสฝน "+p+" เปอร์เซ็นต์")}}).catch(function(){rainAt=0})}
 function wake(){if(on&&!autoOn&&navigator.wakeLock&&!document.hidden)navigator.wakeLock.request("screen").then(function(l){lock=l}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(on&&!document.hidden){wake();load()}});
 function stop(keep){on=false;shared=false;autoOn=false;if(!keep)lsSet(ONKEY,"0");if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;clearInterval(timer);if(lock)lock.release().catch(function(){});lock=null;pos=null;head=null;ban.hidden=true;$$("#hzGo").textContent="▶️ เริ่มเตือนภัย";$$("#hzSt").textContent="หยุดแล้ว";$$("#hzList").innerHTML=""}
 function onPos(p){var c=p.coords;pos=[c.latitude,c.longitude];head=c.speed>2&&c.heading!=null&&!isNaN(c.heading)?c.heading:null;check();weather()}
-function start(auto,silent,sh){if(!navigator.geolocation){toast("เครื่องนี้ไม่รองรับ GPS");return}autoOn=!!silent;shared=!!sh;on=true;lsSet(ONKEY,"1");told={};rainAt=0;$$("#hzGo").textContent="⏹️ หยุดเตือน";$$("#hzSt").textContent="กำลังหาตำแหน่ง…";if(!auto)say("เริ่มเตือนภัย");wake();load();timer=setInterval(function(){load();weather()},18e4);
+function start(auto,silent,sh){if(!navigator.geolocation){toast("เครื่องนี้ไม่รองรับ GPS");return}autoOn=!!silent;shared=!!sh;on=true;lsSet(ONKEY,"1");told={};rainAt=0;$$("#hzGo").textContent="⏹️ หยุดเตือน";$$("#hzSt").textContent="กำลังหาตำแหน่ง…";if(!auto)say("เริ่มเตือนภัย");wake();load();timer=setInterval(function(){load();weather()},12e4);
 if(!sh)watch=navigator.geolocation.watchPosition(onPos,function(e){if(e.code===1){stop();lsSet(ONKEY,"");$$("#hzSt").textContent="ต้องอนุญาตให้เข้าถึงตำแหน่งก่อน"}},{enableHighAccuracy:true,maximumAge:3000})}
 $$("#hzGo").onclick=function(){on?stop():start()};$$("#hzX").onclick=function(){o.hidden=true};
 $$("#hzV").onclick=function(){voice=!voice;this.textContent="🔊 เสียง: "+(voice?"เปิด":"ปิด");this.classList.toggle("on",voice);say("เปิดเสียงเตือนแล้ว")};
@@ -1602,7 +1603,7 @@ var w=document.createElement("button");w.type="button";w.id="hzBtn";w.className=
   if(r&&!on&&lsGet(ONKEY)!=="0"){start(true,true,true);if(ar.t0!==lastT0){lastT0=ar.t0;toast("โหมดวิ่งออโต้: เปิดเตือนภัยข้างหน้าแล้ว (10 กม. รวมไฟไหม้/ด่านตรวจ)")}}
   else if(!r&&on&&shared)stop(true)}
  window.__hzFix=function(p){if(on&&shared)onPos(p)};
- setInterval(sync,2000);setTimeout(sync,600)})()})();</script>
+ setInterval(sync,2000);setTimeout(sync,600);})()})();</script>
 <script>
 /* ค่าเงินประจำวันทุกสกุล (เทียบบาท) */
 (function(){
@@ -2411,5 +2412,33 @@ body:not(.menuOpen) #quickRow,body:not(.menuOpen) .head>.ttl{max-height:0!import
 #menuBar>#menuBtn{flex:none;padding:4px 10px;font-size:12px}
 #menuBar>#sosBtn{flex:none;width:54px!important}</style>
 <script>addEventListener("load",function(){var bar=document.getElementById("menuBar"),w=document.querySelector(".wxTop");if(bar&&w)bar.insertBefore(w,bar.firstChild)});</script>
+<style>#jamSt{font-size:11px;text-align:center;color:var(--mute);margin:0 0 8px}#jamBan{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:100001;background:#b45309;color:#fff;border-radius:14px;padding:14px;font-size:17px;font-weight:700}#jamBan[hidden]{display:none}</style>
+<script>addEventListener("load",function(){
+if(!navigator.geolocation)return;
+var JAM=/รถติด|จราจรติดขัด|การจราจรหนาแน่น|ติดขัด|ท้ายแถว|รถหนาแน่น|รถสะสม|traffic jam|congest/i;
+var feed=[],pos=null,head=null,told={},got=0,fail=false;
+var st=document.createElement("div");st.id="jamSt";st.textContent="🚗 เตือนรถติด: กำลังหาตำแหน่ง…";
+var bar=document.getElementById("menuBar");if(bar)bar.parentNode.insertBefore(st,bar.nextSibling);else document.body.prepend(st);
+var ban=document.createElement("div");ban.id="jamBan";ban.hidden=true;ban.setAttribute("role","alert");ban.onclick=function(){ban.hidden=true};document.body.appendChild(ban);
+function ms(t){return new Date(String(t).replace(" ","T")+"+07:00").getTime()}
+function km(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
+function brg(a,b,c,d){var r=Math.PI/180;return(Math.atan2(Math.sin((d-b)*r)*Math.cos(c*r),Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r))/r+360)%360}
+function check(){
+ if(!pos)return;var now=Date.now();
+ var near=feed.filter(function(e){return JAM.test((e.title||"")+" "+(e.description||""))&&!(ms(e.start)>now)&&!(ms(e.stop)<now)}).map(function(e){
+  var d=km(pos[0],pos[1],+e.latitude,+e.longitude),ok=head===null?d<=1:d<=5&&Math.abs((brg(pos[0],pos[1],+e.latitude,+e.longitude)-head+540)%360-180)<=60;
+  return{id:e.eid,n:e.title,d:d,ok:ok}}).filter(function(h){return h.ok}).sort(function(a,b){return a.d-b.d});
+ st.textContent="🚗 เตือนรถติด: "+(fail?"ดึงข่าวจราจรไม่ได้":!got?"กำลังโหลดข่าว…":near.length?"มีรายงานรถติด "+near.length+" จุด":"เปิดอยู่ ยังไม่มีรายงานใกล้คุณ");
+ var h=near.filter(function(x){return!(now-told[x.id]<9e5)})[0];if(!h)return;told[h.id]=now;
+ var t=(head===null?"ใกล้คุณมีรถติด ":"ข้างหน้ามีรถติด อีก ")+(h.d<1?Math.max(50,Math.round(h.d*20)*50)+" เมตร ":h.d.toFixed(1)+" กิโลเมตร ")+h.n;
+ ban.textContent="🚗 "+t;ban.hidden=false;clearTimeout(ban.t);ban.t=setTimeout(function(){ban.hidden=true},12000);
+ if(navigator.vibrate)try{navigator.vibrate([300,150,300])}catch(e){}
+ if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang="th-TH";speechSynthesis.speak(u)}}
+function load(){fetch("https://event.longdo.com/feed/json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){feed=j;got=1;fail=false;check()}).catch(function(){fail=true;check()})}
+navigator.geolocation.watchPosition(function(p){var c=p.coords;pos=[c.latitude,c.longitude];head=c.speed>2&&c.heading!=null&&!isNaN(c.heading)?c.heading:null;check()},function(e){if(e.code===1)st.textContent="🚗 เตือนรถติด: ยังไม่ได้อนุญาตตำแหน่ง (GPS)"},{enableHighAccuracy:true,maximumAge:5000});
+load();setInterval(load,12e4);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+});
+</script>
 </body>
 </html>
