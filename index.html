@@ -1602,6 +1602,7 @@ var w=document.createElement("button");w.type="button";w.id="hzBtn";w.className=
  function sync(){var r=arRun();
   if(r&&!on&&lsGet(ONKEY)!=="0"){start(true,true,true);if(ar.t0!==lastT0){lastT0=ar.t0;toast("โหมดวิ่งออโต้: เปิดเตือนภัยข้างหน้าแล้ว (10 กม. รวมไฟไหม้/ด่านตรวจ)")}}
   else if(!r&&on&&shared)stop(true)}
+ setTimeout(function(){if(!on)start(true,true,false)},1500);
  window.__hzFix=function(p){if(on&&shared)onPos(p)};
  setInterval(sync,2000);setTimeout(sync,600);})()})();</script>
 <script>
@@ -2440,5 +2441,7 @@ load();setInterval(load,12e4);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
 });
 </script>
+<style>#hzLine{font-size:11px;text-align:center;color:var(--mute);margin:0 0 4px}</style>
+<script>addEventListener("load",function(){var j=document.getElementById("jamSt");if(!j)return;var l=document.createElement("div");l.id="hzLine";j.parentNode.insertBefore(l,j);setInterval(function(){var h=document.getElementById("hzSt");l.textContent="⚠️ เตือนภัยข้างหน้า: "+((h&&h.textContent)||"กำลังเริ่ม…")},2000)});</script>
 </body>
 </html>
