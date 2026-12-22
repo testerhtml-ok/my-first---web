@@ -2443,5 +2443,6 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)load
 </script>
 <style>#hzLine{white-space:pre-line;font-size:11px;text-align:center;color:var(--mute);margin:0 0 4px}</style>
 <script>addEventListener("load",function(){var j=document.getElementById("jamSt");if(!j)return;var l=document.createElement("div");l.id="hzLine";j.parentNode.insertBefore(l,j);setInterval(function(){var h=document.getElementById("hzSt");var p=[].slice.call(document.querySelectorAll("#hzList .hzI"),0,3).map(function(x){return"• "+x.textContent});l.textContent=["⚠️ เตือนภัยข้างหน้า: "+((h&&h.textContent)||"กำลังเริ่ม…")].concat(p).join("\n")},2000)});</script>
+<script>addEventListener("load",function(){setTimeout(function(){var a=document.getElementById("tab1"),r=document.getElementById("tab3");if(a&&r)a.parentNode.insertBefore(r,a.nextSibling)},0)});</script>
 </body>
 </html>
