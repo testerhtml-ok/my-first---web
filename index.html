@@ -2392,5 +2392,13 @@ if(btn)btn.addEventListener("click",function(){document.getElementById("addScan"
 #quickRow>#sosBtn::after{color:#fff!important}
 .head>.ttl{padding-top:0!important}</style>
 <script>addEventListener("load",function(){var t=document.querySelector(".head>.ttl");if(!t||document.getElementById("quickRow"))return;var r=document.createElement("div");r.id="quickRow";["addPrice","addText","addScan","thBtn","sosBtn"].forEach(function(id){var e=document.getElementById(id);if(e)r.appendChild(e)});var h=t.parentNode;h.parentNode.insertBefore(r,h)});</script>
+<style>#menuBar{display:flex;justify-content:center;align-items:stretch;gap:8px;margin:0 0 8px}
+#menuBtn{min-height:46px;padding:6px 22px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--acc);font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer}
+#menuBar>#sosBtn{position:static!important;width:64px!important;height:auto!important;min-height:46px;margin:0!important;border-radius:12px!important;border:1px solid #c62828!important;font-size:16px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;line-height:1.1!important}
+#menuBar>#sosBtn::after{position:static!important;transform:none!important;margin:0!important;color:#fff!important;font-size:9px!important}
+#quickRow,.head>.ttl{max-height:1600px;overflow:hidden;transition:max-height .45s ease,opacity .3s,margin .3s,visibility .45s}
+body:not(.menuOpen) #quickRow,body:not(.menuOpen) .head>.ttl{max-height:0!important;opacity:0;visibility:hidden;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}
+@media (prefers-reduced-motion:reduce){#quickRow,.head>.ttl{transition:none}}</style>
+<script>addEventListener("load",function(){var q=document.getElementById("quickRow");if(!q||document.getElementById("menuBar"))return;var bar=document.createElement("div");bar.id="menuBar";var b=document.createElement("button");b.type="button";b.id="menuBtn";b.setAttribute("aria-expanded","false");b.textContent="☰ เมนูเพิ่มเติม ▾";b.onclick=function(){var o=document.body.classList.toggle("menuOpen");b.textContent=o?"✕ ปิดเมนู ▴":"☰ เมนูเพิ่มเติม ▾";b.setAttribute("aria-expanded",o)};bar.appendChild(b);var sos=document.getElementById("sosBtn");if(sos)bar.appendChild(sos);q.parentNode.insertBefore(bar,q);var w=document.getElementById("whoOn");if(w)q.parentNode.insertBefore(w,q)});</script>
 </body>
 </html>
