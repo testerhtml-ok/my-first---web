@@ -2404,5 +2404,12 @@ body:not(.menuOpen) #quickRow,body:not(.menuOpen) .head>.ttl{max-height:0!import
 #mainBtns>button{grid-column:auto!important;grid-row:auto!important;justify-self:stretch!important;width:100%!important;min-width:0!important;min-height:50px;margin:0!important;padding:4px 1px!important;font-size:clamp(9.5px,2.7vw,13px)!important;line-height:1.3!important;border-radius:10px!important;white-space:normal!important;text-align:center}</style>
 <style>#mainBtns{display:flex!important;flex-wrap:nowrap!important;gap:3px!important}
 #mainBtns>button{flex:1 1 auto!important;width:auto!important;min-height:44px;padding:4px 2px!important;font-size:clamp(9px,2.45vw,13px)!important;white-space:nowrap!important;letter-spacing:-.1px}</style>
+<style>#menuBar{gap:6px}
+#menuBar>.wxTop{flex:1 1 0;min-width:0;width:auto;max-width:none;margin:0;box-sizing:border-box;display:flex;flex-direction:row;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;column-gap:5px;padding:3px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:11px;line-height:1.3;text-align:center;overflow:hidden}
+#menuBar>.wxTop .wxT{font-size:18px}
+#menuBar>.wxTop .wxs{display:none}
+#menuBar>#menuBtn{flex:none;padding:4px 10px;font-size:12px}
+#menuBar>#sosBtn{flex:none;width:54px!important}</style>
+<script>addEventListener("load",function(){var bar=document.getElementById("menuBar"),w=document.querySelector(".wxTop");if(bar&&w)bar.insertBefore(w,bar.firstChild)});</script>
 </body>
 </html>
