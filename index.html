@@ -1580,7 +1580,7 @@ function check(){if(!pos)return;var all=live().concat(mine().map(function(m){ret
 var near=all.map(function(h){h.d=csKm(pos[0],pos[1],h.la,h.ln)*1000;h.ahead=head===null||Math.abs((bearing(pos[0],pos[1],h.la,h.ln)-head+540)%360-180)<=60;return h}).filter(function(h){return h.d<=rad}).sort(function(a,b){return a.d-b.d});
 $$("#hzList").innerHTML=near.slice(0,15).map(function(h){return '<div class="hzI">'+(h.fire?"🔥 ":h.jam?"🚗 ":h.cp?"👮 ":"")+(h.ahead&&head!==null?"⬆️ ":"")+esc(h.n)+' · '+(h.d>=1000?(Math.round(h.d/100)/10)+" กม.":Math.round(h.d)+" ม.")+'</div>'}).join("");
 $$("#hzSt").textContent=(on?"กำลังเฝ้าระวัง":"หยุดแล้ว")+" · พบ "+near.length+" จุดในระยะ"+(feedErr?" · ดึงข่าวจราจรไม่ได้ (เตือนได้เฉพาะจุดที่ปักเอง"+(feed.length?"และข่าวรอบก่อน":"")+")":feedAt?" · ข่าวจราจรเมื่อ "+new Date(feedAt).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}):"");
-var now=Date.now(),due=near.filter(function(h){return !h.jam&&h.fire?!(now-told[h.id]<18e5):((!h.cp||h.d<=3000)&&h.ahead&&(head!==null||h.d<=1000)&&!(now-told[h.id]<9e5))}).sort(function(a,b){return(b.fire?1:0)-(a.fire?1:0)||(b.jam?1:0)-(a.jam?1:0)||a.d-b.d});
+var now=Date.now(),due=near.filter(function(h){return !h.jam&&(h.fire?!(now-told[h.id]<18e5):(h.ahead&&!(now-told[h.id]<9e5)))}).sort(function(a,b){return(b.fire?1:0)-(a.fire?1:0)||(b.jam?1:0)-(a.jam?1:0)||a.d-b.d});
 if(on&&due.length){due.forEach(function(h){told[h.id]=now});var h=due[0];alarm((h.fire?"เตือนไฟไหม้ ห่างจากคุณ ":h.jam?(head===null?"ใกล้คุณมีรถติด ":"ข้างหน้ามีรถติด อีก "):h.cp?(/เจ้าหน้าที่ขนส่ง/.test(h.n)?"ตรวจพบเจ้าหน้าที่ขนส่ง (จากจุดที่เคยรายงาน) อีก ":"ข้างหน้ามีด่านตรวจ อีก "):(head===null?"ใกล้คุณ ":"ข้างหน้า "))+fd(h.d)+" "+h.n+(h.cp?" เตรียมใบขับขี่และเอกสารรถ ":"")+(due.length>1?" และอีก "+(due.length-1)+" จุด":""))}}
 function load(){fetch("https://event.longdo.com/feed/json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){feed=j;feedAt=Date.now();feedErr=false;check()}).catch(function(){feedErr=true;check()})}
 function weather(){if(!pos||Date.now()-rainAt<9e5)return;rainAt=Date.now();fetch("https://api.open-meteo.com/v1/forecast?latitude="+pos[0]+"&longitude="+pos[1]+"&hourly=precipitation_probability&forecast_hours=3").then(function(r){return r.json()}).then(function(j){var p=Math.max.apply(null,j.hourly.precipitation_probability);rain="🌧️ โอกาสฝนใน 3 ชม. นี้ "+p+"%";$$("#hzRain").textContent=rain;if(on&&p>=60&&Date.now()-rainTold>36e5){rainTold=Date.now();alarm("ระวังฝน โอกาสฝน "+p+" เปอร์เซ็นต์")}}).catch(function(){rainAt=0})}
@@ -2427,7 +2427,7 @@ function brg(a,b,c,d){var r=Math.PI/180;return(Math.atan2(Math.sin((d-b)*r)*Math
 function check(){
  if(!pos)return;var now=Date.now();
  var near=feed.filter(function(e){return JAM.test((e.title||"")+" "+(e.description||""))&&!(ms(e.start)>now)&&!(ms(e.stop)<now)}).map(function(e){
-  var d=km(pos[0],pos[1],+e.latitude,+e.longitude),ok=head===null?d<=1:d<=5&&Math.abs((brg(pos[0],pos[1],+e.latitude,+e.longitude)-head+540)%360-180)<=60;
+  var d=km(pos[0],pos[1],+e.latitude,+e.longitude),ok=d<=10&&(head===null||Math.abs((brg(pos[0],pos[1],+e.latitude,+e.longitude)-head+540)%360-180)<=60);
   return{id:e.eid,n:e.title,d:d,ok:ok}}).filter(function(h){return h.ok}).sort(function(a,b){return a.d-b.d});
  st.textContent="🚗 เตือนรถติด: "+(fail?"ดึงข่าวจราจรไม่ได้":!got?"กำลังโหลดข่าว…":near.length?"มีรายงานรถติด "+near.length+" จุด":"เปิดอยู่ ยังไม่มีรายงานใกล้คุณ");
  var h=near.filter(function(x){return!(now-told[x.id]<9e5)})[0];if(!h)return;told[h.id]=now;
@@ -2441,7 +2441,7 @@ load();setInterval(load,12e4);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
 });
 </script>
-<style>#hzLine{font-size:11px;text-align:center;color:var(--mute);margin:0 0 4px}</style>
-<script>addEventListener("load",function(){var j=document.getElementById("jamSt");if(!j)return;var l=document.createElement("div");l.id="hzLine";j.parentNode.insertBefore(l,j);setInterval(function(){var h=document.getElementById("hzSt");l.textContent="⚠️ เตือนภัยข้างหน้า: "+((h&&h.textContent)||"กำลังเริ่ม…")},2000)});</script>
+<style>#hzLine{white-space:pre-line;font-size:11px;text-align:center;color:var(--mute);margin:0 0 4px}</style>
+<script>addEventListener("load",function(){var j=document.getElementById("jamSt");if(!j)return;var l=document.createElement("div");l.id="hzLine";j.parentNode.insertBefore(l,j);setInterval(function(){var h=document.getElementById("hzSt");var p=[].slice.call(document.querySelectorAll("#hzList .hzI"),0,3).map(function(x){return"• "+x.textContent});l.textContent=["⚠️ เตือนภัยข้างหน้า: "+((h&&h.textContent)||"กำลังเริ่ม…")].concat(p).join("\n")},2000)});</script>
 </body>
 </html>
