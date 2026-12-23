@@ -267,6 +267,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="mb2" style="align-items:center"><button class="lnk" type="button" id="calPrev" aria-label="เดือนก่อน">‹</button><b id="calTitle" style="flex:1;text-align:center"></b><button class="lnk" type="button" id="calNext" aria-label="เดือนถัดไป">›</button><button class="lnk" type="button" id="calToday">วันนี้</button></div>
 <div id="calNextHol" class="mh"></div>
 <div class="mb2" id="grpBtns" style="align-items:center"><span class="mh" style="margin:0">กลุ่มเสาร์ของฉัน:</span><button class="lnk" type="button" data-g="A">A</button><button class="lnk" type="button" data-g="B">B</button><button class="lnk" type="button" data-g="">ไม่ระบุ</button></div>
+<div class="mb2"><button class="lnk" type="button" id="calShotBtn" style="flex:1">📷 บันทึกรูปปฏิทินทั้งเดือน</button></div>
 <div id="calGrid" class="cal"></div>
 <div id="calDetail" class="mh" style="font-size:14px;color:var(--ink)"></div>
 <div class="lg"><span><i style="background:#d64545"></i>ราชการ/ธนาคาร</span><span><i style="background:#d9822b"></i>ราชการ</span><span><i style="background:#2f7dd1"></i>ธนาคาร</span><span><i style="background:#8a56d6"></i>วันหยุดของตึก</span><span><i style="background:#2a9d6f"></i>วันหยุดบริษัท</span><span><i style="background:#c9971f"></i>วันเปิดงาน</span><span><i style="background:#e0559a"></i>เสาร์ A หยุด</span><span><i style="background:#1aa7b8"></i>เสาร์ B หยุด</span></div>
@@ -1714,6 +1715,39 @@ p.onclick=function(){
  if(Notification.permission==="denied"){if(window.toast)toast("การแจ้งเตือนถูกบล็อก เปิดได้ในตั้งค่าเบราว์เซอร์");return}
  Notification.requestPermission().then(function(perm){if(perm==="granted"){p.textContent="🔔 แจ้งเตือนวันสำคัญบริษัทนอกแอป: เปิดอยู่";p.className="lnk on";if(window.toast)toast("เปิดแจ้งเตือนวันสำคัญบริษัทนอกแอปแล้ว");check()}else if(window.toast)toast("ยังไม่ได้อนุญาตแจ้งเตือน")})};
 lg2.parentNode.insertBefore(p,lg2)}
+})();</script>
+<script>/* บันทึกรูปปฏิทินทั้งเดือนเป็นไฟล์ภาพ */(function(){
+var btn=document.getElementById("calShotBtn");if(!btn)return;
+function loadLib(cb){if(window.html2canvas){cb();return}var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";s.onload=cb;s.onerror=function(){btn.disabled=false;btn.textContent=label;if(window.toast)toast("โหลดตัวสร้างรูปไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต")};document.head.appendChild(s)}
+var label="📷 บันทึกรูปปฏิทินทั้งเดือน";
+btn.onclick=function(){
+ var grid=document.getElementById("calGrid"),lg=document.querySelector(".lg");if(!grid)return;
+ btn.disabled=true;btn.textContent="⏳ กำลังสร้างรูป…";
+ loadLib(function(){
+  try{
+   var shot=document.createElement("div");
+   shot.style.cssText="position:fixed;left:-9999px;top:0;width:340px;box-sizing:border-box;padding:16px;background:var(--card,#fff);color:var(--ink,#14232b);border-radius:14px;font-family:inherit";
+   var title=document.createElement("div");title.style.cssText="font-size:18px;font-weight:700;text-align:center;margin-bottom:10px";
+   title.textContent=(document.getElementById("calTitle")&&document.getElementById("calTitle").textContent)||"";
+   var gridC=grid.cloneNode(true);gridC.style.width="100%";
+   shot.appendChild(title);shot.appendChild(gridC);
+   if(lg){var lgC=lg.cloneNode(true);lgC.style.marginTop="12px";shot.appendChild(lgC)}
+   document.body.appendChild(shot);
+   var bg=getComputedStyle(document.documentElement).getPropertyValue("--card").trim()||"#ffffff";
+   html2canvas(shot,{backgroundColor:bg,scale:2}).then(function(canvas){
+    shot.remove();
+    canvas.toBlob(function(blob){
+     btn.disabled=false;btn.textContent=label;
+     if(!blob){if(window.toast)toast("สร้างรูปไม่สำเร็จ");return}
+     var url=URL.createObjectURL(blob),a=document.createElement("a"),y=(typeof calY!=="undefined"?calY:new Date().getFullYear()),m=(typeof calM!=="undefined"?calM+1:1);
+     a.href=url;a.download="ปฏิทิน-"+y+"-"+("0"+m).slice(-2)+".png";
+     document.body.appendChild(a);a.click();a.remove();
+     setTimeout(function(){URL.revokeObjectURL(url)},5000);
+     if(window.toast)toast("บันทึกรูปปฏิทินแล้ว")
+    })
+   }).catch(function(e){shot.remove();btn.disabled=false;btn.textContent=label;if(window.toast)toast("สร้างรูปไม่สำเร็จ: "+((e&&e.message)||e))})
+  }catch(e){btn.disabled=false;btn.textContent=label;if(window.toast)toast("เกิดข้อผิดพลาด: "+((e&&e.message)||e))}
+ })};
 })();</script>
 <script>(function(){
 function $i(i){return document.getElementById(i)}
