@@ -2051,7 +2051,8 @@ setTimeout(function(){
 },7000);
 })();</script>
 <script>/* สำรองขึ้นคลาวด์อัตโนมัติ (เข้ารหัสด้วยรหัสของคุณ) เพื่อกู้ข้อมูลเมื่อถูกล้างเบราว์เซอร์ */(function(){
-var CLOUD_URL="";/* ใส่ลิงก์ฐานข้อมูลที่นี่ได้ ถ้าอยากให้แอปจำลิงก์ถาวร (เหลือกรอกแค่รหัสตอนกู้) */
+var CLOUD_URL="https://my---backup-default-rtdb.asia-southeast1.firebasedatabase.app";/* ใส่ลิงก์ฐานข้อมูลที่นี่ได้ ถ้าอยากให้แอปจำลิงก์ถาวร (เหลือกรอกแค่รหัสตอนกู้) */
+var DEFAULT_PASS="123456";/* รหัสสำรองที่ฝังไว้ ให้กรอกและเปิดใช้อัตโนมัติ */
 var LS="kgk-cloud",anchor=document.getElementById("bkExp");
 if(!anchor||!window.crypto||!crypto.subtle||!window.TextEncoder)return;
 var cfg=ld(),busy=false,tmr=null;
@@ -2084,7 +2085,7 @@ var host=anchor.parentNode;host.parentNode.insertBefore(box,host.nextSibling);
 function $q(i){return document.getElementById(i)}
 var elU=$q("clUrl"),elP=$q("clPass"),elS=$q("clSt"),bOn=$q("clOn"),bOff=$q("clOff");
 if(CLOUD_URL)$q("clUrlRow").style.display="none";
-elU.value=cfg.url||"";elP.value=cfg.pass||"";
+elU.value=cfg.url||"";elP.value=cfg.pass||(!cfg.on&&DEFAULT_PASS)||"";
 function st(t,bad){elS.textContent=t;elS.style.color=bad?"#c0392b":""}
 function status(){if(cfg.on){st("☁️ เปิดอยู่"+(cfg.t?" · สำรองล่าสุด "+new Date(cfg.t).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+" น.":"")+" · เข้ารหัสด้วยรหัสของคุณ");bOff.style.display="";bOn.textContent="☁️ สำรอง/ดึงข้อมูลอีกครั้ง"}else{st("ยังไม่ได้เปิด");bOff.style.display="none"}}
 function baseUrl(){return CLOUD_URL||norm(cfg.url)}
@@ -2113,7 +2114,7 @@ bOn.onclick=async function(){
  }catch(e){st("ไม่สำเร็จ: "+(e.message||e),1)}
  bOn.disabled=false};
 bOff.onclick=function(){cfg={on:false,url:cfg.url,pass:""};sv();elP.value="";status()};
-status();if(cfg.on){timer();setTimeout(function(){up(false)},4000)}
+status();if(cfg.on){timer();setTimeout(function(){up(false)},4000)}else if(CLOUD_URL&&DEFAULT_PASS){setTimeout(function(){bOn.click()},300)}
 })();</script>
 <style id="statCss">#stBox{margin-top:22px}
 #stBox .stSum{font-size:17px;font-weight:700;cursor:pointer;padding:4px 0}
