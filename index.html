@@ -1729,12 +1729,18 @@ function run(btn,label,detailed){
    var title=document.createElement("div");title.style.cssText="font-size:18px;font-weight:700;text-align:center;margin-bottom:10px";
    title.textContent=(document.getElementById("calTitle")&&document.getElementById("calTitle").textContent)||"";
    var gridC=grid.cloneNode(true);gridC.style.width="100%";
+   [].forEach.call(gridC.querySelectorAll(".cw"),function(e){e.style.fontSize="13px"});
+   [].forEach.call(gridC.querySelectorAll(".cd"),function(e){e.style.fontSize="15px"});
    shot.appendChild(title);shot.appendChild(gridC);
-   if(lg){var lgC=lg.cloneNode(true);lgC.style.marginTop="12px";shot.appendChild(lgC)}
+   if(lg){var lgC=lg.cloneNode(true);lgC.style.cssText="margin-top:12px;font-size:13px";[].forEach.call(lgC.querySelectorAll("span"),function(e){e.style.fontSize="13px"});shot.appendChild(lgC)}
    if(detailed&&list){
-    var h2=document.createElement("div");h2.style.cssText="font-size:15px;font-weight:700;margin:14px 0 6px";h2.textContent="รายละเอียดวันหยุดในเดือนนี้";
+    var h2=document.createElement("div");h2.style.cssText="font-size:16px;font-weight:700;margin:16px 0 8px";h2.textContent="รายละเอียดวันหยุดในเดือนนี้";
     var listC=list.cloneNode(true);
     [].forEach.call(listC.querySelectorAll("button"),function(b){b.remove()});
+    [].forEach.call(listC.querySelectorAll(".hrun"),function(e){e.style.padding="10px 12px";e.style.marginBottom="8px"});
+    [].forEach.call(listC.querySelectorAll(".route"),function(e){e.style.cssText="font-size:15px;font-weight:700;margin-bottom:3px"});
+    [].forEach.call(listC.querySelectorAll(".sub"),function(e){e.style.cssText="font-size:14px;margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"});
+    [].forEach.call(listC.querySelectorAll(".tag"),function(e){e.style.fontSize="12px";e.style.padding="2px 10px"});
     shot.appendChild(h2);shot.appendChild(listC)
    }
    document.body.appendChild(shot);
