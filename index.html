@@ -149,6 +149,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 
 <div id="saveErr" class="al w" role="alert" hidden>⚠️ บันทึกลงเครื่องไม่สำเร็จ ข้อมูลล่าสุดอาจหาย กรุณากด “สำรองข้อมูลเป็นรูป” ที่ท้ายหน้าสมุดงานก่อนปิดแอป</div><div id="nearBan" class="al w" hidden></div><div id="alerts" aria-live="polite"></div><nav class="tabs"><button class="lnk on" type="button" id="tab1">📒<span>สมุดงาน</span></button><button class="lnk" type="button" id="tab2">🏢<span>บริษัท</span></button><button class="lnk" type="button" id="tab3">🛰️<span>วิ่งออโต้</span></button><button class="lnk" type="button" id="tab4">🍱<span>เวรข้าว</span></button><button class="lnk" type="button" id="tab5">📦<span>ขนส่ง</span></button><button class="lnk" type="button" id="tab7">📷<span>กล้อง</span></button></nav>
 <div id="pg1">
+<div class="mb2"><button class="lnk on" type="button" id="holShortcut" style="flex:1">📅 ปฏิทินวันหยุด</button></div>
 <details class="hist" id="netBox" style="margin:6px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px"><summary style="font-weight:700;font-size:.85rem;cursor:pointer">📶 สถานะและความเร็วเน็ต</summary>
 <div class="stbar" id="stBar"><div id="stUse"></div><div id="stNet"></div></div>
 <div class="spd"><div class="spdH"><b id="spdTitle">ความเร็วเน็ตเรียลไทม์</b><button class="lnk" type="button" id="spdBtn">วัดละเอียด</button></div>
@@ -263,7 +264,7 @@ nav.tabs>.lnk span{font-size:11px;white-space:nowrap}
 <div class="mb2"><button class="lnk" type="button" id="addTel"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f8f5f"/><path fill="#fff" transform="translate(4.6 4.6) scale(.62)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>เบอร์โทร</button><button class="lnk" type="button" id="addLine"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#06C755"/><ellipse cx="12" cy="11" rx="8" ry="5.8" fill="#fff"/><path d="M8.6 15.2 7.8 18.8 12.4 16z" fill="#fff"/><text x="12" y="12.9" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="5.4" fill="#06C755">LINE</text></svg>ไลน์</button></div>
 <div id="ctForm" style="display:none;margin-top:10px"><input id="ctName" placeholder="ชื่อ / ตำแหน่ง" style="margin-bottom:8px"><input id="ctVal"><div class="mb2"><button class="lnk on" type="button" id="ctSave">บันทึก</button><button class="lnk" type="button" id="ctCancel">ยกเลิก</button></div></div>
 <div id="ctList"></div></section>
-<section class="hist"><div class="hh"><h2>ปฏิทินวันหยุด</h2></div>
+<section class="hist" id="holSec"><div class="hh"><h2>ปฏิทินวันหยุด</h2></div>
 <div class="mb2" style="align-items:center"><button class="lnk" type="button" id="calPrev" aria-label="เดือนก่อน">‹</button><b id="calTitle" style="flex:1;text-align:center"></b><button class="lnk" type="button" id="calNext" aria-label="เดือนถัดไป">›</button><button class="lnk" type="button" id="calToday">วันนี้</button></div>
 <div id="calNextHol" class="mh"></div>
 <div class="mb2" id="grpBtns" style="align-items:center"><span class="mh" style="margin:0">กลุ่มเสาร์ของฉัน:</span><button class="lnk" type="button" data-g="A">A</button><button class="lnk" type="button" data-g="B">B</button><button class="lnk" type="button" data-g="">ไม่ระบุ</button></div>
@@ -1734,13 +1735,13 @@ function run(btn,label,detailed){
    shot.appendChild(title);shot.appendChild(gridC);
    if(lg){var lgC=lg.cloneNode(true);lgC.style.cssText="margin-top:12px;font-size:13px";[].forEach.call(lgC.querySelectorAll("span"),function(e){e.style.fontSize="13px"});shot.appendChild(lgC)}
    if(detailed&&list){
-    var h2=document.createElement("div");h2.style.cssText="font-size:13px;font-weight:700;margin:16px 0 8px";h2.textContent="รายละเอียดวันหยุดในเดือนนี้";
+    var h2=document.createElement("div");h2.style.cssText="font-size:16px;font-weight:700;margin:16px 0 8px";h2.textContent="รายละเอียดวันหยุดในเดือนนี้";
     var listC=list.cloneNode(true);
     [].forEach.call(listC.querySelectorAll("button"),function(b){b.remove()});
-    [].forEach.call(listC.querySelectorAll(".hrun"),function(e){e.style.padding="8px 10px";e.style.marginBottom="8px"});
-    [].forEach.call(listC.querySelectorAll(".route"),function(e){e.style.cssText="font-size:12px;font-weight:700;margin-bottom:2px"});
-    [].forEach.call(listC.querySelectorAll(".sub"),function(e){e.style.cssText="font-size:11px;margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"});
-    [].forEach.call(listC.querySelectorAll(".tag"),function(e){e.style.fontSize="9.5px";e.style.padding="1px 8px"});
+    [].forEach.call(listC.querySelectorAll(".hrun"),function(e){e.style.padding="10px 12px";e.style.marginBottom="8px"});
+    [].forEach.call(listC.querySelectorAll(".route"),function(e){e.style.cssText="font-size:15px;font-weight:700;margin-bottom:3px"});
+    [].forEach.call(listC.querySelectorAll(".sub"),function(e){e.style.cssText="font-size:14px;margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"});
+    [].forEach.call(listC.querySelectorAll(".tag"),function(e){e.style.fontSize="12px";e.style.padding="2px 10px"});
     shot.appendChild(h2);shot.appendChild(listC)
    }
    document.body.appendChild(shot);
@@ -1761,6 +1762,14 @@ function run(btn,label,detailed){
  },function(){btn.disabled=false;btn.textContent=label;if(window.toast)toast("โหลดตัวสร้างรูปไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต")})}
 if(btnS){var labelS=btnS.textContent;btnS.onclick=function(){run(btnS,labelS,false)}}
 if(btnF){var labelF=btnF.textContent;btnF.onclick=function(){run(btnF,labelF,true)}}
+})();</script>
+<script>/* ปุ่มลัดไปปฏิทินวันหยุด: ดึงข้อมูลปฏิทินที่มีอยู่แล้วมาแสดงทันที ไม่สร้างใหม่ */(function(){
+var b=document.getElementById("holShortcut");if(!b)return;
+b.onclick=function(){
+ if(typeof showPg==="function")showPg(2);
+ var sec=document.getElementById("holSec");
+ if(sec)setTimeout(function(){sec.scrollIntoView({behavior:"smooth",block:"start"})},30)
+};
 })();</script>
 <script>(function(){
 function $i(i){return document.getElementById(i)}
