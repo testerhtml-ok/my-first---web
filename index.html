@@ -1904,7 +1904,7 @@ function vc(id){var c={width:{ideal:sr.value==="1080"?1920:1280},height:{ideal:s
 function load(){var mk=sm.value;if(models[mk]){model=models[mk];return Promise.resolve(model)}st.textContent="กำลังโหลดโมเดล (ครั้งแรกอาจใช้เวลาสักครู่)…";
 var p=window.cocoSsd?Promise.resolve():lib("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js").then(function(){return lib("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")});
 return p.then(function(){return cocoSsd.load({base:mk})}).then(function(m){models[mk]=m;model=m;return m})}
-function stop(){on=false;clearTimeout(tm);if(fileMode){fileMode=false;v.onerror=null;v.pause();if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=null}v.removeAttribute("src");v.load()}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null;wrap.hidden=true;go.textContent="📷 เปิดกล้อง";go.classList.add("on");nn.textContent="";fp.textContent="";tracks=[]}
+function stop(){on=false;clearTimeout(tm);if(fileMode){fileMode=false;v.onerror=null;v.pause();if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=null}v.removeAttribute("src");v.load()}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null;wrap.hidden=true;if(window.camRadar)camRadar(null);go.textContent="📷 เปิดกล้อง";go.classList.add("on");nn.textContent="";fp.textContent="";tracks=[]}
 function step(){if(!on)return;if(busy||v.readyState<2){tm=setTimeout(step,16);return}busy=true;
 model.detect(v,12,0.5).then(function(pr){busy=false;if(!on)return;draw(pr)}).catch(function(){busy=false}).then(function(){if(on)tm=setTimeout(step,16)})}
 var fx=null,fxBusy=false,fxAt=0,FX="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/";
@@ -1929,7 +1929,7 @@ tracks=tracks.filter(function(t){var k=now-t.seen<1000;t.used=false;return k});
 var pc=0,pm=0,vc=0,vm=0,mx=0;g.lineJoin="round";g.font="bold "+Math.max(14,W/32)+"px sans-serif";g.textBaseline="top";
 list.forEach(function(o){var ps=o.c==="person";if(ps){pc++;if(o.mv)pm++}else{vc++;if(o.mv)vm++}if(o.k>mx)mx=o.k;var col=ps?"#2e7d32":"#ef6c00";g.lineWidth=o.mv?5:2;g.strokeStyle=col;g.strokeRect(o.x,o.y,o.w,o.h);
 var t=(o.g||NAME[o.c])+(o.mv?" ▶ "+(o.k!=null?"~"+Math.round(o.k)+" กม./ชม.":"เคลื่อนที่"):" ■ หยุด"),tw=g.measureText(t).width+8,th=Math.max(14,W/32)+6;g.fillStyle=col;g.fillRect(o.x,Math.max(0,o.y-th),tw,th);g.fillStyle="#fff";g.fillText(t,o.x+4,Math.max(0,o.y-th)+3)});
-if(pc)gender();var gm=list.filter(function(o){return o.g==="ชาย"}).length,gf=list.filter(function(o){return o.g==="หญิง"}).length;nn.textContent="คน "+pc+" (ชาย "+gm+" · หญิง "+gf+" · เดิน "+pm+") · ยานพาหนะ "+vc+" (วิ่ง "+vm+")"+(mx?" · เร็วสุด ~"+Math.round(mx)+" กม./ชม.":"");st.textContent=list.length?"":"ไม่พบคนหรือรถในภาพ"}
+if(pc)gender();if(window.camRadar)camRadar(list,W,H,mpp);var gm=list.filter(function(o){return o.g==="ชาย"}).length,gf=list.filter(function(o){return o.g==="หญิง"}).length;nn.textContent="คน "+pc+" (ชาย "+gm+" · หญิง "+gf+" · เดิน "+pm+") · ยานพาหนะ "+vc+" (วิ่ง "+vm+")"+(mx?" · เร็วสุด ~"+Math.round(mx)+" กม./ชม.":"");st.textContent=list.length?"":"ไม่พบคนหรือรถในภาพ"}
 go.onclick=function(){if(on){stop();return}
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="เบราว์เซอร์นี้เปิดกล้องไม่ได้ (ต้องเปิดผ่าน https)";return}
 go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:vc(lensId()),audio:false}).catch(function(e){if(e&&e.name==="NotAllowedError")throw e;return navigator.mediaDevices.getUserMedia({video:vc(null),audio:false})})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;try{camFps=s.getVideoTracks()[0].getSettings().frameRate||0}catch(e){camFps=0}return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";dN=0;dT=Date.now();step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
@@ -2598,6 +2598,63 @@ add.onclick=function(){if(!mv.dst){toast("ค้นหาหรือแตะ�
 ok.onclick=function(){var n=inp.value.trim();if(!n){toast("กรุณาตั้งชื่อเส้นทาง");return}
  pick.name=n;var a=get();a.push(pick);if(put(a)){close();draw();toast("บันทึกเส้นทางแล้ว")}};
 draw()});
+</script>
+<script>addEventListener("load",function(){
+var info=document.getElementById("mvInfo"),wrap=document.getElementById("camWrap");
+function el(tag,parent,text){var e=document.createElement(tag);if(text)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function button(parent,text,fn){var b=el("button",parent,text);b.type="button";b.className="lnk";b.style.margin="4px 4px 0 0";b.onclick=fn;return b}
+function scope(parent){var d=el("div",parent);d.style.cssText="position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:8px auto;border-radius:50%;overflow:hidden;background:#06251c";
+ var c=el("canvas",d);c.width=c.height=600;c.style.cssText="width:100%;height:100%;display:block";
+ var s=el("div",d);s.style.cssText="position:absolute;inset:0;background:conic-gradient(#0000 270deg,#4f86)";
+ if(s.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)s.animate([{transform:"rotate(0deg)"},{transform:"rotate(360deg)"}],{duration:3000,iterations:Infinity});
+ return{box:d,c:c}}
+function paint(c,pts,max){var g=c.getContext("2d");g.clearRect(0,0,600,600);g.strokeStyle="#3a7";g.lineWidth=2;
+ [1,2,3].forEach(function(i){g.beginPath();g.arc(300,300,93*i,0,7);g.stroke()});
+ g.fillStyle="#cfe";g.font="24px sans-serif";g.textAlign="center";g.fillText(max,300,45);g.fillText("▲",300,308);g.font="30px sans-serif";
+ pts.forEach(function(p){var r=Math.min(1,p.r)*279;g.fillText(p.i,300+r*Math.sin(p.a),310-r*Math.cos(p.a))})}
+
+/* เรดาร์คน/รถจากกล้อง */
+if(wrap){var cam=scope(null);cam.box.hidden=true;wrap.after(cam.box);
+ window.camRadar=function(list,W,H,size){cam.box.hidden=!list;if(!list)return;var f=Math.max(W,H)/(2*Math.tan(33*Math.PI/180));
+  paint(cam.c,list.map(function(o){var s=size(o,W,H),d=s?s*f:0;return{a:Math.atan((o.x+o.w/2-W/2)/f),r:d?d/15:1,i:o.c==="person"?"🧍":"🚗"}}),"ประมาณ 15 ม.")}}
+if(!info)return;
+var box=el("div");info.after(box);var note;
+
+/* เรดาร์ฝน */
+var rain=null;
+var rb=button(box,"🌧️ เรดาร์ฝน",function(){if(!mv.map)return toast("แผนที่ยังโหลดไม่เสร็จ");
+ if(rain){mv.map.removeLayer(rain);rain=null;rb.classList.remove("on");note.textContent="";return}
+ fetch("https://api.rainviewer.com/public/weather-maps.json").then(function(r){return r.json()}).then(function(j){var p=j.radar.past.slice(-1)[0];
+  if(rain)return;rain=L.tileLayer(j.host+p.path+"/256/{z}/{x}/{y}/2/1_1.png",{opacity:.65,maxNativeZoom:7,maxZoom:19,zIndex:5,attribution:'<a href="https://www.rainviewer.com/">RainViewer</a>'}).addTo(mv.map);rb.classList.add("on");
+  note.textContent="ภาพเรดาร์ฝนเมื่อ "+new Date(p.time*1000).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+" น. (ปิดแล้วเปิดใหม่เพื่ออัปเดต)"}).catch(function(){toast("โหลดเรดาร์ฝนไม่ได้")})});
+
+/* เตือนกล้องจับความเร็ว */
+var watch=null,cams=[],from=null,told={},busy=false,tried=0;
+function dist(a,b){return csKm(a[0],a[1],b[0],b[1])*1000}
+var sb=button(box,"📸 เตือนกล้องจับความเร็ว",function(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;sb.classList.remove("on");note.textContent="";return}
+ if(!navigator.geolocation)return toast("เครื่องนี้ไม่รองรับ GPS");
+ sb.classList.add("on");note.textContent="กำลังหาตำแหน่ง…";told={};
+ watch=navigator.geolocation.watchPosition(function(p){var me=[p.coords.latitude,p.coords.longitude];
+  if(!busy&&Date.now()-tried>30000&&(!from||dist(me,from)>1500)){busy=true;tried=Date.now();
+   opq('[out:json][timeout:20];node(around:3000,'+me+')["highway"="speed_camera"];out;').then(function(j){cams=j.elements;from=me;note.textContent="พบกล้องในแผนที่ "+cams.length+" จุด ในรัศมี 3 กม."},function(){note.textContent="โหลดข้อมูลกล้องไม่ได้ จะลองใหม่"}).then(function(){busy=false})}
+  cams.forEach(function(c){var d=dist(me,[c.lat,c.lon]);if(d<500&&!told[c.id]){told[c.id]=1;var t="มีกล้องจับความเร็วใกล้คุณ ประมาณ "+Math.round(d/50)*50+" เมตร";toast("📸 "+t);if(navigator.vibrate)navigator.vibrate([300,100,300]);if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang="th-TH";speechSynthesis.speak(u)}}})},
+ function(){note.textContent="อ่านตำแหน่งไม่ได้ ตรวจสิทธิ์ GPS"},{enableHighAccuracy:true})});
+
+/* จอเรดาร์สถานที่ใกล้ฉัน */
+var ICON={fuel:"⛽",police:"👮",hospital:"🏥",clinic:"🏥",parking:"🅿️",motorcycle_repair:"🔧",convenience:"🏪"};
+var near=null,list=null,wait=false;
+button(box,"📡 สแกนรอบตัว",function(){if(wait)return;if(!navigator.geolocation)return toast("เครื่องนี้ไม่รองรับ GPS");
+ if(!near){near=scope(box);list=el("div",box);list.className="mh"}
+ wait=true;list.textContent="กำลังสแกน…";paint(near.c,[],"1 กม.");
+ navigator.geolocation.getCurrentPosition(function(p){var me=[p.coords.latitude,p.coords.longitude],at="(around:1000,"+me+")";
+  opq('[out:json][timeout:20];(nwr'+at+'[amenity~"^(fuel|police|hospital|clinic|parking)$"];nwr'+at+'[shop~"^(motorcycle_repair|convenience)$"];);out center 200;').then(function(j){
+   var a=j.elements.map(function(e){var c=e.center||e,t=e.tags||{},ll=[c.lat,c.lon],y=(ll[0]-me[0])*111320,x=(ll[1]-me[1])*111320*Math.cos(me[0]*Math.PI/180);
+    return{i:ICON[t.amenity]||ICON[t.shop]||"•",n:t["name:th"]||t.name||"ไม่มีชื่อ",ll:ll,d:dist(me,ll),a:Math.atan2(x,y)}}).sort(function(m,n){return m.d-n.d});
+   a.forEach(function(o){o.r=o.d/1000});paint(near.c,a.slice(0,40),"1 กม.");
+   list.textContent=a.length?"ด้านบนจอคือทิศเหนือ · แตะชื่อเพื่อนำทาง":"ไม่พบสถานที่ในรัศมี 1 กม.";
+   a.slice(0,8).forEach(function(o){button(list,o.i+" "+o.n+" · "+Math.round(o.d)+" ม.",function(){if(mv.map)mvSetDst(o.ll[0],o.ll[1],o.n)})});wait=false},
+  function(){list.textContent="สแกนไม่สำเร็จ ลองใหม่";wait=false})},function(){list.textContent="อ่านตำแหน่งไม่ได้ ตรวจสิทธิ์ GPS";wait=false},{enableHighAccuracy:true,timeout:15000})});
+note=el("div",box);note.className="mh"});
 </script>
 </body>
 </html>
