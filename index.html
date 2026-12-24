@@ -1803,7 +1803,8 @@ function save(){try{localStorage.setItem("kgk-slip",JSON.stringify(D))}catch(e){
 var now=new Date();$i("slM").value=now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2);
 function rows(){var k=$i("slM").value,r=D.m[k]=D.m[k]||[];while(r.length<11)r.push({});return r}
 function draw(){var t=$i("slT");t.innerHTML="";rows().forEach(function(r){var tr=document.createElement("tr");["date","time","time"].forEach(function(type,j){var key=["d","i","o"][j],td=document.createElement("td"),x=document.createElement("input");x.type=type;x.value=r[key]||"";x.onchange=function(){r[key]=x.value;if(r.s){delete r.s;delete r.w;toast("ข้อมูลเปลี่ยน ต้องเซ็นใหม่");draw()}save()};td.appendChild(x);tr.appendChild(td)});
-var c=document.createElement("td");if(r.s){var im=new Image();im.src=r.s;c.appendChild(im);c.appendChild(document.createTextNode(r.w||""))}else c.textContent="✍️ เซ็น";c.onclick=function(){if(!r.d||!(r.i||r.o)){toast("กรอกวันที่และเวลาก่อนเซ็น");return}sign(r)};tr.appendChild(c);t.appendChild(tr)})}
+var c=document.createElement("td");if(r.s){var im=new Image();im.src=r.s;c.appendChild(im);c.appendChild(document.createTextNode(r.w||""))}else c.textContent="✍️ เซ็น";c.onclick=function(){if(!r.d||!(r.i||r.o)){toast("กรอกวันที่และเวลาก่อนเซ็น");return}sign(r)};tr.appendChild(c);var del=document.createElement("button");del.type="button";del.className="lnk";del.textContent="🗑 ลบ";del.style.cssText="display:block;margin:4px auto 0;padding:2px 8px;font-size:.8rem";
+del.onclick=function(e){e.stopPropagation();if(!(r.d||r.i||r.o||r.s)&&rows().length<=11){toast("แถวนี้ว่างอยู่แล้ว");return}if(del.textContent!=="ยืนยันลบ"){del.textContent="ยืนยันลบ";setTimeout(function(){del.textContent="🗑 ลบ"},3000);return}var a=rows(),n=a.indexOf(r);if(n>=0)a.splice(n,1);save();draw()};c.appendChild(del);t.appendChild(tr)})}
 function sign(r){var w=document.createElement("div");w.style.cssText="position:fixed;inset:0;z-index:10002;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px";
 w.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#14232b);border-radius:14px;padding:14px;width:100%;max-width:360px"><b></b><br><select><option>หัวหน้า</option><option>ผู้ใช้งาน</option></select><canvas width="600" height="260" style="width:100%;background:#fff;border:1px dashed #555;touch-action:none;margin:8px 0"></canvas><button type="button" class="lnk on">ตกลง</button> <button type="button" class="lnk">ล้าง</button> <button type="button" class="lnk">ยกเลิก</button></div>';
 document.body.appendChild(w);w.querySelector("b").textContent="ผู้เซ็น · "+dm(r.d)+" เข้า "+(r.i||"-")+" ออก "+(r.o||"-");
@@ -2564,5 +2565,33 @@ if(navigator.share)navigator.share({text:t+" "+u}).catch(function(){})},function
 #hereRow>#arPause,#hereRow>#hereBtn{white-space:nowrap;padding-left:6px!important;padding-right:6px!important;font-size:clamp(12px,3.7vw,1.15rem)!important}
 #hereRow>#arPause{flex:1 1 auto}#hereRow>#hereBtn{flex:0 0 auto}</style>
 <script>addEventListener("load",function(){var ids=["netBox","fxBox","bankBox"],t=["📶 ความเร็วเน็ต","💱 ค่าเงิน","🏦 แอปธนาคาร"],d=ids.map(function(x){return document.getElementById(x)});if(d.some(function(x){return!x})||document.getElementById("trioRow"))return;var r=document.createElement("div");r.id="trioRow";d[0].parentNode.insertBefore(r,d[0]);d.forEach(function(x,i){x.querySelector("summary").textContent=t[i];r.appendChild(x)})});</script>
+<script>addEventListener("load",function(){
+var modes=document.getElementById("mvModes");if(!modes)return;
+var KEY="kgk-favroutes",box=document.createElement("div");box.style.margin="8px 0";
+box.innerHTML='<button type="button" class="lnk on" style="width:100%">⭐ บันทึกเป็นเส้นทางประจำ</button><div hidden style="gap:6px;margin-top:6px"><input class="rcIn" maxlength="40" aria-label="ชื่อเส้นทาง" placeholder="ตั้งชื่อเส้นทาง" style="flex:1;min-width:0"><button type="button" class="lnk on">บันทึก</button></div><div></div>';
+modes.after(box);
+var add=box.children[0],form=box.children[1],list=box.children[2],inp=form.children[0],ok=form.children[1],pick=null;
+function get(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function put(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){toast("บันทึกไม่สำเร็จ");return false}}
+function close(){form.hidden=true;form.style.display="none"}
+function btn(text,label){var b=document.createElement("button");b.type="button";b.className="lnk";b.textContent=text;if(label)b.setAttribute("aria-label",label);return b}
+function draw(){list.innerHTML="";get().forEach(function(f,i){
+ var row=document.createElement("div");row.style.cssText="display:flex;gap:6px;margin-top:6px";
+ var go=btn((f.mode==="foot"?"🚶 ":f.mode==="car"?"🚗 ":"🛵 ")+f.name),del=btn("✕","ลบเส้นทาง "+f.name);
+ go.style.cssText="flex:1;min-width:0;text-align:left";
+ go.onclick=function(){if(!mv.map){toast("แผนที่ยังโหลดไม่เสร็จ");return}
+  mv.dst=null;var m=modes.querySelector('[data-mode="'+f.mode+'"]');if(m)m.click();
+  mvSetDst(f.ll[0],f.ll[1],f.name)};
+ del.onclick=function(){if(del.textContent==="✕"){del.textContent="ยืนยันลบ";setTimeout(function(){del.textContent="✕"},3000);return}
+  var a=get();a.splice(i,1);if(put(a))draw()};
+ row.append(go,del);list.appendChild(row)})}
+add.onclick=function(){if(!mv.dst){toast("ค้นหาหรือแตะแผนที่เลือกปลายทางก่อน");return}
+ pick={ll:mv.dst.slice(),mode:mv.mode};
+ var t=mv.dstM&&mv.dstM.getTooltip(),n=t?String(t.getContent()):"";
+ inp.value=n==="จุดปลายทาง"?"":n.slice(0,40);form.hidden=false;form.style.display="flex";inp.focus()};
+ok.onclick=function(){var n=inp.value.trim();if(!n){toast("กรุณาตั้งชื่อเส้นทาง");return}
+ pick.name=n;var a=get();a.push(pick);if(put(a)){close();draw();toast("บันทึกเส้นทางแล้ว")}};
+draw()});
+</script>
 </body>
 </html>
