@@ -1907,13 +1907,19 @@ return p.then(function(){return cocoSsd.load({base:mk})}).then(function(m){model
 function stop(){on=false;clearTimeout(tm);if(fileMode){fileMode=false;v.onerror=null;v.pause();if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=null}v.removeAttribute("src");v.load()}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}v.srcObject=null;wrap.hidden=true;go.textContent="📷 เปิดกล้อง";go.classList.add("on");nn.textContent="";fp.textContent="";tracks=[]}
 function step(){if(!on)return;if(busy||v.readyState<2){tm=setTimeout(step,16);return}busy=true;
 model.detect(v,12,0.5).then(function(pr){busy=false;if(!on)return;draw(pr)}).catch(function(){busy=false}).then(function(){if(on)tm=setTimeout(step,16)})}
+var fx=null,fxBusy=false,fxAt=0,FX="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/";
+function gender(){if(fxBusy||Date.now()-fxAt<700)return;fxBusy=true;
+if(!fx)fx=(window.faceapi?Promise.resolve():lib(FX+"dist/face-api.js")).then(function(){return Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(FX+"model"),faceapi.nets.ageGenderNet.loadFromUri(FX+"model")])});
+fx.then(function(){return faceapi.detectAllFaces(v,new faceapi.TinyFaceDetectorOptions({inputSize:512,scoreThreshold:.5})).withAgeAndGender()}).then(function(a){a.forEach(function(f){var b=f.detection.box,x=b.x+b.width/2,y=b.y+b.height/2,best=null,bd=1e9;
+tracks.forEach(function(t){var p=t.box;if(t.c!=="person"||!p||x<p.x||x>p.x+p.w||y<p.y||y>p.y+p.h*.6)return;var d=Math.hypot(x-(p.x+p.w/2),y-(p.y+p.h*.2));if(d<bd){bd=d;best=t}});
+if(best&&f.genderProbability>.7)best.gv=Math.max(-4,Math.min(4,(best.gv||0)+(f.gender==="male"?1:-1)*f.genderProbability))})}).catch(function(){fx=null;fxAt=Date.now()+15000}).then(function(){fxBusy=false;fxAt=Math.max(fxAt,Date.now())})}
 function draw(pr){var W=v.videoWidth,H=v.videoHeight;if(!W)return;if(cv.width!==W){cv.width=W;cv.height=H}var g=cv.getContext("2d"),wn=Date.now(),now=fileMode?Math.round(v.currentTime*1000):wn;g.clearRect(0,0,W,H);
 dN++;if(wn-dT>=1000){dFps=Math.round(dN*1000/(wn-dT));dN=0;dT=wn;fp.textContent=(fileMode?"ไฟล์วิดีโอ":"กล้อง "+(camFps?Math.round(camFps):"?")+" fps")+" · ตรวจจับ "+dFps+" ครั้ง/วินาที"}
 var list=pr.filter(function(p){return NAME[p.class]}).map(function(p){return{c:p.class,x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],s:p.score}});
 list.forEach(function(o){var cx=o.x+o.w/2,cy=o.y+o.h/2,best=null,bd=W*.15;tracks.forEach(function(t){if(t.used||t.c!==o.c)return;var d=Math.hypot(t.cx-cx,t.cy-cy);if(d<bd){bd=d;best=t}});
 if(!best){best={c:o.c,ref:{x:cx,y:cy,t:now},mv:0,hist:[],kmh:null};tracks.push(best)}best.used=true;best.seen=now;best.cx=cx;best.cy=cy;
 if(now-best.ref.t>=500){if(Math.hypot(cx-best.ref.x,cy-best.ref.y)>W*.012)best.mv=now;best.ref={x:cx,y:cy,t:now}}
-o.mv=now-best.mv<1200&&best.mv>0;
+o.mv=now-best.mv<1200&&best.mv>0;best.box=o;o.g=best.gv>=1.3?"ชาย":best.gv<=-1.3?"หญิง":"";
 var m=mpp(o,W,H);best.hist.push({t:now,x:cx,y:cy,m:m});while(best.hist.length>2&&now-best.hist[0].t>1500)best.hist.shift();
 /* ความเร็ว = ระยะที่ศูนย์กลางกรอบเคลื่อนใน ~1 วินาที x ขนาดจริงต่อพิกเซล */
 var h0=null,i;for(i=0;i<best.hist.length-1;i++){if(now-best.hist[i].t<=1100){h0=best.hist[i];break}}
@@ -1922,8 +1928,8 @@ o.k=o.mv&&best.kmh!=null?best.kmh:null});
 tracks=tracks.filter(function(t){var k=now-t.seen<1000;t.used=false;return k});
 var pc=0,pm=0,vc=0,vm=0,mx=0;g.lineJoin="round";g.font="bold "+Math.max(14,W/32)+"px sans-serif";g.textBaseline="top";
 list.forEach(function(o){var ps=o.c==="person";if(ps){pc++;if(o.mv)pm++}else{vc++;if(o.mv)vm++}if(o.k>mx)mx=o.k;var col=ps?"#2e7d32":"#ef6c00";g.lineWidth=o.mv?5:2;g.strokeStyle=col;g.strokeRect(o.x,o.y,o.w,o.h);
-var t=NAME[o.c]+(o.mv?" ▶ "+(o.k!=null?"~"+Math.round(o.k)+" กม./ชม.":"เคลื่อนที่"):" ■ หยุด"),tw=g.measureText(t).width+8,th=Math.max(14,W/32)+6;g.fillStyle=col;g.fillRect(o.x,Math.max(0,o.y-th),tw,th);g.fillStyle="#fff";g.fillText(t,o.x+4,Math.max(0,o.y-th)+3)});
-nn.textContent="คน "+pc+" (เดิน "+pm+") · ยานพาหนะ "+vc+" (วิ่ง "+vm+")"+(mx?" · เร็วสุด ~"+Math.round(mx)+" กม./ชม.":"");st.textContent=list.length?"":"ไม่พบคนหรือรถในภาพ"}
+var t=(o.g||NAME[o.c])+(o.mv?" ▶ "+(o.k!=null?"~"+Math.round(o.k)+" กม./ชม.":"เคลื่อนที่"):" ■ หยุด"),tw=g.measureText(t).width+8,th=Math.max(14,W/32)+6;g.fillStyle=col;g.fillRect(o.x,Math.max(0,o.y-th),tw,th);g.fillStyle="#fff";g.fillText(t,o.x+4,Math.max(0,o.y-th)+3)});
+if(pc)gender();var gm=list.filter(function(o){return o.g==="ชาย"}).length,gf=list.filter(function(o){return o.g==="หญิง"}).length;nn.textContent="คน "+pc+" (ชาย "+gm+" · หญิง "+gf+" · เดิน "+pm+") · ยานพาหนะ "+vc+" (วิ่ง "+vm+")"+(mx?" · เร็วสุด ~"+Math.round(mx)+" กม./ชม.":"");st.textContent=list.length?"":"ไม่พบคนหรือรถในภาพ"}
 go.onclick=function(){if(on){stop();return}
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="เบราว์เซอร์นี้เปิดกล้องไม่ได้ (ต้องเปิดผ่าน https)";return}
 go.disabled=true;load().then(function(){return navigator.mediaDevices.getUserMedia({video:vc(lensId()),audio:false}).catch(function(e){if(e&&e.name==="NotAllowedError")throw e;return navigator.mediaDevices.getUserMedia({video:vc(null),audio:false})})}).then(function(s){stream=s;v.srcObject=s;wrap.hidden=false;try{camFps=s.getVideoTracks()[0].getSettings().frameRate||0}catch(e){camFps=0}return v.play()}).then(function(){on=true;go.disabled=false;go.textContent="■ ปิดกล้อง";go.classList.remove("on");st.textContent="";dN=0;dT=Date.now();step()}).catch(function(e){go.disabled=false;stop();st.textContent=(e&&e.name==="NotAllowedError")?"ยังไม่ได้อนุญาตให้ใช้กล้อง":(e&&e.message&&/\.js/.test(e.message))?"โหลดโมเดลไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"เปิดกล้องไม่ได้ ("+(e&&e.name||"error")+")"})};
